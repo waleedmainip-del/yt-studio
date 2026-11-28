@@ -1,0 +1,418 @@
+[
+{
+"t": 0.4,
+"a": "hamza",
+"b": "STATIC",
+"n": 4220,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 0.4,
+"a": "hamza",
+"b": "dadi",
+"n": 34
+},
+{
+"t": 0.4,
+"a": "hamza",
+"b": "abbu",
+"n": 68
+},
+{
+"t": 0.4,
+"a": "dadi",
+"b": "STATIC",
+"n": 5251,
+"objs": [
+"an.002",
+"bowl.038",
+"bowl.039",
+"bowl.040",
+"bowl.041",
+"bowl.042"
+]
+},
+{
+"t": 0.4,
+"a": "zoya",
+"b": "STATIC",
+"n": 3004,
+"objs": [
+"bowl.056",
+"bowl.057",
+"bowl.058",
+"bowl.059",
+"bowl.060",
+"bowl.061"
+]
+},
+{
+"t": 0.4,
+"a": "abbu",
+"b": "STATIC",
+"n": 5868,
+"objs": [
+"an.001",
+"an.004",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023"
+]
+},
+{
+"t": 0.4,
+"a": "abbu",
+"b": "ammi",
+"n": 23
+},
+{
+"t": 0.4,
+"a": "ammi",
+"b": "STATIC",
+"n": 5022,
+"objs": [
+"an.005",
+"bowl.092",
+"bowl.093",
+"bowl.094",
+"bowl.095",
+"bowl.096"
+]
+},
+{
+"t": 1.15,
+"a": "hamza",
+"b": "STATIC",
+"n": 4428,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 1.15,
+"a": "hamza",
+"b": "abbu",
+"n": 54
+},
+{
+"t": 1.15,
+"a": "dadi",
+"b": "STATIC",
+"n": 5251,
+"objs": [
+"an.002",
+"bowl.038",
+"bowl.039",
+"bowl.040",
+"bowl.041",
+"bowl.042"
+]
+},
+{
+"t": 1.15,
+"a": "zoya",
+"b": "STATIC",
+"n": 3004,
+"objs": [
+"bowl.056",
+"bowl.057",
+"bowl.058",
+"bowl.059",
+"bowl.060",
+"bowl.061"
+]
+},
+{
+"t": 1.15,
+"a": "abbu",
+"b": "STATIC",
+"n": 5868,
+"objs": [
+"an.001",
+"an.004",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023"
+]
+},
+{
+"t": 1.15,
+"a": "abbu",
+"b": "ammi",
+"n": 23
+},
+{
+"t": 1.15,
+"a": "ammi",
+"b": "STATIC",
+"n": 5022,
+"objs": [
+"an.005",
+"bowl.092",
+"bowl.093",
+"bowl.094",
+"bowl.095",
+"bowl.096"
+]
+},
+{
+"t": 1.7,
+"a": "hamza",
+"b": "STATIC",
+"n": 4649,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 1.7,
+"a": "hamza",
+"b": "dadi",
+"n": 22
+},
+{
+"t": 1.7,
+"a": "dadi",
+"b": "STATIC",
+"n": 5251,
+"objs": [
+"an.002",
+"bowl.038",
+"bowl.039",
+"bowl.040",
+"bowl.041",
+"bowl.042"
+]
+},
+{
+"t": 1.7,
+"a": "zoya",
+"b": "STATIC",
+"n": 3004,
+"objs": [
+"bowl.056",
+"bowl.057",
+"bowl.058",
+"bowl.059",
+"bowl.060",
+"bowl.061"
+]
+},
+{
+"t": 1.7,
+"a": "abbu",
+"b": "STATIC",
+"n": 4828,
+"objs": [
+"an.004",
+"bowl.074",
+"bowl.075",
+"bowl.076",
+"bowl.077",
+"bowl.078"
+]
+},
+{
+"t": 1.7,
+"a": "abbu",
+"b": "ammi",
+"n": 23
+},
+{
+"t": 1.7,
+"a": "ammi",
+"b": "STATIC",
+"n": 5022,
+"objs": [
+"an.005",
+"bowl.092",
+"bowl.093",
+"bowl.094",
+"bowl.095",
+"bowl.096"
+]
+},
+{
+"t": 2.5,
+"a": "hamza",
+"b": "STATIC",
+"n": 3243,
+"objs": [
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024",
+"bowl.025",
+"bowl.026"
+]
+},
+{
+"t": 2.5,
+"a": "hamza",
+"b": "dadi",
+"n": 11
+},
+{
+"t": 2.5,
+"a": "dadi",
+"b": "STATIC",
+"n": 5251,
+"objs": [
+"an.002",
+"bowl.038",
+"bowl.039",
+"bowl.040",
+"bowl.041",
+"bowl.042"
+]
+},
+{
+"t": 2.5,
+"a": "zoya",
+"b": "STATIC",
+"n": 3004,
+"objs": [
+"bowl.056",
+"bowl.057",
+"bowl.058",
+"bowl.059",
+"bowl.060",
+"bowl.061"
+]
+},
+{
+"t": 2.5,
+"a": "abbu",
+"b": "STATIC",
+"n": 4828,
+"objs": [
+"an.004",
+"bowl.074",
+"bowl.075",
+"bowl.076",
+"bowl.077",
+"bowl.078"
+]
+},
+{
+"t": 2.5,
+"a": "abbu",
+"b": "ammi",
+"n": 23
+},
+{
+"t": 2.5,
+"a": "ammi",
+"b": "STATIC",
+"n": 5022,
+"objs": [
+"an.005",
+"bowl.092",
+"bowl.093",
+"bowl.094",
+"bowl.095",
+"bowl.096"
+]
+},
+{
+"t": 3.5,
+"a": "hamza",
+"b": "STATIC",
+"n": 3067,
+"objs": [
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024",
+"bowl.025",
+"bowl.026"
+]
+},
+{
+"t": 3.5,
+"a": "hamza",
+"b": "dadi",
+"n": 11
+},
+{
+"t": 3.5,
+"a": "dadi",
+"b": "STATIC",
+"n": 5251,
+"objs": [
+"an.002",
+"bowl.038",
+"bowl.039",
+"bowl.040",
+"bowl.041",
+"bowl.042"
+]
+},
+{
+"t": 3.5,
+"a": "zoya",
+"b": "STATIC",
+"n": 3004,
+"objs": [
+"bowl.056",
+"bowl.057",
+"bowl.058",
+"bowl.059",
+"bowl.060",
+"bowl.061"
+]
+},
+{
+"t": 3.5,
+"a": "abbu",
+"b": "STATIC",
+"n": 4828,
+"objs": [
+"an.004",
+"bowl.074",
+"bowl.075",
+"bowl.076",
+"bowl.077",
+"bowl.078"
+]
+},
+{
+"t": 3.5,
+"a": "abbu",
+"b": "ammi",
+"n": 23
+},
+{
+"t": 3.5,
+"a": "ammi",
+"b": "STATIC",
+"n": 5022,
+"objs": [
+"an.005",
+"bowl.092",
+"bowl.093",
+"bowl.094",
+"bowl.095",
+"bowl.096"
+]
+}
+]
