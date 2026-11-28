@@ -1,0 +1,331 @@
+[
+{
+"t": 0.4,
+"a": "hamza",
+"b": "STATIC",
+"n": 4064,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 0.4,
+"a": "hamza",
+"b": "dadi",
+"n": 66
+},
+{
+"t": 0.4,
+"a": "hamza",
+"b": "abbu",
+"n": 90
+},
+{
+"t": 0.4,
+"a": "dadi",
+"b": "STATIC",
+"n": 404,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.013",
+"dining.016"
+]
+},
+{
+"t": 0.4,
+"a": "zoya",
+"b": "STATIC",
+"n": 79,
+"objs": [
+"bowl.058",
+"bowl.059",
+"dining.008",
+"dining.016"
+]
+},
+{
+"t": 0.4,
+"a": "abbu",
+"b": "STATIC",
+"n": 2941,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 0.4,
+"a": "abbu",
+"b": "ammi",
+"n": 54
+},
+{
+"t": 0.4,
+"a": "ammi",
+"b": "STATIC",
+"n": 308,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.013",
+"dining.016"
+]
+},
+{
+"t": 1.15,
+"a": "hamza",
+"b": "STATIC",
+"n": 4288,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 1.15,
+"a": "hamza",
+"b": "dadi",
+"n": 83
+},
+{
+"t": 1.15,
+"a": "hamza",
+"b": "abbu",
+"n": 245
+},
+{
+"t": 1.15,
+"a": "dadi",
+"b": "STATIC",
+"n": 404,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.013",
+"dining.016"
+]
+},
+{
+"t": 1.15,
+"a": "zoya",
+"b": "STATIC",
+"n": 79,
+"objs": [
+"bowl.058",
+"bowl.059",
+"dining.008",
+"dining.016"
+]
+},
+{
+"t": 1.15,
+"a": "abbu",
+"b": "STATIC",
+"n": 2941,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 1.15,
+"a": "abbu",
+"b": "ammi",
+"n": 54
+},
+{
+"t": 1.15,
+"a": "ammi",
+"b": "STATIC",
+"n": 308,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.013",
+"dining.016"
+]
+},
+{
+"t": 2.3,
+"a": "hamza",
+"b": "STATIC",
+"n": 2095,
+"objs": [
+"bowl.021",
+"bowl.023",
+"bowl.024",
+"bowl.025",
+"bowl.026",
+"bowl.027"
+]
+},
+{
+"t": 2.3,
+"a": "hamza",
+"b": "dadi",
+"n": 40
+},
+{
+"t": 2.3,
+"a": "hamza",
+"b": "abbu",
+"n": 134
+},
+{
+"t": 2.3,
+"a": "dadi",
+"b": "STATIC",
+"n": 469,
+"objs": [
+"an.001",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"dining.008",
+"dining.009"
+]
+},
+{
+"t": 2.3,
+"a": "zoya",
+"b": "STATIC",
+"n": 79,
+"objs": [
+"bowl.058",
+"bowl.059",
+"dining.008",
+"dining.016"
+]
+},
+{
+"t": 2.3,
+"a": "abbu",
+"b": "STATIC",
+"n": 1237,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 2.3,
+"a": "abbu",
+"b": "ammi",
+"n": 54
+},
+{
+"t": 2.3,
+"a": "ammi",
+"b": "STATIC",
+"n": 308,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.013",
+"dining.016"
+]
+},
+{
+"t": 3.4,
+"a": "hamza",
+"b": "STATIC",
+"n": 224,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.013"
+]
+},
+{
+"t": 3.4,
+"a": "hamza",
+"b": "dadi",
+"n": 40
+},
+{
+"t": 3.4,
+"a": "hamza",
+"b": "abbu",
+"n": 52
+},
+{
+"t": 3.4,
+"a": "dadi",
+"b": "STATIC",
+"n": 469,
+"objs": [
+"an.001",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"dining.008",
+"dining.009"
+]
+},
+{
+"t": 3.4,
+"a": "zoya",
+"b": "STATIC",
+"n": 79,
+"objs": [
+"bowl.058",
+"bowl.059",
+"dining.008",
+"dining.016"
+]
+},
+{
+"t": 3.4,
+"a": "abbu",
+"b": "STATIC",
+"n": 1237,
+"objs": [
+"an.001",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023",
+"bowl.024"
+]
+},
+{
+"t": 3.4,
+"a": "abbu",
+"b": "ammi",
+"n": 54
+},
+{
+"t": 3.4,
+"a": "ammi",
+"b": "STATIC",
+"n": 308,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.013",
+"dining.016"
+]
+}
+]
