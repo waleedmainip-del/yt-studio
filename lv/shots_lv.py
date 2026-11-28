@@ -370,7 +370,7 @@ SHOTS['EVERY']=s_EVERY
 def s_NORUN():
     gali(posters=True); FILLE[0]=70; d=prince(3,0,-90); fl=lamp((.5,-.8,2.0),0,(1,1,1),r=.2); lamp((1.2,-1.5,2.4),120,(.6,.7,1.0))
     def upd(t):
-        pstand(d,t,3,0,-90,flap=1.6); k=1-ease((t-.7)/.3); claws(d,t,.25+.75*k); fc(d,'shout' if k>.5 else 'worry'); fl.data.energy=1600 if (t>.45 and int(t*10)%3==0) else 0
+        pstand(d,t,3,0,-90,flap=1.6); k=1-ease((t-.7)/.3); claws(d,t,.25+.75*k); fc(d,'shout' if k>.5 else 'worry'); fl.data.energy=170 if (t>.45 and (t*2.6)%1<.09) else 0
         c1(t,d,yaw=14,dist=3.1,lens=34,ref=-90,dz=-.3)
     return dict(upd=upd)
 SHOTS['NORUN']=s_NORUN
@@ -408,9 +408,9 @@ def s_CALLED():
     gali(); FILLE[0]=40; d=prince(-.9,9.3,-30,z=RZ); b=pbat(1.5); lamp((-1.6,6.8,RZ+2.6),120,(.62,.72,1.0)); lamp((.6,8.2,RZ+2.2),60,(1,.82,.55)); bl=lamp((0,0,0),70,(1,.75,.5),r=.3)
     def upd(t):
         r_=ease((t-we(232))/.3); pstand(d,t,-.9,9.3,-30,flap=.5); d['root'].location[2]=RZ; fc(d,'worry'); speak(d,t,229,232,gesture=False)
-        d['arm'][1].rotation_euler=(R(-78-40*r_),0,R(62)); d['arm'][-1].rotation_euler=(R(-10),0,R(-6)); d['head'].rotation_euler[2]=R(30*(1-r_)); d['head'].rotation_euler[0]=R(-24*r_)
+        d['arm'][1].rotation_euler=(R(-78-40*r_),0,R(30)); d['arm'][-1].rotation_euler=(R(-10),0,R(-6)); d['head'].rotation_euler[2]=R(30*(1-r_)); d['head'].rotation_euler[0]=R(-24*r_)
         h=handw(d,1); p0=(h.x,h.y,h.z+.22); p=LV(p0,(-7,3,RZ+13),r_*r_) if r_>0 else p0; bat_fly(b,t,p,rz=-30,ph=0); bl.location=(p[0]-.3,p[1]-.8,p[2]+.3)
-        c1(t,d,yaw=0,dist=3.4,lens=32,ref=-30,tz=-.15,sx=.35)
+        c1(t,d,yaw=0,dist=3.9,lens=32,ref=-30,tz=-.1,sx=.3,push=.04)
     return dict(upd=upd)
 SHOTS['CALLED']=s_CALLED
 QP=(6.0,0,-90)
