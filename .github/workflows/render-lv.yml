@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: lv-render-r7
+  group: lv-render-r8
   cancel-in-progress: false
 jobs:
   render:

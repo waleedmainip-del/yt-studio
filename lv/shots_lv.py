@@ -514,7 +514,7 @@ def s_NEVERFLY():
     qila(table=True); FILLE[0]=12; st=empty((0,3.3,1.5)); obox((0,-.9,0),(.014,.9,.014),M('#3A2618',.6),0,st); obox((0,-1.82,0),(.03,.04,.03),M('#C9A24A',.3,metal=.8),.01,st)
     def upd(t):
         tap=max([max(0,1-abs(t-ws(i)-.06)/.09) for i in (294,295,296,297)]); st.rotation_euler=(R(-13-2.6*tap),0,R(-2)); sh=.012*tap
-        cam2(t,(0,.1,3.7+sh),(0,.45,3.1+sh),(.06,1.42,1.05),40)
+        cam2(t,(0,-.22,3.7+sh),(0,.13,3.1+sh),(.06,1.10,1.05),40)
     return dict(upd=upd)
 SHOTS['NEVERFLY']=s_NEVERFLY
 def gob(H,s=1): return in_hand(H,s,lambda e:(ocyl((0,-.12,.08),.07,.14,M('#C9A24A',.3,metal=.9),e,rot=(0,0,0),seg=10,r2=.05),ocyl((0,-.12,-.04),.015,.12,M('#C9A24A',.3,metal=.9),e,rot=(0,0,0),seg=6),ocyl((0,-.12,-.1),.05,.015,M('#C9A24A',.3,metal=.9),e,rot=(0,0,0),seg=10)))
