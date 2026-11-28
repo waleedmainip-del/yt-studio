@@ -1,0 +1,412 @@
+[
+{
+"t": 0.4,
+"a": "dadi",
+"b": "STATIC",
+"n": 772,
+"objs": [
+"bowl.018",
+"bowl.019",
+"bowl.020",
+"dining.008",
+"dining.009",
+"dining.013"
+]
+},
+{
+"t": 0.4,
+"a": "dadi",
+"b": "hamza",
+"n": 413
+},
+{
+"t": 0.4,
+"a": "hamza",
+"b": "STATIC",
+"n": 860,
+"objs": [
+"dining.008",
+"dining.009",
+"dining.011",
+"dining.013",
+"tinday",
+"tinday.001"
+]
+},
+{
+"t": 0.4,
+"a": "hamza",
+"b": "zoya",
+"n": 471
+},
+{
+"t": 0.4,
+"a": "zoya",
+"b": "STATIC",
+"n": 639,
+"objs": [
+"bowl.054",
+"bowl.055",
+"bowl.058",
+"bowl.059",
+"dining.008",
+"dining.009"
+]
+},
+{
+"t": 0.4,
+"a": "abbu",
+"b": "STATIC",
+"n": 1182,
+"objs": [
+"bowl.072",
+"bowl.073",
+"bowl.074",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 0.4,
+"a": "ammi",
+"b": "STATIC",
+"n": 1015,
+"objs": [
+"bowl.090",
+"bowl.091",
+"bowl.092",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 1.1,
+"a": "dadi",
+"b": "STATIC",
+"n": 772,
+"objs": [
+"bowl.018",
+"bowl.019",
+"bowl.020",
+"dining.008",
+"dining.009",
+"dining.013"
+]
+},
+{
+"t": 1.1,
+"a": "dadi",
+"b": "hamza",
+"n": 362
+},
+{
+"t": 1.1,
+"a": "hamza",
+"b": "STATIC",
+"n": 895,
+"objs": [
+"an.003",
+"bowl.056",
+"bowl.057",
+"bowl.058",
+"bowl.062",
+"bowl.063"
+]
+},
+{
+"t": 1.1,
+"a": "hamza",
+"b": "zoya",
+"n": 186
+},
+{
+"t": 1.1,
+"a": "zoya",
+"b": "STATIC",
+"n": 594,
+"objs": [
+"bowl.054",
+"bowl.055",
+"dining.008",
+"dining.009",
+"fr.009",
+"fr.010"
+]
+},
+{
+"t": 1.1,
+"a": "abbu",
+"b": "STATIC",
+"n": 1182,
+"objs": [
+"bowl.072",
+"bowl.073",
+"bowl.074",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 1.1,
+"a": "ammi",
+"b": "STATIC",
+"n": 1015,
+"objs": [
+"bowl.090",
+"bowl.091",
+"bowl.092",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 1.7,
+"a": "dadi",
+"b": "STATIC",
+"n": 772,
+"objs": [
+"bowl.018",
+"bowl.019",
+"bowl.020",
+"dining.008",
+"dining.009",
+"dining.013"
+]
+},
+{
+"t": 1.7,
+"a": "dadi",
+"b": "hamza",
+"n": 286
+},
+{
+"t": 1.7,
+"a": "hamza",
+"b": "STATIC",
+"n": 1567,
+"objs": [
+"an.001",
+"an.003",
+"bowl.020",
+"bowl.021",
+"bowl.022",
+"bowl.023"
+]
+},
+{
+"t": 1.7,
+"a": "hamza",
+"b": "zoya",
+"n": 355
+},
+{
+"t": 1.7,
+"a": "zoya",
+"b": "STATIC",
+"n": 639,
+"objs": [
+"bowl.054",
+"bowl.055",
+"bowl.058",
+"bowl.059",
+"dining.008",
+"dining.009"
+]
+},
+{
+"t": 1.7,
+"a": "abbu",
+"b": "STATIC",
+"n": 1182,
+"objs": [
+"bowl.072",
+"bowl.073",
+"bowl.074",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 1.7,
+"a": "ammi",
+"b": "STATIC",
+"n": 1015,
+"objs": [
+"bowl.090",
+"bowl.091",
+"bowl.092",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 2.4,
+"a": "dadi",
+"b": "STATIC",
+"n": 794,
+"objs": [
+"bowl.018",
+"bowl.019",
+"bowl.020",
+"bowl.040",
+"dining.008",
+"dining.009"
+]
+},
+{
+"t": 2.4,
+"a": "dadi",
+"b": "hamza",
+"n": 302
+},
+{
+"t": 2.4,
+"a": "hamza",
+"b": "STATIC",
+"n": 1088,
+"objs": [
+"bowl.036",
+"bowl.037",
+"bowl.038",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 2.4,
+"a": "hamza",
+"b": "zoya",
+"n": 193
+},
+{
+"t": 2.4,
+"a": "zoya",
+"b": "STATIC",
+"n": 594,
+"objs": [
+"bowl.054",
+"bowl.055",
+"dining.008",
+"dining.009",
+"fr.009",
+"fr.010"
+]
+},
+{
+"t": 2.4,
+"a": "abbu",
+"b": "STATIC",
+"n": 1182,
+"objs": [
+"bowl.072",
+"bowl.073",
+"bowl.074",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 2.4,
+"a": "ammi",
+"b": "STATIC",
+"n": 1015,
+"objs": [
+"bowl.090",
+"bowl.091",
+"bowl.092",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 3.4,
+"a": "dadi",
+"b": "STATIC",
+"n": 794,
+"objs": [
+"bowl.018",
+"bowl.019",
+"bowl.020",
+"bowl.040",
+"dining.008",
+"dining.009"
+]
+},
+{
+"t": 3.4,
+"a": "dadi",
+"b": "hamza",
+"n": 302
+},
+{
+"t": 3.4,
+"a": "hamza",
+"b": "STATIC",
+"n": 1088,
+"objs": [
+"bowl.036",
+"bowl.037",
+"bowl.038",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 3.4,
+"a": "hamza",
+"b": "zoya",
+"n": 212
+},
+{
+"t": 3.4,
+"a": "zoya",
+"b": "STATIC",
+"n": 613,
+"objs": [
+"bowl.054",
+"bowl.055",
+"bowl.058",
+"dining.008",
+"dining.009",
+"fr.009"
+]
+},
+{
+"t": 3.4,
+"a": "abbu",
+"b": "STATIC",
+"n": 1182,
+"objs": [
+"bowl.072",
+"bowl.073",
+"bowl.074",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+},
+{
+"t": 3.4,
+"a": "ammi",
+"b": "STATIC",
+"n": 1015,
+"objs": [
+"bowl.090",
+"bowl.091",
+"bowl.092",
+"dining.008",
+"dining.009",
+"dining.011"
+]
+}
+]
