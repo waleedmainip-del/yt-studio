@@ -167,7 +167,7 @@ def s_LOOKUP():
     a,d,w=room()
     def upd(t):
         wsit(w,t); standp(a,t,*AS); a['root'].location[2]=-40; pstand(d,t,*PS,flap=.5); k=1-.6*ease(t/.5); claws(d,t,k); fc(d,'worry'); look_at(d,(AS[0],AS[1],1.9),.8)
-        u=ease(t/(we(74)+.05)); dn=ease((t-we(75)+.1)/.45); z=.35+2.25*u-1.5*dn; camset((AS[0]+.3,AS[1]-.2,1.75),(PS[0],PS[1],z),40,8)
+        u=ease(t/(we(74)+.05)); dn=ease((t-we(75)+.1)/.45); z=1.0+.85*u-.7*dn; camset((AS[0]+.3,AS[1]-.2,1.75),(PS[0],PS[1],z),40,8)
     return dict(upd=upd)
 SHOTS['LOOKUP']=s_LOOKUP
 def s_GORA():
