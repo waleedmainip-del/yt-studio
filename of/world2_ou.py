@@ -57,7 +57,12 @@ def rooftop(towers=True):
             if 0<q<n: B.ico((x,y,z-.07),.065,BULB,sub=1)
     # hero table + chair, the wall of plates (towers of empties stand on crates right beside him and behind him)
     T=TBL_H
-    wtable(0,0,.9,.46); dchair(0,.84,0)
+    CLOTH=M('#EFE6D2',.85,kind='fabric'); BAND=M('#1F5A4A',.85,kind='fabric')
+    def drape(tx,ty,hw,hd):
+        """table cover hanging on the front + sides (open on the sitter's side)"""
+        B.box((tx,ty,T+.004),(hw+.02,hd+.02,.004),CLOTH,.0); B.box((tx,ty-hd-.022,T-.42),(hw+.02,.008,.43),CLOTH,.0); B.box((tx,ty-hd-.032,.3),(hw+.02,.004,.05),BAND,.0)
+        for sx in (-1,1): B.box((tx+sx*(hw+.022),ty,T-.42),(.008,hd+.02,.43),CLOTH,.0); B.box((tx+sx*(hw+.032),ty,.3),(.004,hd+.02,.05),BAND,.0)
+    wtable(0,0,.9,.46); dchair(0,.84,0); drape(0,0,.9,.46)
     TOPZ=T
     if towers:
         CR=M('#6A4A2E',.7,kind='wood')
@@ -69,7 +74,7 @@ def rooftop(towers=True):
         for i in range(3): B.cyl((-.5+.02*i,-.2,T+.07+.012*i),.135,.01,M('#E2C28A',.8),seg=12,rot=(0,0,i))
     # background tables with diners' food
     for tx,ty in ((-4.7,4.4),(4.5,4.8)):
-        wtable(tx,ty,1.55,.46); dchair(tx-.95,ty+.84,0); dchair(tx+.95,ty+.84,0)
+        wtable(tx,ty,1.55,.46); dchair(tx-.95,ty+.84,0); dchair(tx+.95,ty+.84,0); drape(tx,ty,1.55,.46)
         desi_bowl(tx-.93,ty+.16,T,'#C2591E',seed=int(tx)); desi_bowl(tx+.97,ty+.16,T,'#D9A82E',seed=int(ty)); B.cyl((tx,ty-.12,T+.03),.17,.06,WICK,seg=14); B.cyl((tx,ty-.12,T+.065),.15,.012,M('#E2C28A',.8),seg=12)
     # tandoor corner, planters, lantern posts
     B.cyl((-7.2,7.6,.55),.62,1.1,CLAY,seg=16,r2=.5); B.cyl((-7.2,7.6,1.11),.4,.02,M('#FF8A3A',.4,emit=2.0),seg=14); B.box((-6.0,7.9,.4),(.45,.4,.4),PLAS,.03)
@@ -105,11 +110,12 @@ def tinday_dish(parent=None):
 DIN=dict(TZ=TBL_H+.002,
          seat={'hamza':(0,2.164,0),'dadi':(-1.063,.895,72),'zoya':(-1.0035,-.62,72),'abbu':(1.153,.918,-72),'ammi':(1.097,-.596,-72)},
          sh={'hamza':.52,'dadi':.6,'zoya':.72,'abbu':.52,'ammi':.58})
-def dining():
+def dining(ceil=True):
     r=random.Random(3)
     FLOOR=M('#D9CDB8',.35,kind='tile',h2='#CFC2AC',sc=1.6,spec=.5); WALL=M('#D8C6A4',.9,kind='wall'); DADO=M('#B99F78',.85,kind='wall'); WHT=M('#F2EEE6',.8)
     B.box((0,-1,-.05),(6.5,6,.05),FLOOR,0); B.box((0,3.5,1.75),(6.5,.1,1.75),WALL,0); B.box((0,3.38,.5),(6.5,.03,.5),DADO,.01); B.box((0,3.36,1.02),(6.5,.04,.03),M('#8A6A44',.6,kind='wood'),.01)
-    B.box((-6.4,-1,1.75),(.1,6,1.75),WALL,0); B.box((6.4,-1,1.75),(.1,6,1.75),WALL,0); B.box((0,-1,3.55),(6.5,6,.05),WHT,0); B.box((0,-7.0,1.75),(6.5,.1,1.75),WALL,0)
+    B.box((-6.4,-1,1.75),(.1,6,1.75),WALL,0); B.box((6.4,-1,1.75),(.1,6,1.75),WALL,0); B.box((0,-7.0,1.75),(6.5,.1,1.75),WALL,0)
+    if ceil: B.box((0,-1,3.55),(6.5,6,.05),WHT,0)
     B.box((0,.25,.006),(2.15,2.95,.006),M('#8E2A3A',.9,kind='fabric'),.0); B.box((0,.25,.009),(1.95,2.75,.006),M('#C9A24A',.9,kind='fabric'),.0); B.box((0,.25,.012),(1.82,2.62,.006),M('#7A2233',.9,kind='fabric'),.0)
     # long dining table (toward the camera) with a runner; Hamza's chair at the head, two chairs on each side angled a little to the room
     T=TBL_H
@@ -117,7 +123,8 @@ def dining():
     for k,(x,y,rz) in DIN['seat'].items(): dchair(x,y,rz,cush=DIN['sh'][k]-SEAT_H)
     # things on the table that are NOT loaded fries (ignored now): covered handi, roti hot-pot, water jug
     B.cyl((0,-1.2,T+.075),.16,.14,STEEL,seg=18); B.cyl((0,-1.2,T+.155),.17,.025,STEEL,seg=18); B.ico((0,-1.2,T+.18),.03,M('#1E1E22',.5),sub=1)
-    B.cyl((0,-.2,T+.055),.18,.1,M('#C8372D',.5),seg=18); B.cyl((0,-.2,T+.115),.19,.03,M('#F4F1EA',.5),seg=18)
+    B.cyl((0,-.2,T+.055),.18,.1,M('#C8372D',.5),seg=18); B.cyl((0,-.2,T+.115),.19,.03,M('#A82A22',.5),seg=18); B.ico((0,-.2,T+.14),.035,M('#F4F1EA',.5),sub=1)
+    B.box((0,-1.622,T-.3),(.82,.008,.31),M('#F1E7D2',.85,kind='fabric'),.0); B.box((0,-1.632,T-.52),(.82,.004,.04),M('#B5542E',.85,kind='fabric'),.0)      # cloth hanging over the near end
     B.cyl((0,-.7,T+.115),.07,.22,M('#BFE3F2',.1,spec=1.0,alpha=.45),seg=12)
     # back wall: sideboard with crockery, frames either side of the head chair, clock, lamp table; left wall window; ceiling fan
     sx=-2.35
