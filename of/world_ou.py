@@ -50,11 +50,11 @@ def adopt(objs,e):
     return e
 ORANGE='#F06A22'; OBLUE='#1E76DE'; BOWLC='#E8A030'
 # ---------------------------------------------------------------- the loaded fries (from the product photo: thick fries, crispy chicken, cheese drizzle, olive rings, mushroom slices, red crumbs)
-BR_T=.27; BR_B=.205; BH_=.2
+BR_T=.27; BR_B=.208; BH_=.25
 def fries_bowl(hero=False,seed=1,food=True,eaten=0.0):
     e=empty((0,0,0)); r=random.Random(seed); Bb=Batch()
-    WHT=M('#F4F1EA',.55); FRY=M('#E9B24C',.55,kind='fabric',spec=.25,sc=.5); FRY2=M('#F2C96E',.55,kind='fabric',spec=.25,sc=.5); FRYD=M('#D99A38',.6,kind='fabric',spec=.2,sc=.5)
-    CH=M('#C88838',.8,kind='scales',sc=2.4,spec=.2); CH2=M('#B5722C',.8,kind='scales',sc=2.4,spec=.2); CHZ=M('#F7C62E',.2,spec=.7,emit=.12)
+    WHT=M('#F4F1EA',.55); FRY=M('#DCA034',.55,kind='fabric',spec=.25,sc=.5); FRY2=M('#E8B84E',.55,kind='fabric',spec=.25,sc=.5); FRYD=M('#C78A2A',.6,kind='fabric',spec=.2,sc=.5)
+    CH=M('#B5742A',.8,kind='scales',sc=2.4,spec=.2); CH2=M('#A0601F',.8,kind='scales',sc=2.4,spec=.2); CHZ=M('#F4AE1C',.22,spec=.7)
     OLV=M('#1A181B',.22,spec=.8); OLH=M('#A8782A',.5); MSH=M('#BBA890',.6); MSHD=M('#8C735C',.65); RED=[M('#D9402A',.6),M('#E9642C',.6),M('#C4301E',.6)]
     seg=48 if hero else 28
     frustum_uv(BR_B,BR_T,0,BH_,seg,img_mat(TEX+'bowl.png',rough=.5,spec=.25),e)                       # printed outer wall
@@ -69,9 +69,9 @@ def fries_bowl(hero=False,seed=1,food=True,eaten=0.0):
     # chicken first (the drizzle drapes over it)
     nC=7 if hero else 5; CK=[]
     for i in range(nC):
-        a=2*pi*i/nC+r.uniform(-.35,.35); d_=r.uniform(.05,.15) if i else .02; rc=r.uniform(.05,.062); CK.append((d_*math.cos(a),d_*math.sin(a),0,rc))
+        a=2*pi*i/nC+r.uniform(-.35,.35); d_=r.uniform(.07,.155) if i else .02; rc=r.uniform(.056,.07); CK.append((d_*math.cos(a),d_*math.sin(a),0,rc))
     def heap(x,y):
-        rr=math.hypot(x,y); return .185+.10*max(0,1-(rr/.27)**2)
+        rr=math.hypot(x,y); return BH_-.015+.11*max(0,1-(rr/.27)**2)
     CK=[(x,y,heap(x,y)+rc*.45,rc) for x,y,_,rc in CK]
     def top(x,y):
         z=heap(x,y)
@@ -79,7 +79,7 @@ def fries_bowl(hero=False,seed=1,food=True,eaten=0.0):
             d2=(x-cx)**2+(y-cy)**2
             if d2<rc*rc: z=max(z,cz+math.sqrt(rc*rc-d2)*.92)
         return z
-    Bb.ico((0,0,.135),.245,FRYD,sc=(1,1,.52),sub=2)                                                    # packed fries underneath
+    Bb.ico((0,0,BH_-.065),.245,FRYD,sc=(1,1,.52),sub=2)                                                    # packed fries underneath
     nF=58 if hero else 34
     for i in range(nF):
         a=r.uniform(0,6.28); d_=(.035+.2*math.sqrt(r.random())) if i>6 else r.uniform(0,.06); p_=R(r.uniform(4,34)) if d_>.08 else R(r.uniform(-20,20)); ln=r.uniform(.085,.13); th=r.uniform(.017,.021)
@@ -89,9 +89,9 @@ def fries_bowl(hero=False,seed=1,food=True,eaten=0.0):
         m=CH if i%2 else CH2; Bb.ico((cx,cy,cz),rc,m,sc=(1.08,.95,.82),sub=2,rot=(r.uniform(0,3),r.uniform(0,3),r.uniform(0,3)))
         for k in range(5): a=r.uniform(0,6.28); b=r.uniform(-.2,.9); Bb.ico((cx+rc*.8*math.cos(a)*math.cos(b),cy+rc*.8*math.sin(a)*math.cos(b),cz+rc*.6*math.sin(b)),rc*r.uniform(.3,.45),m,sub=1,rot=(r.uniform(0,3),0,r.uniform(0,3)))
     # cheese drizzle: a zig-zag ribbon across the top + a few drips
-    N=70 if hero else 40; pts=[]; rad=.0125 if hero else .014
+    N=84 if hero else 44; pts=[]; rad=.0155 if hero else .016
     for k in range(N+1):
-        s=k/N; x=-.19+.38*s; env=math.sqrt(max(0,1-(x/.2)**2)); y=.15*env*math.sin(2*pi*4.6*s+.6); pts.append((x,y,top(x,y)+rad*.7))
+        s=k/N; x=-.2+.4*s; env=math.sqrt(max(0,1-(x/.21)**2)); y=.165*env*math.sin(2*pi*5.2*s+.6); pts.append((x,y,top(x,y)+rad*.7))
     for a_,b_ in zip(pts,pts[1:]):
         va=Vector(a_); vb=Vector(b_); d=vb-va; c=(va+vb)/2; Bb.cyl(tuple(c),rad,d.length,CHZ,rot=tuple(d.to_track_quat('Z','Y').to_euler()),seg=8); Bb.ico(a_,rad*1.04,CHZ,sub=1)
     for i in range(4 if hero else 2):
@@ -100,14 +100,14 @@ def fries_bowl(hero=False,seed=1,food=True,eaten=0.0):
     # olive rings
     for i in range(9 if hero else 6):
         a=2*pi*i/(9 if hero else 6)+r.uniform(-.3,.3); d_=r.uniform(.05,.17); x=d_*math.cos(a); y=d_*math.sin(a); z=top(x,y)+.022; rot=(r.uniform(-.35,.35),r.uniform(-.35,.35),0)
-        Bb.cyl((x,y,z),.03,.012,OLV,rot=rot,seg=14); Bb.cyl((x,y,z+.003),.013,.012,OLH,rot=rot,seg=10)
+        Bb.cyl((x,y,z),.036,.014,OLV,rot=rot,seg=14); Bb.cyl((x,y,z+.003),.015,.014,OLH,rot=rot,seg=10)
     # mushroom slices
     for i in range(6 if hero else 4):
         a=2*pi*i/(6 if hero else 4)+r.uniform(.2,.8); d_=r.uniform(.04,.15); x=d_*math.cos(a); y=d_*math.sin(a); z=top(x,y)+.02; yaw=r.uniform(0,6.28); tl=r.uniform(-.3,.3)
-        Bb.box((x,y,z),(.04,.022,.007),MSH,.006,rot=(tl,0,yaw)); Bb.box((x+.03*math.cos(yaw+pi/2),y+.03*math.sin(yaw+pi/2),z-.002),(.015,.02,.007),MSH,.005,rot=(tl,0,yaw)); Bb.box((x,y,z+.005),(.04,.006,.004),MSHD,.002,rot=(tl,0,yaw))
+        Bb.box((x,y,z),(.052,.028,.008),MSH,.007,rot=(tl,0,yaw)); Bb.box((x+.038*math.cos(yaw+pi/2),y+.038*math.sin(yaw+pi/2),z-.002),(.019,.024,.008),MSH,.006,rot=(tl,0,yaw)); Bb.box((x,y,z+.006),(.052,.007,.004),MSHD,.002,rot=(tl,0,yaw))
     # red crumbs
-    for i in range(80 if hero else 36):
-        a=r.uniform(0,6.28); d_=.19*math.sqrt(r.random()); x=d_*math.cos(a); y=d_*math.sin(a); Bb.ico((x,y,top(x,y)+r.uniform(.012,.026)),r.uniform(.005,.011),r.choice(RED),sub=1,rot=(r.uniform(0,3),r.uniform(0,3),0))
+    for i in range(120 if hero else 46):
+        a=r.uniform(0,6.28); d_=.19*math.sqrt(r.random()); x=d_*math.cos(a); y=d_*math.sin(a); Bb.ico((x,y,top(x,y)+r.uniform(.014,.03)),r.uniform(.007,.014),r.choice(RED),sub=1,rot=(r.uniform(0,3),r.uniform(0,3),0))
     return adopt(Bb.done('bowl'),e)
 def one_fry(parent,loc=(0,0,0),rot=(0,0,0)):
     return obox(loc,(.02,.02,.09),M('#E9B24C',.55,kind='fabric',spec=.25,sc=.5),.006,parent,rot=rot)
@@ -174,7 +174,7 @@ def branch(side_tables=True,lot_cars=True):
     r=random.Random(4)
     ASPH=M('#55565B',.9,kind='asphalt'); CONC=M('#B7B3AA',.85,kind='wall'); TILE=M('#C9C3B6',.6,kind='tile',h2='#BDB6A8',sc=3.2); WHITE=M('#F1EEE6',.7); CLAD=M('#35363B',.7,kind='wall'); LINE=M('#C9CCD2',.5)
     BLUE=M(OBLUE,.55,spec=.35); ORG=M(ORANGE,.5,spec=.3); CREAMW=M('#E7DDC7',.8,kind='wall'); GLASS=M('#22303A',.06,spec=1.0); GLASS2=M('#5E8F9A',.08,spec=1.0); FRAME=M('#191A1E',.4,metal=.4); WOOD=M('#7A4E2C',.6,kind='wood')
-    RED=M('#D96A5E',.75,kind='fabric',spec=.15); WSTR=M('#F3ECDD',.75,kind='fabric',spec=.15)
+    RED=M('#CF6E62',.75,kind='fabric',spec=.15); WSTR=M('#EFE7D6',.75,kind='fabric',spec=.15)
     # ---- ground: lot, road, side street
     B.box((0,-6,-.05),(40,24,.05),ASPH,0); B.box((1.35,3.65,PL/2),(7.85+.0,6.35,PL/2),TILE,.01)          # plinth: x -6.5..9.2, y -2.7..10
     B.box((1.35,AWO-.06,PL/2),(7.9,.06,PL/2+.002),WHITE,.01); B.box((SXO+.06,3.65,PL/2),(.06,6.4,PL/2+.002),WHITE,.01)
@@ -221,9 +221,9 @@ def branch(side_tables=True,lot_cars=True):
     B.box(((SX-BWH)/2,(AWI+0)/2+.0,(ZF0+ZF1)/2),(BWH+(SX-BWH)/2,(0-AWI)/2+.02,(ZF1-ZF0)/2),BLUE,.02)
     B.box((BWH+(SX-BWH)/2,BDP/2,(ZF0+ZF1)/2),((SX-BWH)/2,BDP/2,(ZF1-ZF0)/2),BLUE,.02)
     B.box(((SX-BWH)/2,AWI-.02,ZF1-.03),(BWH+(SX-BWH)/2+.03,.04,.04),M(shade(OBLUE,.8),.5),.01); B.box((SX+.02,BDP/2,ZF1-.03),(.04,BDP/2+.2,.04),M(shade(OBLUE,.8),.5),.01)
-    pw=2.9; ph=pw*1091/1189
-    img_plane('pomys.png',(-1.2,AWI-.05,(ZF0+ZF1)/2+.1),pw*.62,ph*.62,(0,-1,0),alpha=True,rough=.45,emit=.1)
-    img_plane('pomys.png',(SX+.05,4.6,(ZF0+ZF1)/2+.1),pw*.62,ph*.62,(1,0,0),alpha=True,rough=.45,emit=.1)
+    pw=2.75; ph=pw*1091/1189
+    img_plane('pomys.png',(-1.2,AWI-.05,(ZF0+ZF1)/2+.3),pw,ph,(0,-1,0),alpha=True,rough=.45,emit=.1)
+    img_plane('pomys.png',(SX+.05,4.6,(ZF0+ZF1)/2+.3),pw,ph,(1,0,0),alpha=True,rough=.45,emit=.1)
     # ---- striped awning (front + hip + side) with its valance
     def stripe_f(a,b,m):
         ya=AWI-max(0,a-SX); yb=AWI-max(0,b-SX); B.poly([(a,AWO,AWZ),(b,AWO,AWZ),(b,yb,awz(AWI-yb)),(a,ya,awz(AWI-ya))],m)
