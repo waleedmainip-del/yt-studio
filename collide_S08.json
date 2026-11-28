@@ -1,0 +1,236 @@
+[
+{
+"t": 0.3,
+"a": "staff1",
+"b": "STATIC",
+"n": 6,
+"objs": [
+"branch.001"
+]
+},
+{
+"t": 0.3,
+"a": "f0",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f1",
+"b": "STATIC",
+"n": 116,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f2",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f4",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f5",
+"b": "STATIC",
+"n": 160,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f6",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f7",
+"b": "STATIC",
+"n": 24,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f8",
+"b": "STATIC",
+"n": 112,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f9",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f10",
+"b": "STATIC",
+"n": 24,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f12",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 0.3,
+"a": "f14",
+"b": "STATIC",
+"n": 28,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "staff2",
+"b": "STATIC",
+"n": 12,
+"objs": [
+"branch.001"
+]
+},
+{
+"t": 2.0,
+"a": "f0",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f1",
+"b": "STATIC",
+"n": 116,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f2",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f4",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f5",
+"b": "STATIC",
+"n": 160,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f6",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f7",
+"b": "STATIC",
+"n": 24,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f8",
+"b": "STATIC",
+"n": 112,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f9",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f10",
+"b": "STATIC",
+"n": 28,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f12",
+"b": "STATIC",
+"n": 96,
+"objs": [
+"branch"
+]
+},
+{
+"t": 2.0,
+"a": "f14",
+"b": "STATIC",
+"n": 24,
+"objs": [
+"branch"
+]
+}
+]
