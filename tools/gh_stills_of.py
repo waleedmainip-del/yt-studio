@@ -1,6 +1,6 @@
 # GitHub runner: QC stills + collision report for a list of (shot, "t1,t2,..")
 import json, os, subprocess, sys
-J=int(sys.argv[1]); _SJ=json.load(open('ouii/stills.json')); EXTRA=_SJ.get('env',{})
+J=int(sys.argv[1]); _SJ=json.load(open('of/stills.json')); EXTRA=_SJ.get('env',{})
 os.makedirs(os.path.join(os.environ['GITHUB_WORKSPACE'],'gh_out'),exist_ok=True)
 if J>=len(_SJ['jobs']): sys.exit(0)
 items=_SJ['jobs'][J]

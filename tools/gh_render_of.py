@@ -1,6 +1,6 @@
 # GitHub runner: render this job's (shot, F0, F1) pieces with the local pipeline and encode each piece.
 import json, os, subprocess, sys, time
-J = int(sys.argv[1]); pieces = json.load(open('ouii/jobs.json'))['jobs'][J]
+J = int(sys.argv[1]); pieces = json.load(open('of/jobs.json'))['jobs'][J]
 RF = '/home/claude/ouii'; out = os.path.join(os.environ['GITHUB_WORKSPACE'], 'gh_out'); os.makedirs(out, exist_ok=True)
 status = []
 for shot, f0, f1 in pieces:

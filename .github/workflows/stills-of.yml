@@ -1,23 +1,21 @@
-name: Render Ouii shots
+name: Ouii Fries QC stills
 on:
-  workflow_dispatch:
   push:
-    branches: [ouii-film]
-    paths: ["ouii/jobs.json"]
+    branches: [of-film]
+    paths: ["of/stills.json"]
 permissions:
   contents: write
 concurrency:
-  group: ouii-render
-  cancel-in-progress: false
+  group: of-stills
+  cancel-in-progress: true
 jobs:
-  render:
+  stills:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 45
     strategy:
       fail-fast: false
-      max-parallel: 18
       matrix:
-        job: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+        job: [0,1,2,3,4,5,6,7]
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender 4.0.2
@@ -40,17 +38,17 @@ jobs:
       - name: Link project path
         run: |
           sudo mkdir -p /home/claude
-          sudo ln -sfn "$GITHUB_WORKSPACE/ouii" /home/claude/ouii
-          mkdir -p ouii/frames ouii/stills
-      - name: Render pieces
-        run: python3 tools/gh_render_ouii.py ${{ matrix.job }}
-      - name: Push results branch
+          sudo ln -sfn "$GITHUB_WORKSPACE/of" /home/claude/ouii
+          mkdir -p of/frames of/stills
+      - name: Stills
+        run: python3 tools/gh_stills_of.py ${{ matrix.job }}
+      - name: Push results
         if: always()
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          B=render/ouii-${{ github.run_id }}-j${{ matrix.job }}
+          B=stills/of-${{ github.run_id }}-j${{ matrix.job }}
           mkdir -p gh_out && cd gh_out
           git init -q && git checkout -q -b $B && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "ouii render job ${{ matrix.job }}" --allow-empty
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "ouii stills job ${{ matrix.job }}" --allow-empty
           for k in 1 2 3; do git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/$B && break; sleep 5; done

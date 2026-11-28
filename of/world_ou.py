@@ -1,5 +1,5 @@
 # ================================================================ OUII sample — textures, loaded fries, the branch (built from the client's photos)
-TEX='/home/claude/ouii/tex/'
+TEX='/home/claude/ouii/tex/'; WM_AR=613/1332
 _IM={}
 def img_mat(path,emit=0.0,alpha=False,rough=.6,spec=.3):
     k=(path,emit,alpha,rough,spec)
@@ -168,7 +168,7 @@ def round_sign(loc,r,n=(0,-1,0),th=.12,parent=None,emit=.25,logo=.62):
     """the round orange ouii sign: thick disc + printed face"""
     a=math.atan2(n[0],-n[1]); e=empty(loc,parent,rot=(0,0,a))
     ocyl((0,th/2,0),r,th,M(ORANGE,.45,emit=emit*.6),e,rot=(R(90),0,0),seg=40); ocyl((0,th/2,0),r*1.02,th*.5,M(shade(ORANGE,.8),.5),e,rot=(R(90),0,0),seg=40)
-    w=2*r*logo; img_plane('ouii_w.png',(0,-.012,r*.02),w,w*646/1464,(0,-1,0),emit=emit+.35,parent=e,alpha=True)
+    w=2*r*logo; img_plane('ouii_w.png',(0,-.012,r*.02),w,w*WM_AR,(0,-1,0),emit=emit+.35,parent=e,alpha=True)
     return e
 def branch(side_tables=True,lot_cars=True):
     r=random.Random(4)

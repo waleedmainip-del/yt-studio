@@ -5,34 +5,18 @@ T='/home/claude/ouii/tex/'; F='/home/claude/ouii/fonts/'
 ORANGE=(240,106,34); CREAM=(246,236,220); NAVY=(27,52,84); BOWL=(232,160,48); WHITE=(250,248,244)
 SS=4  # supersample
 
-def wordmark(h, col=WHITE, pad=0.18, tilt=10.0):
-    """the 'ouii' wordmark: ring o, round u, two leaning i's with dots (traced from the bowl + round sign). returns RGBA, x-height = h px"""
-    S=0.30*h; gap=0.15*h; o_d=1.05*h; u_w=0.98*h; i_w=S*1.04; i_h=0.92*h; dot=S*0.98; dgap=0.14*h
-    asc=dot+dgap; W=int(o_d+gap+u_w+gap+i_w+gap*0.95+i_w+2*pad*h+0.25*h); H=int(h+asc+2*pad*h)
-    im=Image.new('RGBA',(W*SS,H*SS),(0,0,0,0)); d=ImageDraw.Draw(im); k=SS
-    x=pad*h; base=pad*h+asc+h          # baseline y
-    def E(cx,cy,rx,ry,fill): d.ellipse(((cx-rx)*k,(cy-ry)*k,(cx+rx)*k,(cy+ry)*k),fill=fill)
-    # o
-    cx=x+o_d/2; cy=base-h/2; E(cx,cy,o_d/2,o_d/2,col+(255,)); E(cx,cy,o_d/2-S,o_d/2-S,(0,0,0,0)); x+=o_d+gap
-    # u : two stems with round tops + half ring at the bottom
-    r=u_w/2; top=base-h; cyb=base-r
-    d.rounded_rectangle((x*k,top*k,(x+S)*k,(cyb)*k+1),radius=S/2*k,fill=col+(255,)); d.rectangle((x*k,(top+S/2)*k,(x+S)*k,cyb*k),fill=col+(255,))
-    d.rounded_rectangle(((x+u_w-S)*k,top*k,(x+u_w)*k,(cyb)*k+1),radius=S/2*k,fill=col+(255,)); d.rectangle(((x+u_w-S)*k,(top+S/2)*k,(x+u_w)*k,cyb*k),fill=col+(255,))
-    d.pieslice(((x)*k,(cyb-r)*k,(x+u_w)*k,(cyb+r)*k),0,180,fill=col+(255,))
-    d.pieslice(((x+S)*k,(cyb-r+S)*k,(x+u_w-S)*k,(cyb+r-S)*k),0,180,fill=(0,0,0,0)); d.rectangle(((x+S)*k,(top)*k,(x+u_w-S)*k,cyb*k),fill=(0,0,0,0))
-    x+=u_w+gap
-    # i, i : drawn upright on a tile, rotated, pasted
-    for n in range(2):
-        tw=int((i_w+0.5*h)*k); th=int((h+asc+0.3*h)*k); t=Image.new('RGBA',(tw,th),(0,0,0,0)); td=ImageDraw.Draw(t)
-        cxx=tw/2; by=th-0.15*h*k
-        td.rounded_rectangle((cxx-i_w/2*k,by-i_h*k,cxx+i_w/2*k,by),radius=i_w/2*k,fill=col+(255,))
-        td.ellipse((cxx-dot/2*k,by-(i_h+dgap+dot)*k,cxx+dot/2*k,by-(i_h+dgap)*k),fill=col+(255,))
-        t=t.rotate(-tilt,resample=Image.BICUBIC,center=(cxx,by))
-        im.alpha_composite(t,(int((x+i_w/2)*k-cxx),int(base*k-by)))
-        x+=i_w+gap*0.95
-    im=im.resize((W,H),Image.LANCZOS); bb=im.getbbox(); m=int(0.06*h)
-    return im.crop((max(0,bb[0]-m),max(0,bb[1]-m),min(W,bb[2]+m),min(H,bb[3]+m)))
-
+_SRC=None
+def _trace():
+    """the real wordmark as traced for the first OUII film (prev/assets/logo_white.png), with its jagged polygon edges rounded off"""
+    global _SRC
+    if _SRC is None:
+        a=Image.open('/home/claude/ouii/prev/assets/logo_white.png').split()[3]; a=a.resize((a.width*2,a.height*2),Image.LANCZOS).filter(ImageFilter.GaussianBlur(9)).point(lambda v:255 if v>127 else 0).filter(ImageFilter.GaussianBlur(1.6))
+        _SRC=a.crop(a.getbbox())
+    return _SRC
+def wordmark(h, col=WHITE, pad=0.0, tilt=0.0):
+    """RGBA wordmark whose 'o' is h px tall"""
+    a=_trace(); k=h/(a.height*0.745); a2=a.resize((max(1,int(a.width*k)),max(1,int(a.height*k))),Image.LANCZOS); m=int(0.06*h)
+    im=Image.new('RGBA',(a2.width+2*m,a2.height+2*m),col+(0,)); im.paste(Image.new('RGBA',a2.size,col+(255,)),(m,m),a2); return im
 def save(im,name): im.save(T+name); print(name,im.size)
 
 # 1) wordmark, white on transparent
@@ -42,7 +26,7 @@ wmc=wordmark(330,col=CREAM)
 # 3) round sign face (orange with the wordmark) - used on the disc faces
 D=1024; disc=Image.new('RGB',(D,D),ORANGE); w2=wordmark(215); disc.paste(w2,((D-w2.width)//2,(D-w2.height)//2-10),w2); save(disc,'ouii_disc.png')
 # 4) bowl wrap: yellow band, wordmark front + back
-BW,BH=2048,320; bw=Image.new('RGB',(BW,BH),BOWL); w3=wordmark(150)
+BW,BH=2048,320; bw=Image.new('RGB',(BW,BH),BOWL); w3=wordmark(112)
 for u in (0.25,0.75): bw.paste(w3,(int(BW*u-w3.width/2),int(BH*0.56-w3.height/2)),w3)
 save(bw,'bowl.png')
 # 5) wall pattern: orange with small white rings and dots (tileable)
