@@ -239,7 +239,7 @@ def s_GHARQ():
     def upd(t):
         qa_idle(a,d,w,t); q=ease((t-ws(135)+.06)/.14); fc(a,'firm' if t<ws(133) else ('wow' if q<.5 else 'happy')); speak(a,t,130,132,gesture=False); speak(a,t,135,135,gesture=False)
         if q>0: a['root'].location[2]+=.3*q*abs(math.sin((t-ws(135))*9)); arms_up(a,q,t,spread=30,jig=10)
-        fl.data.energy=260*q; c1(t,a,yaw=-30,dist=2.6*(1-.22*q),lens=40,ref=CHA[2],tz=-.2,push=0)
+        fl.data.energy=60*q; c1(t,a,yaw=-30,dist=2.6*(1-.22*q),lens=40,ref=CHA[2],tz=-.2,push=0)
     return dict(upd=upd)
 SHOTS['GHARQ']=s_GHARQ
 def s_QA3():
