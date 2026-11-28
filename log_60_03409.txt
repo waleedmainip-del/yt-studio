@@ -1,0 +1,197 @@
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+FRAME 3409 0.0
+Blender 4.0.2 (hash 9be62e85b727 built 2023-12-05 08:48:50)
+Fra:3409 Mem:58.48M (Peak 59.56M) | Time:00:00.32 | Syncing cam
+Fra:3409 Mem:58.48M (Peak 59.56M) | Time:00:00.32 | Syncing e
+Fra:3409 Mem:58.48M (Peak 59.56M) | Time:00:00.32 | Syncing Sun
+Fra:3409 Mem:58.48M (Peak 59.56M) | Time:00:00.32 | Syncing Point
+Fra:3409 Mem:58.48M (Peak 59.56M) | Time:00:00.32 | Syncing e.001
+Fra:3409 Mem:58.49M (Peak 59.56M) | Time:00:00.32 | Syncing p
+Fra:3409 Mem:58.53M (Peak 59.56M) | Time:00:00.38 | Syncing p.001
+Fra:3409 Mem:58.55M (Peak 59.56M) | Time:00:00.40 | Syncing p.002
+Fra:3409 Mem:58.56M (Peak 59.56M) | Time:00:00.40 | Syncing p.003
+Fra:3409 Mem:58.56M (Peak 59.56M) | Time:00:00.40 | Syncing i
+Fra:3409 Mem:58.57M (Peak 59.56M) | Time:00:00.40 | Syncing e.002
+Fra:3409 Mem:58.58M (Peak 59.56M) | Time:00:00.40 | Syncing p.004
+Fra:3409 Mem:58.59M (Peak 59.56M) | Time:00:00.40 | Syncing p.005
+Fra:3409 Mem:58.60M (Peak 59.56M) | Time:00:00.40 | Syncing p.006
+Fra:3409 Mem:58.61M (Peak 59.56M) | Time:00:00.40 | Syncing p.007
+Fra:3409 Mem:58.61M (Peak 59.56M) | Time:00:00.40 | Syncing i.001
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing Point.001
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing Point.002
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing Point.003
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing Point.004
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing Point.005
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing Point.006
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing e.003
+Fra:3409 Mem:58.62M (Peak 59.56M) | Time:00:00.40 | Syncing p.008
+Fra:3409 Mem:58.64M (Peak 59.56M) | Time:00:00.40 | Syncing p.009
+Fra:3409 Mem:58.66M (Peak 59.56M) | Time:00:00.46 | Syncing e.004
+Fra:3409 Mem:58.66M (Peak 59.56M) | Time:00:00.46 | Syncing p.010
+Fra:3409 Mem:58.68M (Peak 59.56M) | Time:00:00.46 | Syncing p.011
+Fra:3409 Mem:58.69M (Peak 59.56M) | Time:00:00.46 | Syncing p.012
+Fra:3409 Mem:58.69M (Peak 59.56M) | Time:00:00.46 | Syncing e.005
+Fra:3409 Mem:58.69M (Peak 59.56M) | Time:00:00.46 | Syncing p.013
+Fra:3409 Mem:58.71M (Peak 59.56M) | Time:00:00.46 | Syncing p.014
+Fra:3409 Mem:58.73M (Peak 59.56M) | Time:00:00.46 | Syncing c
+Fra:3409 Mem:58.73M (Peak 59.56M) | Time:00:00.46 | Syncing p.015
+Fra:3409 Mem:58.75M (Peak 59.56M) | Time:00:00.46 | Syncing p.016
+Fra:3409 Mem:58.76M (Peak 59.56M) | Time:00:00.46 | Syncing c.001
+Fra:3409 Mem:58.77M (Peak 59.56M) | Time:00:00.46 | Syncing p.017
+Fra:3409 Mem:58.79M (Peak 59.56M) | Time:00:00.46 | Syncing p.018
+Fra:3409 Mem:58.80M (Peak 59.56M) | Time:00:00.46 | Syncing c.002
+Fra:3409 Mem:58.81M (Peak 59.56M) | Time:00:00.46 | Syncing p.019
+Fra:3409 Mem:58.83M (Peak 59.56M) | Time:00:00.46 | Syncing p.020
+Fra:3409 Mem:58.84M (Peak 59.56M) | Time:00:00.46 | Syncing c.003
+Fra:3409 Mem:58.85M (Peak 59.56M) | Time:00:00.46 | Syncing p.021
+Fra:3409 Mem:58.87M (Peak 59.56M) | Time:00:00.46 | Syncing p.022
+Fra:3409 Mem:58.88M (Peak 59.56M) | Time:00:00.46 | Syncing Point.007
+Fra:3409 Mem:58.88M (Peak 59.56M) | Time:00:00.46 | Syncing Point.008
+Fra:3409 Mem:58.88M (Peak 59.56M) | Time:00:00.46 | Syncing qila
+Fra:3409 Mem:58.90M (Peak 59.56M) | Time:00:00.51 | Syncing qila.001
+Fra:3409 Mem:58.91M (Peak 59.56M) | Time:00:00.51 | Syncing qila.002
+Fra:3409 Mem:58.93M (Peak 59.56M) | Time:00:00.51 | Syncing qila.003
+Fra:3409 Mem:58.98M (Peak 59.56M) | Time:00:00.51 | Syncing qila.004
+Fra:3409 Mem:58.99M (Peak 59.56M) | Time:00:00.51 | Syncing qila.005
+Fra:3409 Mem:59.00M (Peak 59.56M) | Time:00:00.51 | Syncing qila.006
+Fra:3409 Mem:59.18M (Peak 59.56M) | Time:00:00.51 | Syncing qila.007
+Fra:3409 Mem:59.19M (Peak 59.56M) | Time:00:00.51 | Syncing qila.008
+Fra:3409 Mem:59.22M (Peak 59.56M) | Time:00:00.51 | Syncing qila.009
+Fra:3409 Mem:59.24M (Peak 59.56M) | Time:00:00.51 | Syncing qila.010
+Fra:3409 Mem:59.25M (Peak 59.56M) | Time:00:00.51 | Syncing qila.011
+Fra:3409 Mem:59.26M (Peak 59.56M) | Time:00:00.51 | Syncing qila.012
+Fra:3409 Mem:59.27M (Peak 59.56M) | Time:00:00.51 | Syncing qila.013
+Fra:3409 Mem:59.28M (Peak 59.56M) | Time:00:00.51 | Syncing qila.014
+Fra:3409 Mem:59.32M (Peak 59.56M) | Time:00:00.51 | Syncing qila.015
+Fra:3409 Mem:59.34M (Peak 59.56M) | Time:00:00.51 | Syncing qila.016
+Fra:3409 Mem:59.36M (Peak 59.56M) | Time:00:00.51 | Syncing Point.009
+Fra:3409 Mem:59.33M (Peak 59.56M) | Time:00:00.55 | Rendering 1 / 24 samples
+Fra:3409 Mem:58.99M (Peak 59.56M) | Time:00:26.10 | Rendering 24 / 24 samples
+Fra:3409 Mem:58.18M (Peak 98.54M) | Time:00:27.29 | Compositing
+Fra:3409 Mem:58.18M (Peak 98.54M) | Time:00:27.29 | Compositing | Determining resolution
+Fra:3409 Mem:58.18M (Peak 98.54M) | Time:00:27.29 | Compositing | Initializing execution
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.29 | Compositing | Tile 1-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.29 | Compositing | Tile 2-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.29 | Compositing | Tile 3-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.29 | Compositing | Tile 4-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 5-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 6-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 7-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 8-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 9-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 10-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 11-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 12-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 13-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 14-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 15-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 16-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 17-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 18-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.30 | Compositing | Tile 19-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 20-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 21-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 22-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 23-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 24-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 25-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 26-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 27-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 28-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 29-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 30-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 31-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 32-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 33-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.31 | Compositing | Tile 34-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.32 | Compositing | Tile 35-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.32 | Compositing | Tile 36-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.32 | Compositing | Tile 37-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.32 | Compositing | Tile 38-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.32 | Compositing | Tile 39-40
+Fra:3409 Mem:89.89M (Peak 98.54M) | Time:00:27.32 | Compositing | Tile 40-40
+Fra:3409 Mem:89.83M (Peak 98.54M) | Time:00:27.32 | Compositing | De-initializing execution
+Saved: '/home/runner/work/yt-studio/yt-studio/lv/render/frames/S60/f03409.png'
+Time: 00:27.62 (Saving: 00:00.30)
+
+FRAME 3410 27.6
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing cam
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing e
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Sun
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Point
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing e.001
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.001
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.002
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.003
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing i
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing e.002
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.004
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.005
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.006
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.007
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing i.001
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Point.001
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Point.002
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Point.003
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Point.004
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Point.005
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing Point.006
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing e.003
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.008
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.009
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing e.004
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.06 | Syncing p.010
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.011
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.012
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing e.005
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.013
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.014
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing c
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.015
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.016
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing c.001
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.017
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.018
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing c.002
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.019
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.020
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing c.003
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.021
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing p.022
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing Point.007
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing Point.008
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.001
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.002
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.003
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.004
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.005
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.006
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.007
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.008
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.009
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.010
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.011
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.012
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.013
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.014
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.015
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing qila.016
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.07 | Syncing Point.009
+Fra:3410 Mem:58.99M (Peak 133.60M) | Time:00:00.11 | Rendering 1 / 24 samples
