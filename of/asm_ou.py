@@ -8,13 +8,25 @@ def ts(x): return f"{int(x//3600)}:{int(x%3600//60):02d}:{x%60:05.2f}"
 ass=["[Script Info]","PlayResX: 1080","PlayResY: 1920","","[V4+ Styles]",
 "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
 "Style: C,Inter,100,&H0000D7FF,&H0000D7FF,&H00101010,&H80000000,1,0,0,0,100,100,0,0,1,8,3,2,70,70,470,1",
-"Style: WM,Inter,40,&H78FFFFFF,&H78FFFFFF,&HB0000000,&HFF000000,1,0,0,0,100,100,1,0,1,2,0,4,34,0,0,1","","[Events]","Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+"Style: WM,Inter,42,&H70FFFFFF,&H70FFFFFF,&HB4000000,&HFF000000,1,0,0,0,100,100,1,0,1,2,0,5,0,0,0,1","","[Events]","Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+KT=[t for _,t in SEQ]+[TOT]
 for i,w in enumerate(W):
-    a_,b_=w['t0'],w['t1']; end=b_
+    a_,b_=w['t0'],w['t1']; end=min(b_+.12,a_+.75)
     if i+1<len(W): end=min(end,W[i+1]['t0']-.02)
-    end=max(end,a_+.06)
+    cut=min([k for k in KT if k>a_+.05] or [TOT]); end=min(end,cut-.03)          # a word never hangs over into the next shot
+    end=max(end,a_+.1)
     ass.append(f"Dialogue: 0,{ts(max(0,a_-.02))},{ts(min(TOT,end))},C,,0,0,0,,{w['w']}")
-ass.append(f"Dialogue: 1,{ts(0)},{ts(TOT)},WM,,0,0,0,,@inrblxworld")
+# moving watermark: "@inrblxworld" drifts around the upper two thirds of the frame (never over the captions), bouncing off the edges
+def wm_path(T,x=230.0,y=330.0,vx=88.0,vy=61.0,X0=190,X1=890,Y0=250,Y1=1170):
+    t=0.0; out=[]
+    while t<T-1e-6:
+        tx=((X1-x)/vx if vx>0 else (X0-x)/vx); ty=((Y1-y)/vy if vy>0 else (Y0-y)/vy); dt=min(tx,ty,T-t)
+        nx=x+vx*dt; ny=y+vy*dt; out.append((t,t+dt,x,y,nx,ny)); t+=dt; x,y=nx,ny
+        if abs(dt-tx)<1e-6: vx=-vx
+        if abs(dt-ty)<1e-6: vy=-vy
+    return out
+for (a0,a1,x0,y0,x1,y1) in wm_path(TOT):
+    ass.append(f"Dialogue: 1,{ts(a0)},{ts(a1)},WM,,0,0,0,,{{\\an5\\move({x0:.0f},{y0:.0f},{x1:.0f},{y1:.0f})}}@inrblxworld")
 open(R+'/subs.ass','w').write('\n'.join(ass))
 sr,nv=wavfile.read(R+'/audio/narr.wav'); nv=nv.astype(np.float32)/32768
 sr2,s=wavfile.read(R+'/sfx/sfx.wav'); s=s.astype(np.float32)/32768

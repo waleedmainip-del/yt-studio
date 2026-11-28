@@ -115,7 +115,7 @@ def SH_BRANCH(view):
         def upd(t):
             staff(t)
             q=ease_out(cl(t/2.3))
-            camset((L(8.4,7.7,q),L(-8.0,-13.6,q),L(1.0,1.9,q)),(L(4.0,1.1,q),0,L(7.8,5.0,q)),L(26,24,q),8.0)
+            camset((L(8.4,7.7,q),L(-8.0,-13.6,q),L(1.0,1.9,q)),(L(4.0,1.1,q),0,L(8.3,5.0,q)),L(34,24,q),8.0)
         return dict(upd=upd)
     if view=='B_fries':
         hero=master; hero.location=(4.75,1.18,PL+.8); hero.rotation_euler=(0,0,R(8))
@@ -261,8 +261,9 @@ def SH_ROOF(view):
     sparkles((0,-.1,1.6),.55,2.1,3.3,n=16,size=.035,seed=7,rise=.25,mat=M('#FFE7A8',.3,emit=6))
     def upd(t):
         sky(1.0); background(t); sit_man(t); put_at(wtr,t,-6.3,6.6,40); waiter_hold(t)
+        if t>2.0: blink(man,t,force=0)
         k=sm(t,.2,.9); hold(man,hb,up=L(72,80,k)); face(man,mouth='grin' if t>.6 else 'smile',brow=.04*k,eyes=1.05); man['head'].rotation_euler[0]=R(3*k)
-        q=ease(cl(t/3.1)); camset((L(.45,.16,q),L(-3.2,-1.45,q),L(1.8,1.62,q)),(0,L(.3,.1,q),L(1.55,1.5,q)),L(32,36,q),6.3,focus=(0,.1,1.5))
+        q=ease(cl(t/3.1)); camset((L(.45,.18,q),L(-3.2,-2.1,q),L(1.8,1.62,q)),(0,L(.3,.1,q),L(1.55,1.5,q)),L(32,36,q),6.3,focus=(0,.1,1.5))
     return dict(upd=upd)
 for v in ('H_wide','H_close','O_once','O_box'): SHOTS[v]=(lambda v=v: SH_ROOF(v))
 
@@ -311,7 +312,7 @@ def SH_DINE(view):
     if view=='D_table':
         def upd(t):
             family(t)
-            q=ease(cl(t/1.98)); camset((0,L(-5.4,-4.8,q),L(3.05,2.9,q)),(0,.55,L(1.3,1.25,q)),24,8.0)
+            q=ease(cl(t/1.98)); camset((0,L(-5.4,-4.7,q),L(3.05,2.95,q)),(0,.55,L(.9,.75,q)),24,8.0)
         return dict(upd=upd)
     if view=='D_bowls':
         def upd(t):
@@ -324,7 +325,7 @@ def SH_DINE(view):
     def upd(t):
         family(t,skip=('hamza',),eat=False)
         a=ease_out(cl((t-.92)/.5)); b=sm(t,1.45,1.95)
-        td.location=(0,L(DY0,.42,a),TZ); td.rotation_euler=(0,0,a*1.1)
+        td.location=(0,L(DY0,.68,a),TZ); td.rotation_euler=(0,0,a*1.1)
         hb.location=(L(WX,bx,b),L(WY,by,b),TZ)
         # right hand: lifts, comes onto the rim of the tinday dish, one shove; left hand: already on the waiting bowl, drags it in, one bite, then rests
         if t<.92: k1=sm(t,.15,.42); k2=sm(t,.38,.74); GEST(ham,-1,L(rest,up_d,k1),-45*k2); face(ham,mouth='frown',brow=-.02,brow_r=10); ham['head'].rotation_euler[0]=R(13)
@@ -345,6 +346,6 @@ def SH_DINE(view):
             face(ham,mouth='grin',brow=.055,eyes=1.08); ham['head'].rotation_euler[0]=R(-2); ham['head'].rotation_euler[1]=R(4*math.sin((t-2.85)*5))
         hp=headpos(ham); k=pop(t-tH+.05) if t<3.2 else 1.0
         tag_face(tag,(hp.x,hp.y-.45,hp.z+1.2*u+.27),k)
-        q=sm(t,1.95,3.5); camset((0,L(-1.25,-.3,q),L(1.98,1.92,q)),(0,2.0,L(1.66,1.74,q)),35,L(5.6,4.5,q),focus=(0,2.0,1.9))
+        q=sm(t,1.95,3.5); camset((0,L(-1.25,-.3,q),L(1.98,1.92,q)),(0,2.0,L(1.92,1.78,q)),35,L(5.6,4.5,q),focus=(0,2.0,1.9))
     return dict(upd=upd)
 for v in ('D_table','D_bowls','Z_hamza'): SHOTS[v]=(lambda v=v: SH_DINE(v))
