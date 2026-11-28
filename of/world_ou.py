@@ -53,8 +53,8 @@ ORANGE='#F06A22'; OBLUE='#1E76DE'; BOWLC='#E8A030'
 BR_T=.27; BR_B=.208; BH_=.25
 def fries_bowl(hero=False,seed=1,food=True,eaten=0.0):
     e=empty((0,0,0)); r=random.Random(seed); Bb=Batch()
-    WHT=M('#F4F1EA',.55); FRY=M('#DCA034',.55,kind='fabric',spec=.25,sc=.5); FRY2=M('#E8B84E',.55,kind='fabric',spec=.25,sc=.5); FRYD=M('#C78A2A',.6,kind='fabric',spec=.2,sc=.5)
-    CH=M('#B5742A',.8,kind='scales',sc=2.4,spec=.2); CH2=M('#A0601F',.8,kind='scales',sc=2.4,spec=.2); CHZ=M('#F4AE1C',.22,spec=.7)
+    WHT=M('#F4F1EA',.55); FRY=M('#DB9C32',.55,kind='fabric',spec=.25,sc=.5); FRY2=M('#E6B146',.55,kind='fabric',spec=.25,sc=.5); FRYD=M('#C28226',.6,kind='fabric',spec=.2,sc=.5)
+    CH=M('#C2702A',.8,kind='scales',sc=2.4,spec=.2); CH2=M('#AE5E20',.8,kind='scales',sc=2.4,spec=.2); CHZ=M('#F7C02A',.22,spec=.7)
     OLV=M('#1A181B',.22,spec=.8); OLH=M('#A8782A',.5); MSH=M('#BBA890',.6); MSHD=M('#8C735C',.65); RED=[M('#D9402A',.6),M('#E9642C',.6),M('#C4301E',.6)]
     seg=48 if hero else 28
     frustum_uv(BR_B,BR_T,0,BH_,seg,img_mat(TEX+'bowl.png',rough=.5,spec=.25),e)                       # printed outer wall
@@ -66,48 +66,53 @@ def fries_bowl(hero=False,seed=1,food=True,eaten=0.0):
         for i in range(9): a=r.uniform(0,6.28); d_=r.uniform(0,.15); Bb.ico((d_*math.cos(a),d_*math.sin(a),.03),r.uniform(.006,.012),r.choice(RED),sub=1)
         for i in range(3): a=r.uniform(0,6.28); Bb.cyl((.08*math.cos(a),.08*math.sin(a),.027),r.uniform(.03,.05),.004,CHZ,seg=10)
         return adopt(Bb.done('bowl'),e)
-    # chicken first (the drizzle drapes over it)
-    nC=7 if hero else 5; CK=[]
+    # layout from the product photo: thick fries poking out all round, a mound of crispy chicken in the middle,
+    # cheese sauce zig-zagged over it, olive rings + mushroom slices on top, red crumbs over everything
+    nC=7 if hero else 6; CK=[]
     for i in range(nC):
-        a=2*pi*i/nC+r.uniform(-.35,.35); d_=r.uniform(.07,.155) if i else .02; rc=r.uniform(.056,.07); CK.append((d_*math.cos(a),d_*math.sin(a),0,rc))
+        if i==0: CK.append((.01,-.01,0,.092))
+        else: a=2*pi*(i-1)/(nC-1)+r.uniform(-.2,.2); d_=r.uniform(.118,.142); CK.append((d_*math.cos(a),d_*math.sin(a),0,r.uniform(.074,.088)))
     def heap(x,y):
-        rr=math.hypot(x,y); return BH_-.015+.11*max(0,1-(rr/.27)**2)
-    CK=[(x,y,heap(x,y)+rc*.45,rc) for x,y,_,rc in CK]
+        rr=math.hypot(x,y); return BH_-.02+.095*max(0,1-(rr/.27)**2)
+    CK=[(x,y,heap(x,y)+rc*(.62 if i==0 else .42),rc) for i,(x,y,_,rc) in enumerate(CK)]
     def top(x,y):
         z=heap(x,y)
         for cx,cy,cz,rc in CK:
             d2=(x-cx)**2+(y-cy)**2
-            if d2<rc*rc: z=max(z,cz+math.sqrt(rc*rc-d2)*.92)
+            if d2<rc*rc: z=max(z,cz+math.sqrt(rc*rc-d2)*.86)
         return z
     Bb.ico((0,0,BH_-.065),.245,FRYD,sc=(1,1,.52),sub=2)                                                    # packed fries underneath
-    nF=58 if hero else 34
+    nF=62 if hero else 38
     for i in range(nF):
-        a=r.uniform(0,6.28); d_=(.035+.2*math.sqrt(r.random())) if i>6 else r.uniform(0,.06); p_=R(r.uniform(4,34)) if d_>.08 else R(r.uniform(-20,20)); ln=r.uniform(.085,.13); th=r.uniform(.017,.021)
-        yaw=a+r.uniform(-.9,.9); z=heap(d_*math.cos(a),d_*math.sin(a))+r.uniform(-.03,.012)+(.02 if d_>.17 else 0)
-        Bb.box((d_*math.cos(a),d_*math.sin(a),z),(ln,th,th),r.choice((FRY,FRY,FRY2,FRYD)),.006,rot=(r.uniform(-.5,.5),-p_,yaw))
+        a=2*pi*i/nF+r.uniform(-.25,.25); ring=i%3
+        d_=(.215,.165,.105)[ring]+r.uniform(-.02,.02); p_=R((r.uniform(18,46),r.uniform(8,30),r.uniform(-6,18))[ring]); ln=r.uniform(.09,.13); th=r.uniform(.018,.022)
+        yaw=a+r.uniform(-.55,.55); z=heap(d_*math.cos(a),d_*math.sin(a))+r.uniform(-.025,.01)+(.03,.012,0)[ring]
+        Bb.box((d_*math.cos(a),d_*math.sin(a),z),(ln,th,th),r.choice((FRY,FRY,FRY2,FRYD)),.006,rot=(r.uniform(-.4,.4),-p_,yaw))
     for i,(cx,cy,cz,rc) in enumerate(CK):
-        m=CH if i%2 else CH2; Bb.ico((cx,cy,cz),rc,m,sc=(1.08,.95,.82),sub=2,rot=(r.uniform(0,3),r.uniform(0,3),r.uniform(0,3)))
-        for k in range(5): a=r.uniform(0,6.28); b=r.uniform(-.2,.9); Bb.ico((cx+rc*.8*math.cos(a)*math.cos(b),cy+rc*.8*math.sin(a)*math.cos(b),cz+rc*.6*math.sin(b)),rc*r.uniform(.3,.45),m,sub=1,rot=(r.uniform(0,3),0,r.uniform(0,3)))
-    # cheese drizzle: a zig-zag ribbon across the top + a few drips
-    N=84 if hero else 44; pts=[]; rad=.0155 if hero else .016
+        m=CH if i%2 else CH2; Bb.ico((cx,cy,cz),rc,m,sc=(1.1,.96,.8),sub=2,rot=(r.uniform(0,3),r.uniform(0,3),r.uniform(0,3)))
+        for k in range(6): a=r.uniform(0,6.28); b=r.uniform(-.2,.9); Bb.ico((cx+rc*.78*math.cos(a)*math.cos(b),cy+rc*.78*math.sin(a)*math.cos(b),cz+rc*.6*math.sin(b)),rc*r.uniform(.32,.46),m,sub=1,rot=(r.uniform(0,3),0,r.uniform(0,3)))
+    # cheese sauce: a fat zig-zag ribbon across the mound + drips running down between the fries
+    N=92 if hero else 46; pts=[]; rad=.021
     for k in range(N+1):
-        s=k/N; x=-.2+.4*s; env=math.sqrt(max(0,1-(x/.21)**2)); y=.165*env*math.sin(2*pi*5.2*s+.6); pts.append((x,y,top(x,y)+rad*.7))
+        s=k/N; x=-.19+.38*s; env=math.sqrt(max(0,1-(x/.2)**2)); y=.15*env*math.sin(2*pi*4.3*s+.6); pts.append((x,y,top(x,y)+rad*.55))
     for a_,b_ in zip(pts,pts[1:]):
         va=Vector(a_); vb=Vector(b_); d=vb-va; c=(va+vb)/2; Bb.cyl(tuple(c),rad,d.length,CHZ,rot=tuple(d.to_track_quat('Z','Y').to_euler()),seg=8); Bb.ico(a_,rad*1.04,CHZ,sub=1)
-    for i in range(4 if hero else 2):
+    for i in range(5 if hero else 3):
         a=r.uniform(0,6.28); x0=.1*math.cos(a); y0=.1*math.sin(a)
-        for k in range(5): f=k/4; x=x0*(1+f*.9); y=y0*(1+f*.9); Bb.ico((x,y,top(x,y)+.006),rad*(1.25-.5*f),CHZ,sub=1)
+        for k in range(6): f=k/5; x=x0*(1+f*1.0); y=y0*(1+f*1.0); Bb.ico((x,y,top(x,y)+.004),rad*(1.3-.6*f),CHZ,sub=1)
     # olive rings
-    for i in range(9 if hero else 6):
-        a=2*pi*i/(9 if hero else 6)+r.uniform(-.3,.3); d_=r.uniform(.05,.17); x=d_*math.cos(a); y=d_*math.sin(a); z=top(x,y)+.022; rot=(r.uniform(-.35,.35),r.uniform(-.35,.35),0)
-        Bb.cyl((x,y,z),.036,.014,OLV,rot=rot,seg=14); Bb.cyl((x,y,z+.003),.015,.014,OLH,rot=rot,seg=10)
+    nO=8 if hero else 6
+    for i in range(nO):
+        a=2*pi*i/nO+r.uniform(-.3,.3); d_=r.uniform(.045,.15); x=d_*math.cos(a); y=d_*math.sin(a); z=top(x,y)+.03; rot=(r.uniform(-.4,.4),r.uniform(-.4,.4),0)
+        Bb.cyl((x,y,z),.045,.017,OLV,rot=rot,seg=16); Bb.cyl((x,y,z+.004),.02,.016,OLH,rot=rot,seg=10)
     # mushroom slices
-    for i in range(6 if hero else 4):
-        a=2*pi*i/(6 if hero else 4)+r.uniform(.2,.8); d_=r.uniform(.04,.15); x=d_*math.cos(a); y=d_*math.sin(a); z=top(x,y)+.02; yaw=r.uniform(0,6.28); tl=r.uniform(-.3,.3)
-        Bb.box((x,y,z),(.052,.028,.008),MSH,.007,rot=(tl,0,yaw)); Bb.box((x+.038*math.cos(yaw+pi/2),y+.038*math.sin(yaw+pi/2),z-.002),(.019,.024,.008),MSH,.006,rot=(tl,0,yaw)); Bb.box((x,y,z+.006),(.052,.007,.004),MSHD,.002,rot=(tl,0,yaw))
+    nM=5 if hero else 4
+    for i in range(nM):
+        a=2*pi*i/nM+r.uniform(.3,.9); d_=r.uniform(.05,.14); x=d_*math.cos(a); y=d_*math.sin(a); z=top(x,y)+.026; yaw=r.uniform(0,6.28); tl=r.uniform(-.3,.3)
+        Bb.box((x,y,z),(.066,.035,.009),MSH,.008,rot=(tl,0,yaw)); Bb.box((x+.048*math.cos(yaw+pi/2),y+.048*math.sin(yaw+pi/2),z-.002),(.024,.03,.009),MSH,.007,rot=(tl,0,yaw)); Bb.box((x,y,z+.007),(.066,.008,.004),MSHD,.002,rot=(tl,0,yaw))
     # red crumbs
-    for i in range(120 if hero else 46):
-        a=r.uniform(0,6.28); d_=.19*math.sqrt(r.random()); x=d_*math.cos(a); y=d_*math.sin(a); Bb.ico((x,y,top(x,y)+r.uniform(.014,.03)),r.uniform(.007,.014),r.choice(RED),sub=1,rot=(r.uniform(0,3),r.uniform(0,3),0))
+    for i in range(150 if hero else 56):
+        a=r.uniform(0,6.28); d_=.18*math.sqrt(r.random()); x=d_*math.cos(a); y=d_*math.sin(a); Bb.ico((x,y,top(x,y)+r.uniform(.016,.034)),r.uniform(.008,.015),r.choice(RED),sub=1,rot=(r.uniform(0,3),r.uniform(0,3),0))
     return adopt(Bb.done('bowl'),e)
 def one_fry(parent,loc=(0,0,0),rot=(0,0,0)):
     return obox(loc,(.02,.02,.09),M('#E9B24C',.55,kind='fabric',spec=.25,sc=.5),.006,parent,rot=rot)
@@ -119,7 +124,7 @@ def cafe_table(x,y,z=0.0,w=.62,d=.48,h=.8,top=None):
     for sx in (-1,1):
         for sy in (-1,1): B.box((x+sx*(w-.035),y+sy*(d-.035),z+(h-.04)/2),(.022,.022,(h-.04)/2),BLK,.004)
     B.box((x,y,z+h-.07),(w-.03,d-.03,.015),BLK,.004)
-def stool(x,y,z=0.0,h=.47,col=None):
+def stool(x,y,z=0.0,h=.52,col=None):
     B.cyl((x,y,z+h-.02),.25,.04,col or BLK,seg=18)
     for a in range(4): aa=pi/4+a*pi/2; B.box((x+.19*math.cos(aa),y+.19*math.sin(aa),z+(h-.04)/2),(.018,.018,(h-.04)/2),BLK,.003)
     B.cyl((x,y,z+.16),.2,.012,BLK,seg=16)
@@ -231,7 +236,7 @@ def branch(side_tables=True,lot_cars=True):
     def stripe_s(a,b,m):
         xa=SX+max(0,AWI-a); xb=SX+max(0,AWI-b); B.poly([(SXO,a,AWZ),(SXO,b,AWZ),(xb,b,awz(xb-SX)),(xa,a,awz(xa-SX))],m)
         B.box((SXO+.01,(a+b)/2,AWZ-.16),(.012,(b-a)/2,.16),m,.0)
-    SW=.47; n=0; x=-BWH-.15
+    SW=.32; n=0; x=-BWH-.15
     while x<SXO-1e-6: b_=min(SXO,x+SW); stripe_f(x,b_,RED if n%2==0 else WSTR); x=b_; n+=1
     y=AWO; n=1
     while y<BDP+.1-1e-6: b_=min(BDP+.1,y+SW); stripe_s(y,b_,RED if n%2==0 else WSTR); y=b_; n+=1
@@ -260,7 +265,7 @@ def branch(side_tables=True,lot_cars=True):
     for z0,z1 in ((ZF1,ZF1+.5),(8.35,8.85)):
         B.box(((1.25+BWH+FO)/2,-FO/2,(z0+z1)/2),((BWH+FO-1.25)/2,FO/2,(z1-z0)/2),ORG,.03); B.box((BWH+FO/2,(3.3-FO)/2,(z0+z1)/2),(FO/2,(3.3+FO)/2,(z1-z0)/2),ORG,.03)
     B.box((1.25+.25,-FO/2,(ZF1+8.85)/2),(.25,FO/2,(8.85-ZF1)/2),ORG,.03); B.box((BWH+FO/2,3.3-.25,(ZF1+8.85)/2),(FO/2,.25,(8.85-ZF1)/2),ORG,.03)
-    round_sign((5.25,-.78,8.3),.86,n=(.36,-.93,0),th=.3,emit=.3,logo=.6); B.box((5.4,-.3,8.3),(.08,.3,.08),FRAME,.02)
+    round_sign((4.0,-.66,8.52),.8,n=(-.16,-.987,0),th=.26,emit=.3,logo=.6); B.box((4.0,-.42,8.52),(.09,.14,.09),FRAME,.02)      # disc on the top band of the orange frame, as in the photo
     # ---- second floor, parapet, roof clutter
     B.box((0,BDP/2,(ZC1+ZT)/2),(BWH,BDP/2,(ZT-ZC1)/2),CREAMW,.0); B.box((0,BDP/2,ZC1+.08),(BWH+.06,BDP/2+.06,.08),M('#2A2B30',.6),.02); B.box((0,BDP/2,ZT+.12),(BWH+.1,BDP/2+.1,.12),M('#D8CFB8',.8),.03)
     for cx in (-4.3,-.9,3.3): B.box((cx,-.03,10.75),(1.45,.04,1.2),M('#C9CCD2',.4,metal=.3),.01); B.box((cx,-.06,10.75),(1.38,.02,1.13),GLASS2,.0); B.box((cx,-.09,10.75),(.03,.02,1.13),M('#C9CCD2',.4,metal=.3),.004)
