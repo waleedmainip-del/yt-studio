@@ -1,0 +1,60 @@
+Fra:752 Mem:121.46M (Peak 164.19M) | Time:00:00.06 | Syncing p.387
+Fra:752 Mem:121.46M (Peak 164.19M) | Time:00:00.06 | Syncing c.058
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing c.059
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing c.060
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing e.037
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing p.388
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing c.061
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing c.062
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing c.063
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing c.064
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing Area
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing Area.001
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing e.038
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing fr
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing fr.001
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing an
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing fr.002
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.001
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.002
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.003
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.004
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.005
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.006
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.007
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.008
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.009
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.010
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.011
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.012
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.013
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.014
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.015
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.016
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing bowl.017
+Fra:752 Mem:121.57M (Peak 164.19M) | Time:00:00.06 | Syncing i
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.001
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.002
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.003
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.004
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.005
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.006
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.007
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.008
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.009
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.010
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.011
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.012
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.013
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.014
+Fra:752 Mem:121.60M (Peak 164.19M) | Time:00:00.06 | Syncing i.015
+Fra:752 Mem:121.59M (Peak 164.19M) | Time:00:00.08 | Rendering 1 / 8 samples
+Fra:752 Mem:121.59M (Peak 164.19M) | Time:00:04.75 | Rendering 8 / 8 samples
+Saved: '/home/claude/ouii/frames/S12/f00752.png'
+Time: 00:05.60 (Saving: 00:00.19)
+
+FRAME 1 132.7
+SHOT_DONE 12
+
+Blender quit
