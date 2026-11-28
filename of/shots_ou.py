@@ -23,6 +23,9 @@ def seat(H,t,x,y,rz,sh=SH,z=0.0,legs=90):
 def reach_up(H,topz,sh=SH):
     """arm angle (deg from hanging) that puts the hand of a seated avatar on something whose top is at topz"""
     u=H['u']; c=(sh+2.4*u-topz-.09)/(1.8*u); return math.degrees(math.acos(max(-.6,min(.8,c))))
+def spot(loc,tg,e,size=70,blend=.5,col=(1,1,1),r=.5,shadow=True):
+    bpy.ops.object.light_add(type='SPOT',location=loc); p=bpy.context.object; p.data.energy=e; p.data.color=col; p.data.spot_size=R(size); p.data.spot_blend=blend; p.data.shadow_soft_size=r; p.data.use_shadow=shadow
+    p.rotation_euler=(Vector(tg)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return p
 def rest_up(H,topz=None,sh=SH):
     """arm angle for a hand lying ON a table top (the hand block's lowest corner just above topz)"""
     return reach_up(H,(TBL if topz is None else topz)+.135,sh)
@@ -155,7 +158,7 @@ def SH_BRANCH(view):
             # the old man: leaning back, hands flat on the counter, eyes shut, cannot take one more
             A_['root'].rotation_euler[0]=R(-4); GEST(A_,1,ra+5,0); GEST(A_,-1,ra+5,0); A_['head'].rotation_euler[0]=R(-8+3*math.sin(t*2.4)); face(A_,mouth='o',brow=.05); blink(A_,t,force=1)
             # the hungry man: "up to here" - flat hand held at throat height
-            k=sm(t,tW-.55,tW-.1); GEST(B_,-1,rb,0); GEST(B_,1,L(rb,84+3*math.sin(t*10),k),-48*k)
+            k=sm(t,tW-.55,tW-.1); GEST(B_,-1,rb,0); GEST(B_,1,L(rb,88+3*math.sin(t*10),k),-48*k)
             B_['head'].rotation_euler[0]=R(-4*k); face(B_,mouth='o' if t<tW+.3 else 'smile',brow=.06,eyes=1.12)
             q=ease(cl((t-.3)/.85)); y=L(YA,YB,q); p=sm(t,1.2,2.23)
             camset((L(9.75,9.55,p),y+.15,PL+1.8),(7.1,y,PL+1.62),35,4.0,focus=(7.35,y,PL+1.75))
@@ -170,7 +173,7 @@ def SH_BRANCH(view):
         H=person((0,0,0),rz,C or lahori(i+40),'smile',name='f%d'%i); FP.append((H,kind,x,y,rz,r.random()))
         a=R(rz); fx_,fy_=math.sin(a),-math.cos(a)
         if kind=='sit': dup(emp,loc=(x+fx_*1.3,y+fy_*1.3,.002),rz=rz+20)
-        elif kind=='lie': dup(emp,loc=(x-fy_*1.25+fx_*.2,y+fx_*1.25+fy_*.2,.002),rz=rz)
+        elif kind=='lie': sd=-1 if i==8 else 1; dup(emp,loc=(x-sd*fy_*1.25+fx_*.2,y+sd*fx_*1.25+fy_*.2,.002),rz=rz)
     def upd(t):
         staff(t,wave=False)
         for i,(H,kind,x,y,rz,ph) in enumerate(FP):
@@ -181,7 +184,7 @@ def SH_BRANCH(view):
                 lie(H,t,x,y,rz); H['arm'][1].rotation_euler=(R(-34+5*math.sin(t*2.2+ph*6)),0,R(-30)); H['arm'][-1].rotation_euler=(R(-8),0,0); face(H,mouth='smile' if i%2 else 'o',brow=.03); blink(H,t,force=1 if i%4==1 else None)
             else:
                 put_at(H,t,x,y,rz); GEST(H,1,36+4*math.sin(t*2+ph*5),-30); GEST(H,-1,36+4*math.sin(t*2+ph*5+1),-30); H['root'].rotation_euler[0]=R(-5); face(H,mouth='grin',brow=.03); H['head'].rotation_euler[0]=R(-8)
-        q=ease(cl((t-.3)/2.6)); cam=(L(5.9,9.8,q),L(-9.3,-15.8,q),L(1.15,4.8,q)); camset(cam,(L(3.3,1.4,q),L(-5.3,-2.2,q),L(1.3,3.4,q)),L(26,23,q),9.0)
+        q=ease(cl((t-.3)/2.6)); cam=(L(6.3,9.8,q),L(-9.0,-15.8,q),L(1.15,4.8,q)); camset(cam,(L(3.5,1.4,q),L(-5.4,-2.2,q),L(1.3,3.4,q)),L(26,23,q),9.0)
         for i,(H,kind,x,y,rz,ph) in enumerate(FP):
             if kind!='lie': pit=H['head'].rotation_euler[0]; look_at(H,cam,.85,maxyaw=62); H['head'].rotation_euler[0]=pit
     return dict(upd=upd)
@@ -219,7 +222,7 @@ def SH_ROOF(view):
                 munch(man,g,ph=.12,s=-1,lo=lo,hi=hi,per=.6); fd.scale=(1,1,.45*max(0,1-g/.5)); pl.location=P0; pl.rotation_euler=(0,0,0)
             elif g<1.1:
                 q=(g-.6)/.5; p=P0.lerp(P1,ease(q)); p.z+=.5*4*q*(1-q); pl.location=p; pl.rotation_euler=(0,0,q*9); fd.scale=(0,0,0)
-                GEST(man,-1,L(lo,100,math.sin(pi*min(1,q*1.2))),L(-45,34,cl(q*1.6))); face(man,mouth='flat',brow=-.01,brow_r=6); look_at(man,tuple(p),.6)
+                GEST(man,-1,L(lo,100,math.sin(pi*min(1,q*1.2))),L(-45,34,cl(q*1.6))); face(man,mouth='flat',brow=-.01,brow_r=6); look_at(man,tuple(p),.35)
             else:
                 pl.location=P1; pl.rotation_euler=(0,0,.4); fd.scale=(0,0,0)
                 k=sm(g,1.15,1.5); GEST(man,1,L(rest,70,k)+5*math.sin(g*9)*k,-6*k)
@@ -234,7 +237,7 @@ def SH_ROOF(view):
                 q=ease(cl(t/1.7)); camset((L(.3,.2,q),L(-1.8,-1.4,q),1.95),(0,.84,1.9),34,3.2,focus=(0,.6,1.95))
         return dict(upd=upd)
     hb=fries_bowl(hero=(view=='O_box'),seed=5)
-    DAY=dict(rx=50,rz=-60,e=3.0,col=(1,.93,.8),top=hx3('#3F86DE'),bot=hx3('#CFE3F6'),sky=.95); SET=dict(rx=80,rz=25,e=1.9,col=(1,.6,.38),top=hx3('#5A6CB8'),bot=hx3('#FF9C68'),sky=.75); NGT=dict(rx=58,rz=110,e=.28,col=(.6,.72,1.0),top=hx3('#0F1836'),bot=hx3('#2A3764'),sky=.5)
+    DAY=dict(rx=50,rz=-60,e=3.0,col=(1,.93,.8),top=hx3('#3F86DE'),bot=hx3('#CFE3F6'),sky=.95); SET=dict(rx=80,rz=25,e=1.9,col=(1,.6,.38),top=hx3('#5A6CB8'),bot=hx3('#FF9C68'),sky=.75); NGT=dict(rx=58,rz=110,e=.28,col=(.6,.72,1.0),top=hx3('#0F1836'),bot=hx3('#2A3764'),sky=.3)
     def sky(k):
         a,b,f=(DAY,SET,k/.5) if k<.5 else (SET,NGT,(k-.5)/.5); f=ease(cl(f))
         S.rotation_euler=(R(L(a['rx'],b['rx'],f)),0,R(L(a['rz'],b['rz'],f))); S.data.energy=L(a['e'],b['e'],f); S.data.color=mix3(a['col'],b['col'],f)
@@ -268,9 +271,8 @@ def SH_DINE(view):
     DN=dining(ceil=(view!='D_bowls')); S,A,w,bg=setup_interior('evening',room=(0,0,3.55),res=PCT,samples=SAMPLES); S.data.energy=0.0; A.data.energy=80; bg.inputs[1].default_value=.14
     bpy.context.scene.view_settings.exposure=float(os.environ.get('EXPO','-.05'))
     area((0,.1,3.3),190,(1.5,3.0),(1,.9,.76),shadow=True)                                  # warm pool over the table
-    area((0,-4.6,2.7),150,(3.2,1.5),(1,.94,.86),rot=(R(64),0,0),shadow=False)              # soft front fill for the faces
+    spot((0,-5.6,3.1),(0,.7,1.35),620,size=66,blend=.6,col=(1,.94,.86),r=.6,shadow=False)   # front fill for the faces (a spot: nothing spills on the ceiling)
     area((-5.9,.4,1.9),160,(2.2,1.8),(.72,.84,1.0),rot=(0,R(-90),0),shadow=False)          # cool window light from the left
-    area((0,3.0,2.9),70,(4.0,.8),(1,.86,.7),rot=(R(-60),0,0),shadow=False)                 # wash on the back wall
     point((2.95,2.9,1.6),40,(1,.78,.5),r=.2,shadow=False)
     TZ=DIN['TZ']; BT=TZ+BH_+.075; fan=DN['fan']
     CAST={'hamza':(HAMZA2,90,1),'dadi':(DADI_H,90,1),'zoya':(ZOYA,62,1),'abbu':(ABBU_H,90,-1),'ammi':(AMMI_H,90,-1)}
@@ -342,7 +344,7 @@ def SH_DINE(view):
         else:
             face(ham,mouth='grin',brow=.055,eyes=1.08); ham['head'].rotation_euler[0]=R(-2); ham['head'].rotation_euler[1]=R(4*math.sin((t-2.85)*5))
         hp=headpos(ham); k=pop(t-tH+.05) if t<3.2 else 1.0
-        tag_face(tag,(hp.x,hp.y-.45,hp.z+1.2*u+.34),k)
-        q=sm(t,1.95,3.5); camset((0,L(-1.25,-.25,q),L(1.98,1.9,q)),(0,2.0,L(1.66,1.66,q)),35,L(5.6,4.5,q),focus=(0,2.0,1.9))
+        tag_face(tag,(hp.x,hp.y-.45,hp.z+1.2*u+.27),k)
+        q=sm(t,1.95,3.5); camset((0,L(-1.25,-.3,q),L(1.98,1.92,q)),(0,2.0,L(1.66,1.74,q)),35,L(5.6,4.5,q),focus=(0,2.0,1.9))
     return dict(upd=upd)
 for v in ('D_table','D_bowls','Z_hamza'): SHOTS[v]=(lambda v=v: SH_DINE(v))
