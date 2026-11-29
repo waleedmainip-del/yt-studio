@@ -1,0 +1,60 @@
+Fra:1795 Mem:121.63M (Peak 164.36M) | Time:00:00.07 | Syncing p.387
+Fra:1795 Mem:121.63M (Peak 164.36M) | Time:00:00.07 | Syncing c.058
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing c.059
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing c.060
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing e.037
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing p.388
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing c.061
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing c.062
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing c.063
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing c.064
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing Area
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing Area.001
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing e.038
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing fr
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing fr.001
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing an
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing fr.002
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.001
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.002
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.003
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.004
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.005
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.006
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.007
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.008
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.009
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.010
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.011
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.012
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.013
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.014
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.015
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.016
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing bowl.017
+Fra:1795 Mem:121.74M (Peak 164.36M) | Time:00:00.07 | Syncing i
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.001
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.002
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.003
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.004
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.005
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.006
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.007
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.008
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.009
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.010
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.011
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.012
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.013
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.014
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.07 | Syncing i.015
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:00.10 | Rendering 1 / 8 samples
+Fra:1795 Mem:121.77M (Peak 164.36M) | Time:00:05.62 | Rendering 8 / 8 samples
+Saved: '/home/claude/ouii/frames/S26/f01795.png'
+Time: 00:06.63 (Saving: 00:00.23)
+
+FRAME 1 163.4
+SHOT_DONE 26
+
+Blender quit
