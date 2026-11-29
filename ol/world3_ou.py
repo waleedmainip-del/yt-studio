@@ -427,7 +427,7 @@ def food_plate(kind,seed=1):
         TORT=M('#ECD9AC',.7); TORTD=M('#D9BE86',.75); PAP=M('#E2457C',.55,kind='gingham',h2='#FBF7F2',sc=13)
         f.scale=(1.02,1.02,1.02); w=empty((.012,.008,Z+.1),f,rot=(0,0,R(215)))                                             # lies across the plate, open end toward the viewer's lower right (as in the photo)
         ocyl((.02,0,0),.095,.34,TORT,w,rot=(0,R(90),0),seg=18); ocyl((.192,0,0),.083,.012,TORTD,w,rot=(0,R(90),0),seg=18)      # the tortilla roll + the darker filling face
-        wrap_sleeve(.101,-.175,.025,40,img_mat(TEX+'wrap_ouii.png',rough=.55,spec=.3),w); ocyl((-.19,0,0),.101,.035,M('#E5407A',.55),w,rot=(0,R(-90),0),seg=18,r2=.055)       # the Ouii paper sleeve (white "ouii" print as on the real wrapper), twisted shut at the end
+        wrap_sleeve(.101,-.175,.025,40,img_mat(TEX+'wrap_ouii.png',rough=.55,spec=.3),w); ocyl((-.19,0,0),.101,.035,M('#D02C28',.55),w,rot=(0,R(-90),0),seg=18,r2=.055)       # the Ouii paper sleeve (white "ouii" print as on the real wrapper), twisted shut at the end
         for i in range(8):                                                                      # lettuce frill around the open end
             a=2*pi*i/8; obox((.2,.072*math.cos(a),.072*math.sin(a)),(.04,.036,.008),LET if i%2 else LET2,.004,w,rot=(a+pi/2,0,R(r.uniform(-14,14))))
         for (dy,dz,c) in ((-.03,.022,CHK),(.032,-.016,CHK2),(.0,-.05,CHK)): obox((.215,dy,dz),(.055,.034,.03),c,.016,w,rot=(r.uniform(0,1),0,r.uniform(-.3,.3)))      # crispy tenders poking out
