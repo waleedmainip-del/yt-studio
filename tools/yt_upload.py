@@ -40,3 +40,10 @@ except urllib.error.HTTPError as e:
     print('UPLOAD ERROR', e.code, e.read().decode()[:600]); sys.exit(3)
 print('UPLOADED id=%s privacy=%s publishAt=%s url=https://youtu.be/%s' % (out['id'], out['status']['privacyStatus'], out['status'].get('publishAt'), out['id']))
 print('channel', out['snippet'].get('channelTitle'), out['snippet'].get('channelId'))
+if job.get('thumbnail'):
+    try:
+        tb = open(job['thumbnail'], 'rb').read()
+        rq = urllib.request.Request('https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=' + out['id'], data=tb, headers=dict(auth, **{'Content-Type': 'image/jpeg', 'Content-Length': str(len(tb))}), method='POST')
+        urllib.request.urlopen(rq, timeout=120); print('THUMBNAIL set')
+    except urllib.error.HTTPError as e:
+        print('THUMBNAIL ERROR', e.code, e.read().decode()[:400])
