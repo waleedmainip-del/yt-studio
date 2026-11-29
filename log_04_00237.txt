@@ -1,0 +1,60 @@
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.282
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.283
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.284
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.285
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.286
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.287
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.288
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.289
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.055
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.056
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.290
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.291
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.292
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.293
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.057
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.294
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.295
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.296
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.297
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.298
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.299
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.300
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.301
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.302
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.058
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.059
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.060
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.303
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.304
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.305
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.306
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.307
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.308
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.309
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.061
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.062
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.063
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing c.064
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.310
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing e.028
+Fra:259 Mem:99.02M (Peak 141.79M) | Time:00:00.07 | Syncing p.311
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing p.312
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing p.313
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing c.065
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing c.066
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing c.067
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing e.029
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing p.314
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing p.315
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing p.316
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.07 | Syncing i.007
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:00.10 | Rendering 1 / 8 samples
+Fra:259 Mem:99.05M (Peak 141.79M) | Time:00:07.12 | Rendering 8 / 8 samples
+Saved: '/home/claude/ouii/frames/S04/f00259.png'
+Time: 00:08.49 (Saving: 00:00.26)
+
+FRAME 1 212.7
+SHOT_DONE 4
+
+Blender quit
