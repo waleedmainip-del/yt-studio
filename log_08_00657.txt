@@ -1,0 +1,60 @@
+Fra:666 Mem:75.83M (Peak 118.70M) | Time:00:00.07 | Syncing p.109
+Fra:666 Mem:75.83M (Peak 118.70M) | Time:00:00.07 | Syncing p.110
+Fra:666 Mem:75.83M (Peak 118.70M) | Time:00:00.07 | Syncing p.111
+Fra:666 Mem:75.83M (Peak 118.70M) | Time:00:00.07 | Syncing c.013
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing c.014
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.112
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.113
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.114
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.115
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing c.015
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.116
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.117
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.118
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.119
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.120
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.121
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.122
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.123
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.124
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.125
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.126
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing c.016
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing c.017
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing c.018
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.127
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.128
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.129
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.130
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing e.017
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing p.131
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing i
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing e.018
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.001
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.002
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.003
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing d
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.004
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.005
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.006
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.007
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing d.001
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.008
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.009
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.010
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.011
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing d.002
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.012
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.013
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.014
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.07 | Syncing tinday.015
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:00.10 | Rendering 1 / 8 samples
+Fra:666 Mem:75.87M (Peak 118.70M) | Time:00:06.79 | Rendering 8 / 8 samples
+Saved: '/home/claude/ouii/frames/S08/f00666.png'
+Time: 00:08.12 (Saving: 00:00.28)
+
+FRAME 1 97.9
+SHOT_DONE 8
+
+Blender quit
