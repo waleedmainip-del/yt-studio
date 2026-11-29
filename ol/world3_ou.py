@@ -404,6 +404,18 @@ def balloons(n,x0,x1,y0,y1,z0,z1,seed=3,speed=1.1):
         fx.add(e,fn)
 
 # ---------------------------------------------------------------- the brand's menu items as blocky food on plates (for the "eat, eat and eat" pop-ups)
+def wrap_sleeve(r,x0,x1,seg,mat,parent):
+    """open paper tube along x (UV: u around it with the seam underneath, v along it from x0 to x1)"""
+    vs=[]; uvs=[]
+    for j,x in enumerate((x0,x1)):
+        for i in range(seg+1):
+            th=2*pi*i/seg-pi/2; vs.append((x,r*math.cos(th),r*math.sin(th))); uvs.append((i/seg,j))
+    n=seg+1; fs=[(i,i+1,n+i+1,n+i) for i in range(seg)]
+    me=bpy.data.meshes.new('wsl'); me.from_pydata(vs,[],fs); uv=me.uv_layers.new(name='uv')
+    for p in me.polygons:
+        for li,vi in zip(p.loop_indices,p.vertices): uv.data[li].uv=uvs[vi]
+        p.use_smooth=True
+    o=bpy.data.objects.new('wsl',me); _col.objects.link(o); me.materials.append(mat); o.parent=parent; return o
 def food_plate(kind,seed=1):
     """a white plate (rim radius .29, orange rim line) with one menu item on it: 'wrap' | 'burger' | 'fries' (fries cup + tenders + dip)"""
     e=empty((0,0,0)); r=random.Random(seed)
@@ -415,11 +427,38 @@ def food_plate(kind,seed=1):
         TORT=M('#ECD9AC',.7); TORTD=M('#D9BE86',.75); PAP=M('#E2457C',.55,kind='gingham',h2='#FBF7F2',sc=13)
         f.scale=(1.02,1.02,1.02); w=empty((.012,.008,Z+.1),f,rot=(0,0,R(215)))                                             # lies across the plate, open end toward the viewer's lower right (as in the photo)
         ocyl((.02,0,0),.095,.34,TORT,w,rot=(0,R(90),0),seg=18); ocyl((.192,0,0),.083,.012,TORTD,w,rot=(0,R(90),0),seg=18)      # the tortilla roll + the darker filling face
-        ocyl((-.075,0,0),.101,.2,PAP,w,rot=(0,R(90),0),seg=18); ocyl((-.19,0,0),.101,.035,PAP,w,rot=(0,R(-90),0),seg=18,r2=.055)       # patterned paper sleeve, twisted shut at the end
+        wrap_sleeve(.101,-.175,.025,40,img_mat(TEX+'wrap_ouii.png',rough=.55,spec=.3),w); ocyl((-.19,0,0),.101,.035,M('#E5407A',.55),w,rot=(0,R(-90),0),seg=18,r2=.055)       # the Ouii paper sleeve (white "ouii" print as on the real wrapper), twisted shut at the end
         for i in range(8):                                                                      # lettuce frill around the open end
             a=2*pi*i/8; obox((.2,.072*math.cos(a),.072*math.sin(a)),(.04,.036,.008),LET if i%2 else LET2,.004,w,rot=(a+pi/2,0,R(r.uniform(-14,14))))
         for (dy,dz,c) in ((-.03,.022,CHK),(.032,-.016,CHK2),(.0,-.05,CHK)): obox((.215,dy,dz),(.055,.034,.03),c,.016,w,rot=(r.uniform(0,1),0,r.uniform(-.3,.3)))      # crispy tenders poking out
         for (dy,dz) in ((.04,.04),(-.045,-.02),(.008,.058),(-.012,.004)): obox((.245,dy,dz),(.05,.011,.011),FRY if dy>0 else FRY2,.003,w,rot=(0,r.uniform(-.2,.2),r.uniform(-.25,.25)))      # a few fries
+    elif kind=='karahi':
+        IRON=M('#4A4B52',.3,metal=.55,spec=.6); CUR=M('#C8441C',.28,spec=.7)
+        CHC=[M('#B4561E',.55),M('#A2461A',.55),M('#C2642A',.55)]; GRN=M('#3E8E2E',.45,spec=.5); GIN=M('#EBCB7E',.6); COR=M('#4FA83A',.6)
+        ocyl((0,0,Z+.04),.11,.07,IRON,f,rot=(0,0,0),seg=28,r2=.165)                               # the karahi, wide at the top
+        annulus(.15,.178,Z+.0765,28,IRON,f); frustum_uv(.178,.178,Z+.07,Z+.0765,28,IRON,f)        # rolled rim
+        ocyl((0,0,Z+.076),.152,.006,CUR,f,rot=(0,0,0),seg=28)                                     # the masala gravy
+        for sy in (-1,1):                                                                           # two loop handles
+            hx=empty((0,sy*.198,Z+.07),f); annulus(.02,.032,0,16,IRON,hx); frustum_uv(.032,.032,-.009,0,16,IRON,hx); frustum_uv(.02,.02,-.009,0,16,IRON,hx)
+        for i in range(8):                                                                          # chicken pieces in the gravy
+            a=2*pi*i/8+r.uniform(-.25,.25); d_=r.uniform(.035,.105) if i else 0
+            oico((d_*math.cos(a),d_*math.sin(a),Z+.083),r.uniform(.03,.037),CHC[i%3],f,sc=(1.15,1,.75),sub=1,smooth=False,rot=(0,0,r.uniform(0,3)))
+        for (x,y,a) in ((.05,.065,30),(-.075,-.01,-60),(.005,-.095,80)): obox((x,y,Z+.1),(.055,.011,.011),GRN,.008,f,rot=(0,R(r.uniform(-8,8)),R(a)))      # green chillies
+        for i in range(10): a=r.uniform(0,2*pi); d_=r.uniform(0,.12); obox((d_*math.cos(a),d_*math.sin(a),Z+.095+r.uniform(0,.012)),(.022,.004,.004),GIN,0,f,rot=(0,R(r.uniform(-10,10)),r.uniform(0,3)))      # ginger strips
+        for i in range(12): a=r.uniform(0,2*pi); d_=r.uniform(0,.13); obox((d_*math.cos(a),d_*math.sin(a),Z+.094+r.uniform(0,.014)),(.011,.011,.002),COR,0,f,rot=(r.uniform(-.3,.3),r.uniform(-.3,.3),r.uniform(0,3)))      # coriander
+    elif kind=='biryani':
+        RICE=M('#F4ECD8',.65); RY=M('#F2C12E',.55); RO=M('#E8741E',.55); RW=M('#FFFBF0',.55); MEAT=M('#B4561E',.55,kind='scales',sc=2.4,spec=.25); BONE=M('#F1E4C8',.5)
+        ONI=M('#8A4A1E',.6); MINT=M('#3E9E3A',.55); ALO=M('#E2B04A',.5); EGW=M('#FBF8F2',.4,spec=.5); EGY=M('#F2B21E',.45)
+        oico((0,0,Z-.005),.16,RICE,f,sc=(1,1,.55),sub=3)                                           # the rice mound
+        hgt=lambda d_: .088*math.sqrt(max(0,1-(d_/.16)**2))-.005
+        for i in range(110):                                                                        # saffron and white grains on top
+            a=r.uniform(0,2*pi); d_=.155*math.sqrt(r.uniform(0,1)); obox((d_*math.cos(a),d_*math.sin(a),Z+hgt(d_)+.003),(.013,.005,.005),(RY,RO,RW,RY,RO)[i%5],0,f,rot=(0,r.uniform(-.4,.4),r.uniform(0,3)))
+        lg=empty((.015,-.02,Z+.085),f,rot=(R(6),R(-14),R(35)))                                     # chicken leg piece on top
+        oico((0,0,0),.055,MEAT,lg,sc=(1.45,1,.85),sub=2); ocyl((.095,0,0),.012,.06,BONE,lg,rot=(0,R(90),0),seg=10); oico((.13,0,0),.02,BONE,lg,sc=(1,1.2,1),sub=1)
+        oico((-.085,.075,Z+.045),.04,ALO,f,sc=(1,1,.8),sub=1,smooth=False)                          # aloo
+        ocyl((.06,.09,Z+.05),.034,.03,EGW,f,rot=(R(20),0,0),seg=14); ocyl((.06,.084,Z+.066),.018,.006,EGY,f,rot=(R(20),0,0),seg=12)      # half a boiled egg
+        for i in range(9): a=r.uniform(0,2*pi); d_=r.uniform(0,.12); obox((d_*math.cos(a),d_*math.sin(a),Z+hgt(d_)+.004),(.016,.005,.004),ONI,0,f,rot=(0,0,r.uniform(0,3)))      # fried onions
+        for i in range(6): a=r.uniform(0,2*pi); d_=r.uniform(.03,.11); obox((d_*math.cos(a),d_*math.sin(a),Z+hgt(d_)+.005),(.014,.009,.002),MINT,0,f,rot=(r.uniform(-.3,.3),r.uniform(-.3,.3),r.uniform(0,3)))      # mint
     elif kind=='burger':
         BUN=M('#D8963C',.5,spec=.3); BUNL=M('#EBC480',.6); TOM=M('#D43B2A',.45,spec=.4); CHZ=M('#F8B41E',.35,spec=.5); SES=M('#FBF3DC',.5)
         ocyl((0,0,Z+.028),.135,.056,BUN,f,rot=(0,0,0),seg=24); ocyl((0,0,Z+.058),.13,.006,BUNL,f,rot=(0,0,0),seg=24)

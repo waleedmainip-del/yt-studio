@@ -170,7 +170,7 @@ def SH_STREET(view):
         if view=='EAT3':
             TB=[wt('EAT','EAT3',0),wt('EAT','EAT3',1),wt('EAT','EAT3',2)]
             # one plate pops up above his head on each "eat": the wrap, the burger, the fries + tenders (animated, on plates)
-            PLT=[(food_plate('wrap',3),(2.42,2.86,2.74),10),(food_plate('burger',5),(2.42,2.3,3.03),0),(food_plate('fries',7),(2.42,1.74,2.74),-20)]
+            PLT=[(food_plate('wrap',3),(2.42,2.86,2.74),10),(food_plate('karahi',5),(2.42,2.3,3.03),0),(food_plate('biryani',7),(2.42,1.74,2.74),-20)]      # the Ouii wrap, a karahi, a biryani
             for i,(o,pp,ps) in enumerate(PLT): sparkles(pp,.34,TB[i]-.02,TB[i]+.35,n=7,size=.03,seed=20+i,rise=.25,mat=M('#FFE7A8',.3,emit=5)); o.scale=(0,0,0)
             spot((.9,2.3,3.5),(2.42,2.3,2.9),70,size=62,blend=.7,col=(1,.97,.92),r=.6,shadow=False)
             def upd(t):
