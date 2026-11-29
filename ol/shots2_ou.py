@@ -238,7 +238,7 @@ def SH_STREET(view):
             put_at(v3,t,-3.95,19.5,90); GEST(v3,1,86+12*math.sin(t*11),-6); GEST(v3,-1,40,10); face(v3,mouth='grin',brow=.03); v3['head'].rotation_euler[0]=R(10)
             reset(c3); seat(c3,t,-1.75,21.55,31); GEST(c3,-1,c3['rest'],0); munch(c3,t,ph=.2,lo=62,hi=c3['hi'],per=.8,inw=30)
             fl.data.energy=420*(1+.25*math.sin(t*23)+.15*math.sin(t*37))
-            q=ease(cl(t/dur('BBQ'))); camset((L(1.0,.85,q),L(17.0,17.2,q),1.6),(-2.75,20.45,1.5),23,5.6,focus=(-3.0,19.5,1.4))
+            q=ease(cl(t/dur('BBQ'))); camset((L(1.0,.9,q),L(17.0,17.15,q),1.6),(-2.66,20.41,1.5),20,5.6,focus=(-3.0,19.5,1.4))
         return dict(upd=upd)
     # ---- TWO / DESSERT: the two stomachs, beside the mithai cart at night
     PX,PY=-1.2,31.7; SIGNT['MITHAI']['keep']=1
@@ -359,7 +359,7 @@ def SH_HAMZA(view):
         look_at(ham,(2.05,1.65,2.0),.55,maxyaw=70); GEST(ham,1,92+7*math.sin(t*9),8); mouth_talk(ham,t,.1,dur('AMMI')-.2,shapes=('o','flat','O','smile'),rate=9,rest='frown')
         face(ham,brow=-.02,brow_r=-12); ham['head'].rotation_euler[0]=R(4)
         look_at(ammi,(0,2.164,1.9),.8); ammi['head'].rotation_euler[0]=R(4+5*math.sin(t*6))
-        q=ease(cl(t/dur('AMMI'))); camset((.4,L(-2.35,-2.1,q),2.0),(1.03,1.9,1.72),21,6.3,focus=(.6,2.0,1.8))
+        q=ease(cl(t/dur('AMMI'))); camset((.4,L(-2.35,-2.25,q),2.0),(.95,1.9,1.72),19,6.3,focus=(.6,2.0,1.8))      # wide enough that both of them are whole in frame
     return dict(upd=upd)
 for v in ('HAMZA1','AMMI'): SHOTS[v]=(lambda v=v: SH_HAMZA(v))
 # ================================================================ HOLIDAY (calendar) + FIESTA (festival at the branch)
@@ -373,7 +373,7 @@ def SH_HOLIDAY():
         pg.rotation_euler=(R(-28*a)-R(40)*b,R(30)*b,R(25)*b); pg.location=(-1.6*b*b,-.075-.6*b,2.62+1.3*b-2.4*b*b)
         if b>=1: pg.scale=(0,0,0)
         else: pg.scale=(1,1,1)
-        q=ease(cl(t/dur('HOLIDAY'))); camset((0,L(-2.9,-2.35,q),L(1.85,1.95,q)),(0,0,1.95),35,8.0)
+        q=ease(cl(t/dur('HOLIDAY'))); camset((0,L(-2.9,-2.5,q),L(1.85,1.9,q)),(0,0,1.6),35,8.0)      # the calendar sits in the upper two thirds: the caption line stays clear of its text
     return dict(upd=upd)
 SHOTS['HOLIDAY']=SH_HOLIDAY
 def SH_FIESTA():
