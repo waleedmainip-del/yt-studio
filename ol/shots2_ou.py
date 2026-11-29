@@ -169,8 +169,14 @@ def SH_STREET(view):
             return dict(upd=upd)
         if view=='EAT3':
             TB=[wt('EAT','EAT3',0),wt('EAT','EAT3',1),wt('EAT','EAT3',2)]
+            # one plate pops up above his head on each "eat": the wrap, the burger, the fries + tenders (animated, on plates)
+            PLT=[(food_plate('wrap',3),(2.42,2.86,2.74),10),(food_plate('burger',5),(2.42,2.3,3.03),0),(food_plate('fries',7),(2.42,1.74,2.74),-20)]
+            for i,(o,pp,ps) in enumerate(PLT): sparkles(pp,.34,TB[i]-.02,TB[i]+.35,n=7,size=.03,seed=20+i,rise=.25,mat=M('#FFE7A8',.3,emit=5)); o.scale=(0,0,0)
+            spot((.9,2.3,3.5),(2.42,2.3,2.9),70,size=62,blend=.7,col=(1,.97,.92),r=.6,shadow=False)
             def upd(t):
                 eat_upd(E,t,skip=(1,),ys=(.05,2.3,4.55))      # (the neighbours sit just out of this close frame)
+                for i,(o,pp,ps) in enumerate(PLT):
+                    k=pop(t-TB[i]+.03); o.scale=(k,k,k); o.location=(pp[0],pp[1],pp[2]+.025*math.sin(t*2.4+i*1.9)); o.rotation_euler=(0,R(-58),R(ps+9*math.sin(t*1.8+i*2.1)))
                 k1=bump(t,TB[0]-.2,TB[0]+.02,TB[0]+.3); k2=bump(t,TB[1]-.2,TB[1]+.02,TB[1]+.3); k3=bump(t,TB[2]-.2,TB[2]+.02,TB[2]+.42)
                 GEST(pe,1,L(pe['lo'],pe['hi'],max(k1,k3)),-45); GEST(pe,-1,L(pe['lo'],pe['hi'],max(k2,k3)),-45)
                 kk=max(k1,k2,k3); pe['head'].rotation_euler[0]=R(5*kk); face(pe,mouth='O' if kk>.55 else ('flat' if int(t*9)%2 else 'smile'),brow=.05,eyes=1.08)
@@ -242,7 +248,7 @@ def SH_STREET(view):
     jh=in_hand(pe,-1,b_jamun); hi=chin_up(pe)
     area((-.6,32.2,3.5),330,(3.0,2.6),(1,.86,.66),shadow=False); point((-3.15,33.0,2.25),150,(1,.8,.55),r=.3,shadow=False); point((1.2,31.2,2.6),90,(.7,.8,1.0),r=.3,shadow=False)
     def cam(t,key):
-        q=ease(cl(t/dur(key))); a_,b_=((2.5,2.35) if key=='TWO' else (2.35,2.15)); camset((L(a_,b_,q),32.45,1.72),(-1.8,32.45,1.42),22,5.6,focus=(PX,PY,1.4))
+        q=ease(cl(t/dur(key))); a_,b_=((2.5,2.35) if key=='TWO' else (2.35,2.15)); camset((L(a_,b_,q),32.2,1.72),(-1.8,32.2,1.42),22,5.6,focus=(PX,PY,1.4))      # (aimed a little left: he is whole in the frame)
     if view=='TWO':
         tP=wt('TWO','TWO')-.22
         def upd(t):
@@ -371,11 +377,11 @@ def SH_HOLIDAY():
     return dict(upd=upd)
 SHOTS['HOLIDAY']=SH_HOLIDAY
 def SH_FIESTA():
-    V=branch2(tables=False,cars=True,arch=False); decals(); fiesta_dress(); S,w,rp,bg=set_day('ouii',expo=0.0)
+    V=branch2(tables=False,cars=True,arch=False); fiesta_dress(); S,w,rp,bg=set_day('ouii',expo=0.0)
     st1=person((0,0,0),0,STAFF1,'grin',name='staff1'); st2=person((0,0,0),0,STAFF2,'grin',name='staff2')
     big=fries_bowl(hero=True,seed=3); big.location=(0,-7.2,.97); big.scale=(4,4,4); big.rotation_euler=(0,0,R(8))
     small=fries_bowl(hero=False,seed=6); small.location=(0,0,-50)
-    SP=[(-2.4,-9.3,8),(2.4,-9.3,-8),(-2.7,-7.2,10),(2.7,-7.2,-10),(-4.4,-9.3,14),(4.4,-9.3,-14),(-2.4,-5.3,8),(2.4,-5.3,-8),(-4.7,-7.2,16),(4.7,-7.2,-16),(-4.4,-5.3,14),(4.4,-5.3,-14)]
+    SP=[(-2.3,-9.3,8),(2.3,-9.3,-8),(-2.6,-7.2,10),(2.6,-7.2,-10),(-4.2,-9.3,14),(4.2,-9.3,-14),(-2.4,-5.3,8),(2.4,-5.3,-8),(-4.5,-7.2,16),(4.5,-7.2,-16),(-4.4,-5.3,14),(4.4,-5.3,-14)]
     CR=[]
     for i,(x,y,rz) in enumerate(SP):
         C=(PEHL,LA1,LA2,LA3)[i] if i<4 else lahori(70+i*3); H=person((0,0,0),rz,C,'grin',name='c%d'%i); bw=dup(small) if i%3==0 else None; CR.append((H,x,y,rz,bw))
@@ -387,6 +393,6 @@ def SH_FIESTA():
             if bw is not None: hold(H,bw,up=78)
             else: GEST(H,1,150+14*math.sin(t*10+i),4); GEST(H,-1,150+14*math.sin(t*10+i+1.6),4)
             face(H,mouth=('grin','shout','grin','O')[i%4],brow=.06); H['head'].rotation_euler[0]=R(-8)
-        q=ease(cl(t/dur('FIESTA'))); camset((L(.7,0,q),L(-20.0,-21.3,q),L(2.2,3.2,q)),(0,L(-6.5,-4.0,q),L(5.2,6.0,q)),L(21,20,q),9.0)
+        q=ease(cl(t/dur('FIESTA'))); camset((L(.5,0,q),L(-21.0,-21.4,q),L(2.3,3.5,q)),(0,L(-6.5,-4.5,q),L(5.0,5.9,q)),L(21,20,q),9.0)      # far enough back that the whole crowd is in frame from the first frame
     return dict(upd=upd)
 SHOTS['FIESTA']=SH_FIESTA

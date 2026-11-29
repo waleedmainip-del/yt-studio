@@ -402,3 +402,40 @@ def balloons(n,x0,x1,y0,y1,z0,z1,seed=3,speed=1.1):
         e=empty((x,y,zz)); oico((0,0,0),.3,BC[i%4],e,sc=(1,1,1.15),sub=2); obox((0,0,-.75),(.006,.006,.42),M('#F4F1EA',.6),0,e)
         def fn(o,t,x=x,y=y,zz=zz,ph=ph,sp=sp): o.location=(x+.25*math.sin(t*1.3+ph),y,zz+sp*t)
         fx.add(e,fn)
+
+# ---------------------------------------------------------------- the brand's menu items as blocky food on plates (for the "eat, eat and eat" pop-ups)
+def food_plate(kind,seed=1):
+    """a white plate (rim radius .29, orange rim line) with one menu item on it: 'wrap' | 'burger' | 'fries' (fries cup + tenders + dip)"""
+    e=empty((0,0,0)); r=random.Random(seed)
+    WH=M('#EEEBE4',.3,spec=.6); RIM=M('#F06A22',.45,spec=.4); LET=M('#72B83E',.6); LET2=M('#5FA234',.6); CHK=M('#C9772B',.8,kind='scales',sc=2.4,spec=.2); CHK2=M('#B8662A',.8,kind='scales',sc=2.4,spec=.2)
+    FRY=M('#F0BE3C',.5,spec=.3); FRY2=M('#E3A92E',.5,spec=.3)
+    ocyl((0,0,.01),.2,.02,WH,e,rot=(0,0,0),seg=36); frustum_uv(.2,.29,.02,.056,36,WH,e); annulus(.268,.292,.0565,36,RIM,e); frustum_uv(.2,.292,.0,.056,36,M('#DEDAD0',.35,spec=.5),e)
+    f=empty((0,0,.021),e); f.scale=(1.32,1.32,1.32); Z=0.0
+    if kind=='wrap':
+        TORT=M('#ECD9AC',.7); TORTD=M('#D9BE86',.75); PAP=M('#E2457C',.55,kind='gingham',h2='#FBF7F2',sc=13)
+        f.scale=(1.02,1.02,1.02); w=empty((.012,.008,Z+.1),f,rot=(0,0,R(215)))                                             # lies across the plate, open end toward the viewer's lower right (as in the photo)
+        ocyl((.02,0,0),.095,.34,TORT,w,rot=(0,R(90),0),seg=18); ocyl((.192,0,0),.083,.012,TORTD,w,rot=(0,R(90),0),seg=18)      # the tortilla roll + the darker filling face
+        ocyl((-.075,0,0),.101,.2,PAP,w,rot=(0,R(90),0),seg=18); ocyl((-.19,0,0),.101,.035,PAP,w,rot=(0,R(-90),0),seg=18,r2=.055)       # patterned paper sleeve, twisted shut at the end
+        for i in range(8):                                                                      # lettuce frill around the open end
+            a=2*pi*i/8; obox((.2,.072*math.cos(a),.072*math.sin(a)),(.04,.036,.008),LET if i%2 else LET2,.004,w,rot=(a+pi/2,0,R(r.uniform(-14,14))))
+        for (dy,dz,c) in ((-.03,.022,CHK),(.032,-.016,CHK2),(.0,-.05,CHK)): obox((.215,dy,dz),(.055,.034,.03),c,.016,w,rot=(r.uniform(0,1),0,r.uniform(-.3,.3)))      # crispy tenders poking out
+        for (dy,dz) in ((.04,.04),(-.045,-.02),(.008,.058),(-.012,.004)): obox((.245,dy,dz),(.05,.011,.011),FRY if dy>0 else FRY2,.003,w,rot=(0,r.uniform(-.2,.2),r.uniform(-.25,.25)))      # a few fries
+    elif kind=='burger':
+        BUN=M('#D8963C',.5,spec=.3); BUNL=M('#EBC480',.6); TOM=M('#D43B2A',.45,spec=.4); CHZ=M('#F8B41E',.35,spec=.5); SES=M('#FBF3DC',.5)
+        ocyl((0,0,Z+.028),.135,.056,BUN,f,rot=(0,0,0),seg=24); ocyl((0,0,Z+.058),.13,.006,BUNL,f,rot=(0,0,0),seg=24)
+        for i in range(9): a=2*pi*i/9; obox((.125*math.cos(a),.125*math.sin(a),Z+.068),(.045,.04,.006),LET if i%2 else LET2,.004,f,rot=(R(r.uniform(-10,10)),R(r.uniform(-12,4)),a))      # lettuce frill
+        ocyl((0,0,Z+.092),.142,.05,CHK,f,rot=(0,0,0),seg=11)                                    # crispy chicken fillet (a little wider than the bun)
+        for i in range(6): a=2*pi*i/6+.4; oico((.13*math.cos(a),.13*math.sin(a),Z+.092),.03,CHK2,f,sub=1,smooth=False)
+        obox((0,0,Z+.121),(.125,.125,.005),CHZ,.003,f,rot=(0,0,R(38))); ocyl((.02,.01,Z+.133),.112,.014,TOM,f,rot=(0,0,0),seg=18)
+        oico((0,0,Z+.142),.135,BUN,f,sc=(1,1,.62),sub=3)                                        # the top bun
+        for i in range(9): a=2*pi*i/9+.2; d_=.035+.05*(i%2); oico((d_*math.cos(a),d_*math.sin(a),Z+.142+.0835*math.sqrt(max(0,1-(d_/.135)**2))),.011,SES,f,sc=(1.3,.8,.5),sub=1,rot=(0,0,a))
+    else:
+        ORG=M('#F06A22',.5,spec=.3); SAU=M('#E9B43C',.3,spec=.6); WH2=M('#F7F5F0',.35,spec=.5)
+        cx,cy=-.07,.035
+        ocyl((cx,cy,Z+.08),.058,.16,ORG,f,rot=(0,0,0),seg=20,r2=.078); ocyl((cx,cy,Z+.08),.069,.042,WH2,f,rot=(0,0,0),seg=20,r2=.074)      # the orange cup with its white band
+        for i in range(17):
+            a=r.uniform(0,2*pi); d_=r.uniform(0,.05); ln=r.uniform(.07,.11); tx=r.uniform(-.3,.3)+.35*math.cos(a)*d_/.05; ty=r.uniform(-.3,.3)+.35*math.sin(a)*d_/.05
+            obox((cx+d_*math.cos(a),cy+d_*math.sin(a),Z+.14+ln*.45),(.0095,.0095,ln/2),FRY if i%3 else FRY2,.003,f,rot=(-ty,tx,r.uniform(0,3)))
+        for k,(x,y,a) in enumerate(((.085,.055,25),(.095,-.045,-40),(.02,-.118,75))): obox((x,y,Z+.03+.012*(k==1)),(.07,.034,.027),CHK if k%2==0 else CHK2,.02,f,rot=(R(r.uniform(-6,6)),R(r.uniform(-8,8)),R(a)))      # tenders
+        ocyl((-.085,-.1,Z+.022),.036,.044,WH2,f,rot=(0,0,0),seg=14,r2=.042); ocyl((-.085,-.1,Z+.043),.036,.006,SAU,f,rot=(0,0,0),seg=14)       # dip
+    return e
