@@ -11,6 +11,25 @@ try:
         refresh_token=os.environ['YT_REFRESH_TOKEN'], grant_type='refresh_token')).encode()))['access_token']
 except urllib.error.HTTPError as e:
     print('TOKEN ERROR', e.code, e.read().decode()[:400]); sys.exit(2)
+if job.get('channel_update'):
+    H = {'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json'}
+    def call(method, url, body=None):
+        rq = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, headers=H, method=method)
+        try: return json.load(urllib.request.urlopen(rq, timeout=120))
+        except urllib.error.HTTPError as e: print('API ERROR', method, url[:90], e.code, e.read().decode()[:300]); return None
+    ch = call('GET', 'https://www.googleapis.com/youtube/v3/channels?part=snippet,brandingSettings,status&mine=true')
+    c = ch['items'][0]; print('CURRENT channel', c['snippet'].get('title'), c['id'], 'country=', c['snippet'].get('country'), 'lang=', c['brandingSettings']['channel'].get('defaultLanguage'), 'desc_len=', len(c['brandingSettings']['channel'].get('description', '')), 'isLinked/long=', c['status'].get('longUploadsStatus'))
+    cu = job['channel_update']; b = c['brandingSettings']
+    b['channel'].update({k: v for k, v in cu.items() if v})
+    r = call('PUT', 'https://www.googleapis.com/youtube/v3/channels?part=brandingSettings', dict(id=c['id'], brandingSettings=b))
+    if r: print('CHANNEL UPDATED country=', r['brandingSettings']['channel'].get('country'), 'lang=', r['brandingSettings']['channel'].get('defaultLanguage'))
+    for vid in job.get('videos', []):
+        v = call('GET', 'https://www.googleapis.com/youtube/v3/videos?part=snippet&id=' + vid['id'])
+        if not v or not v['items']: continue
+        sn = v['items'][0]['snippet']; sn.update(vid['snippet'])
+        r = call('PUT', 'https://www.googleapis.com/youtube/v3/videos?part=snippet', dict(id=vid['id'], snippet=dict(title=sn['title'], description=sn['description'], tags=sn.get('tags', []), categoryId=sn['categoryId'], defaultLanguage=sn.get('defaultLanguage'), defaultAudioLanguage=sn.get('defaultAudioLanguage'))))
+        if r: print('VIDEO UPDATED', vid['id'], r['snippet'].get('defaultLanguage'), r['snippet'].get('defaultAudioLanguage'))
+    sys.exit(0)
 if job.get('update_id'):  # change the privacy / schedule of a video that is already uploaded (no file needed)
     st = dict(privacyStatus=job.get('privacy', 'private'), selfDeclaredMadeForKids=False)
     if job.get('publish_at'): st['publishAt'] = job['publish_at']
