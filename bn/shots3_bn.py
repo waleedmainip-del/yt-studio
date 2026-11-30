@@ -182,7 +182,7 @@ def SH_KIT(view):
                 k=sm(t,.4,1.4); look_at(pp,(1.4,.9,1.8),1.0,maxpitch=20); pp['head'].rotation_euler[2]+=R(5)*math.sin(t*5)*k
                 face(pp,mouth='frown' if t>.6 else 'flat',brow=L(0,-.06,k),brow_r=L(0,22,k),eyes=L(1,.8,k))
                 look_at(bb,(-1.0,.9,1.9),L(.8,.2,k)); bb['head'].rotation_euler[0]+=R(16)*k; face(bb,mouth='frown',brow=.05)
-                q=ease(cl(t/dur('BILL'))); camset((L(2.1,2.0,q),L(.5,.52,q),L(1.95,1.92,q)),(-1.0,.92,1.84),L(30,34,q),5.6,focus=(-1.0,.92,1.85))
+                q=ease(cl(t/dur('BILL'))); camset((L(2.1,2.0,q),L(.34,.37,q),L(1.95,1.92,q)),(-1.0,.92,1.8),L(30,34,q),5.6,focus=(-1.0,.92,1.85))
     else:
         hide(pp); card.scale=(0,0,0)
         if view=='ROTI':
