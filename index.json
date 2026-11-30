@@ -1,0 +1,191 @@
+{
+ "sofa": {
+  "id": "sofa_02",
+  "kind": "models",
+  "files": {
+   "gltf": "sofa/sofa_02_1k.gltf"
+  }
+ },
+ "armchair": {
+  "id": "ArmChair_01",
+  "kind": "models",
+  "files": {
+   "gltf": "armchair/ArmChair_01_1k.gltf"
+  }
+ },
+ "coffee_table": {
+  "id": "coffee_table_round_01",
+  "kind": "models",
+  "files": {
+   "gltf": "coffee_table/coffee_table_round_01_1k.gltf"
+  }
+ },
+ "side_table": {
+  "id": "painted_wooden_nightstand",
+  "kind": "models",
+  "files": {
+   "gltf": "side_table/painted_wooden_nightstand_1k.gltf"
+  }
+ },
+ "bookshelf": {
+  "id": "wooden_bookshelf_worn",
+  "kind": "models",
+  "files": {
+   "gltf": "bookshelf/wooden_bookshelf_worn_1k.gltf"
+  }
+ },
+ "books": {
+  "id": "binder_notebook",
+  "kind": "models",
+  "files": {
+   "gltf": "books/binder_notebook_1k.gltf"
+  }
+ },
+ "plant_a": {
+  "id": "potted_plant_02",
+  "kind": "models",
+  "files": {
+   "gltf": "plant_a/potted_plant_02_1k.gltf"
+  }
+ },
+ "plant_b": {
+  "id": "calathea_orbifolia_01",
+  "kind": "models",
+  "files": {
+   "gltf": "plant_b/calathea_orbifolia_01_1k.gltf"
+  }
+ },
+ "tv": {
+  "id": "television_02",
+  "kind": "models",
+  "files": {
+   "gltf": "tv/television_02_1k.gltf"
+  }
+ },
+ "clock": {
+  "id": "wall_clock",
+  "kind": "models",
+  "files": {
+   "gltf": "clock/wall_clock_1k.gltf"
+  }
+ },
+ "frame": {
+  "id": "fancy_picture_frame_01",
+  "kind": "models",
+  "files": {
+   "gltf": "frame/fancy_picture_frame_01_1k.gltf"
+  }
+ },
+ "vase": {
+  "id": "brass_vase_03",
+  "kind": "models",
+  "files": {
+   "gltf": "vase/brass_vase_03_1k.gltf"
+  }
+ },
+ "table_lamp": {
+  "id": "desk_lamp_arm_01",
+  "kind": "models",
+  "files": {
+   "gltf": "table_lamp/desk_lamp_arm_01_1k.gltf"
+  }
+ },
+ "pillow": {
+  "id": "throw_pillows_01",
+  "kind": "models",
+  "files": {
+   "gltf": "pillow/throw_pillows_01_1k.gltf"
+  }
+ },
+ "mug": {
+  "id": "grass_bermuda_01",
+  "kind": "models",
+  "files": {
+   "gltf": "mug/grass_bermuda_01_1k.gltf"
+  }
+ },
+ "basket": {
+  "id": "wicker_basket_01",
+  "kind": "models",
+  "files": {
+   "gltf": "basket/wicker_basket_01_1k.gltf"
+  }
+ },
+ "boots": {
+  "id": "rubber_boots",
+  "kind": "models",
+  "files": {
+   "gltf": "boots/rubber_boots_1k.gltf"
+  }
+ },
+ "coat_rack": {
+  "id": "worn_metal_rack",
+  "kind": "models",
+  "files": {
+   "gltf": "coat_rack/worn_metal_rack_1k.gltf"
+  }
+ },
+ "hydrant": {
+  "id": "fire_hydrant",
+  "kind": "models",
+  "files": {
+   "gltf": "hydrant/fire_hydrant_1k.gltf"
+  }
+ },
+ "trash": {
+  "id": "metal_trash_can",
+  "kind": "models",
+  "files": {
+   "gltf": "trash/metal_trash_can_1k.gltf"
+  }
+ },
+ "barrel": {
+  "id": "wine_barrel_01",
+  "kind": "models",
+  "files": {
+   "gltf": "barrel/wine_barrel_01_1k.gltf"
+  }
+ },
+ "fence": {
+  "id": "modular_chainlink_fence",
+  "kind": "models",
+  "files": {
+   "gltf": "fence/modular_chainlink_fence_1k.gltf"
+  }
+ },
+ "bench": {
+  "id": "painted_wooden_bench",
+  "kind": "models",
+  "files": {
+   "gltf": "bench/painted_wooden_bench_1k.gltf"
+  }
+ },
+ "sign": {
+  "id": "signal_flashlight",
+  "kind": "models",
+  "files": {
+   "gltf": "sign/signal_flashlight_1k.gltf"
+  }
+ },
+ "car": {
+  "id": "covered_car",
+  "kind": "models",
+  "files": {
+   "gltf": "car/covered_car_1k.gltf"
+  }
+ },
+ "crate": {
+  "id": "wooden_crate_01",
+  "kind": "models",
+  "files": {
+   "gltf": "crate/wooden_crate_01_1k.gltf"
+  }
+ },
+ "leaves": {
+  "id": "tree_small_02",
+  "kind": "models",
+  "files": {
+   "gltf": "leaves/tree_small_02_1k.gltf"
+  }
+ }
+}
