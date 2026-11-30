@@ -1,0 +1,6 @@
+BUILD 3.8s objects 1609
+00:04.524  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:04.761  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:25.651  render           | Saved: '/tmp/frames/SD6/f00700.png'
+FRAME 700 21.0s
+DONE 24.9s
