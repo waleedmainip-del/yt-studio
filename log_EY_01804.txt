@@ -1,0 +1,80 @@
+22:36:34 | INFO: Blender create Mesh node tt_01_rep.001
+22:36:34 | INFO: glTF import finished in 0.14s
+22:36:34 | INFO: Data are loaded, start creating Blender stuff
+22:36:34 | INFO: Blender create Mesh node Plane.008
+22:36:34 | INFO: glTF import finished in 0.04s
+22:36:35 | INFO: Data are loaded, start creating Blender stuff
+22:36:35 | INFO: Blender create Mesh node branches_b_dynamesh.001
+22:36:35 | INFO: Blender create Mesh node branches_b_dynamesh.002
+22:36:35 | INFO: Blender create Mesh node branches_b_dynamesh.003
+22:36:35 | INFO: glTF import finished in 0.08s
+22:36:35 | INFO: Data are loaded, start creating Blender stuff
+22:36:35 | INFO: Blender create Mesh node Plane
+22:36:35 | INFO: glTF import finished in 0.05s
+22:36:35 | INFO: Data are loaded, start creating Blender stuff
+22:36:35 | INFO: Blender create Mesh node Mesh.004
+22:36:35 | INFO: glTF import finished in 0.06s
+22:36:35 | INFO: Data are loaded, start creating Blender stuff
+22:36:35 | INFO: Blender create Mesh node Mesh
+22:36:35 | INFO: Blender create Mesh node Mesh.002
+22:36:35 | INFO: glTF import finished in 0.12s
+22:36:35 | INFO: Data are loaded, start creating Blender stuff
+22:36:35 | INFO: Blender create Mesh node tt_02_reproject.001
+22:36:35 | INFO: glTF import finished in 0.18s
+22:36:35 | INFO: Data are loaded, start creating Blender stuff
+22:36:35 | INFO: Blender create Mesh node fallen_log_5m_PROXY.002
+22:36:35 | INFO: glTF import finished in 0.21s
+22:36:35 | INFO: Data are loaded, start creating Blender stuff
+22:36:35 | INFO: Blender create Mesh node rock_PROXY_5m.002
+22:36:36 | INFO: glTF import finished in 0.27s
+22:36:36 | INFO: Data are loaded, start creating Blender stuff
+22:36:36 | INFO: Blender create Mesh node Plane.024
+22:36:36 | INFO: Blender create Mesh node Plane.029
+22:36:36 | INFO: Blender create Mesh node Plane.041
+22:36:36 | INFO: Blender create Mesh node Plane.036
+22:36:36 | INFO: glTF import finished in 0.10s
+22:36:36 | INFO: Data are loaded, start creating Blender stuff
+22:36:36 | INFO: Blender create Mesh node Plane.024
+22:36:36 | INFO: Blender create Mesh node Plane.044
+22:36:36 | INFO: Blender create Mesh node Plane.006
+22:36:36 | INFO: Blender create Mesh node Plane.059
+22:36:36 | INFO: glTF import finished in 0.05s
+22:36:36 | INFO: Data are loaded, start creating Blender stuff
+22:36:36 | INFO: Blender create Mesh node fgt_01.001
+22:36:36 | INFO: Blender create Mesh node fgt_02_rep.001
+22:36:36 | INFO: glTF import finished in 0.42s
+22:36:36 | INFO: Data are loaded, start creating Blender stuff
+22:36:36 | INFO: Blender create Mesh node pine_sapling_small_b
+22:36:37 | INFO: Blender create Mesh node pine_sapling_small_a
+22:36:37 | INFO: Blender create Mesh node pine_sapling_small_c
+22:36:38 | INFO: glTF import finished in 1.39s
+BUILD 4.2s objects 870
+00:04.885  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:04.939  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:17.658  render           | Saved: '/tmp/frames/SEY/f01804.png'
+FRAME 1804 132.7s
+04:30.009  render           | Saved: '/tmp/frames/SEY/f01805.png'
+FRAME 1805 132.3s
+06:42.701  render           | Saved: '/tmp/frames/SEY/f01806.png'
+FRAME 1806 132.7s
+08:55.031  render           | Saved: '/tmp/frames/SEY/f01807.png'
+FRAME 1807 132.3s
+11:08.035  render           | Saved: '/tmp/frames/SEY/f01808.png'
+FRAME 1808 133.0s
+13:20.414  render           | Saved: '/tmp/frames/SEY/f01809.png'
+FRAME 1809 132.3s
+15:33.618  render           | Saved: '/tmp/frames/SEY/f01810.png'
+FRAME 1810 133.2s
+17:46.611  render           | Saved: '/tmp/frames/SEY/f01811.png'
+FRAME 1811 133.0s
+19:59.752  render           | Saved: '/tmp/frames/SEY/f01812.png'
+FRAME 1812 133.1s
+22:13.058  render           | Saved: '/tmp/frames/SEY/f01813.png'
+FRAME 1813 133.3s
+24:26.995  render           | Saved: '/tmp/frames/SEY/f01814.png'
+FRAME 1814 133.9s
+26:40.965  render           | Saved: '/tmp/frames/SEY/f01815.png'
+FRAME 1815 133.9s
+28:55.209  render           | Saved: '/tmp/frames/SEY/f01816.png'
+FRAME 1816 134.2s
+DONE 1734.5s
