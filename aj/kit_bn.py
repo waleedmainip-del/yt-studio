@@ -1,5 +1,5 @@
 # ================================================================ kit: shared helpers for the neighbour's-son film
-ROOT='/home/claude/bunty'
+ROOT='/home/claude/ajff'
 _SJ=json.load(open(ROOT+'/audio/seq.json')); SEQ=[(k,t) for k,t in _SJ['seq']]; END=_SJ['end']; SHOTS={}
 WJ=json.load(open(ROOT+'/audio/words.json'))
 def TK(key): return [t for k,t in SEQ if k==key][0]

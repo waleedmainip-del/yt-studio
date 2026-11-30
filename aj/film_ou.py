@@ -1,5 +1,5 @@
-exec(open('/home/claude/bunty/base_ou.py').read())
-for _f in ('chars_ou','cast_ou','look_ou','anim_ou','fx_ou','world_base_ou','world_ou','world2_ou','world3_ou','kit_bn','world4_bn','shots3_bn'): exec(open('/home/claude/bunty/%s.py'%_f).read())
+exec(open('/home/claude/ajff/base_ou.py').read())
+for _f in ('chars_ou','cast_ou','look_ou','anim_ou','fx_ou','world_base_ou','world_ou','world2_ou','world3_ou','kit_bn','lib_bn','world_aj','shots_aj'): exec(open('/home/claude/ajff/%s.py'%_f).read())
 FPS=int(os.environ.get('FPS','30')); MODE=args[3] if len(args)>3 else 'anim'
 SN=int(SHOT); KEY,T0=SEQ[SN-1]; T1=SEQ[SN][1] if SN<len(SEQ) else END; DUR=T1-T0; G0=int(round(T0*FPS)); G1=int(round(T1*FPS))
 make_cam(); spec=SHOTS[KEY](); sc=bpy.context.scene
@@ -41,8 +41,13 @@ def _occluded(o,nw,dg,PT):
             if hit: occ.append(hit)
             else: vis+=1
     return vis,occ
+_COCC={}
 def _txt_scan():
     bad={}; PT=_passthru(); dg=bpy.context.evaluated_depsgraph_get()
+    CHO=set(); st_=[H['root'] for H in PEOPLE]
+    while st_:
+        x_=st_.pop(); CHO.add(x_.name); st_+=list(x_.children)
+    PT2=PT-CHO
     for k in range(17):
         t=min(DUR*k/16,DUR-1e-3); upd_all(t); bpy.context.view_layer.update(); dg.update()
         for o in bpy.data.objects:
@@ -57,6 +62,9 @@ def _txt_scan():
             if a_ and o.type=='FONT':
                 v_,oc_=_occluded(o,nw,dg,PT)
                 if v_ and oc_: _OCC.setdefault(o.name,[]).append((round(t,2),v_,len(oc_),sorted(set(oc_))[:3]))
+                if 'keep' in o.keys():
+                    v2,oc2=_occluded(o,nw,dg,PT2)
+                    if v2 and oc2 and any(n_ in CHO for n_ in oc2): _COCC.setdefault(o.name,[]).append(round(t,2))
     return bad
 _BAD=_txt_scan()
 for nm,ts_ in _BAD.items():
@@ -69,14 +77,16 @@ for nm,ev_ in _OCC.items():
     if len(ev_)<4: print('OCCNOTE',KEY,repr(o.data.body),ev_[0][0],ev_[-1][0],len(ev_),ev_[0][3],flush=True)      # a passing moment during a camera move, not a cut-off sign
     elif 'keep' not in o.keys(): o.hide_render=True; o.hide_viewport=True; print('OCCHIDE',KEY,repr(o.data.body),ev_[0][0],ev_[-1][0],len(ev_),ev_[0][3],flush=True)
     else: print('OCCWARN',KEY,repr(o.data.body),ev_[0][0],ev_[-1][0],len(ev_),[e[1:3] for e in ev_][:4],ev_[0][3],flush=True)
+for nm,ts_ in _COCC.items():
+    if not bpy.data.objects[nm].hide_render and len(ts_)>=2: print('CHAROCC',KEY,repr(bpy.data.objects[nm].data.body),ts_[0],ts_[-1],len(ts_),flush=True)
 if MODE=='txt': print('TXTDONE',SN,KEY,flush=True); sys.exit(0)
 if MODE=='collide': pass
 elif MODE=='still':
     for t in [(float(x[1:])*DUR if x[0]=='p' else float(x)) for x in args[4].split(',')]:
         if t<0: t=DUR+t
-        upd_all(t); sc.render.filepath='/home/claude/bunty/stills/S%02d_%05.2f.png'%(SN,t); bpy.ops.render.render(write_still=True); print('STILL',SN,KEY,t,flush=True)
+        upd_all(t); sc.render.filepath='/home/claude/ajff/stills/S%02d_%05.2f.png'%(SN,t); bpy.ops.render.render(write_still=True); print('STILL',SN,KEY,t,flush=True)
 else:
-    out='/home/claude/bunty/frames/S%02d'%SN; os.makedirs(out,exist_ok=True); t0w=time.time()
+    out='/home/claude/ajff/frames/S%02d'%SN; os.makedirs(out,exist_ok=True); t0w=time.time()
     def _h(scene,*a_):
         upd_all(scene.frame_current/FPS-T0); print('FRAME',scene.frame_current,round(time.time()-t0w,1),flush=True)
     bpy.app.handlers.frame_change_pre.append(_h)
@@ -137,4 +147,4 @@ if MODE=='collide':
                 if b2 is None: continue
                 h=b1.overlap(b2)
                 if h: rep.append(dict(t=t,a=n1,b=n2,n=len(h),parts=sorted(set((o1[x],o2[y]) for x,y in h))[:8]))
-    _j.dump(rep,open('/home/claude/bunty/stills/collide_S%02d.json'%SN,'w'),indent=0); print('COLLIDE',SN,len(rep),flush=True)
+    _j.dump(rep,open('/home/claude/ajff/stills/collide_S%02d.json'%SN,'w'),indent=0); print('COLLIDE',SN,len(rep),flush=True)

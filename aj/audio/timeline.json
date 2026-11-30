@@ -1,0 +1,263 @@
+{
+ "lines": [
+  {
+   "id": "N1",
+   "spk": "NARRATOR",
+   "text": "In this school, everybody knows DNK.",
+   "t0": 0.35,
+   "t1": 2.799
+  },
+  {
+   "id": "N2",
+   "spk": "NARRATOR",
+   "text": "He's the principal, the career counsellor, and basically the reason half the school has Germany on their vision board.",
+   "t0": 3.159,
+   "t1": 8.383
+  },
+  {
+   "id": "D1",
+   "spk": "DNK",
+   "text": "Ya, ya!",
+   "t0": 8.673,
+   "t1": 9.703
+  },
+  {
+   "id": "N3",
+   "spk": "NARRATOR",
+   "text": "Everybody wants an appointment with DNK.",
+   "t0": 10.263,
+   "t1": 12.356
+  },
+  {
+   "id": "N4",
+   "spk": "NARRATOR",
+   "text": "Because one man controls the two most important corners in this school.",
+   "t0": 12.816,
+   "t1": 16.376
+  },
+  {
+   "id": "S1",
+   "spk": "STUDENT 1",
+   "text": "I've been waiting for three hours.",
+   "t0": 16.796,
+   "t1": 19.236
+  },
+  {
+   "id": "S2",
+   "spk": "STUDENT 2",
+   "text": "I've been waiting for three days.",
+   "t0": 19.526,
+   "t1": 22.196
+  },
+  {
+   "id": "S3",
+   "spk": "STUDENT 3",
+   "text": "At least you're still in the queue. I've been transferred to the DENIED corner.",
+   "t0": 22.486,
+   "t1": 27.066
+  },
+  {
+   "id": "D2",
+   "spk": "DNK",
+   "text": "Ya, ya.",
+   "t0": 30.176,
+   "t1": 31.146
+  },
+  {
+   "id": "N5a",
+   "spk": "NARRATOR",
+   "text": "One stamp.",
+   "t0": 31.556,
+   "t1": 32.341
+  },
+  {
+   "id": "N5b",
+   "spk": "NARRATOR",
+   "text": "One decision.",
+   "t0": 32.771,
+   "t1": 33.538
+  },
+  {
+   "id": "N5c",
+   "spk": "NARRATOR",
+   "text": "One possible future in Germany.",
+   "t0": 33.968,
+   "t1": 35.781
+  },
+  {
+   "id": "N6",
+   "spk": "NARRATOR",
+   "text": "Because in this school, there's only one destination.",
+   "t0": 36.441,
+   "t1": 38.908
+  },
+  {
+   "id": "N7",
+   "spk": "NARRATOR",
+   "text": "GERMANY.",
+   "t0": 39.468,
+   "t1": 40.057
+  },
+  {
+   "id": "N8",
+   "spk": "NARRATOR",
+   "text": "Somehow, every month, another student disappears.",
+   "t0": 40.617,
+   "t1": 43.767
+  },
+  {
+   "id": "N9",
+   "spk": "NARRATOR",
+   "text": "One day, it's Priyanka.",
+   "t0": 44.127,
+   "t1": 45.332
+  },
+  {
+   "id": "N10",
+   "spk": "NARRATOR",
+   "text": "The next day, it's Siniha.",
+   "t0": 45.662,
+   "t1": 47.007
+  },
+  {
+   "id": "N11",
+   "spk": "NARRATOR",
+   "text": "And now even Aryan, the German teacher himself, is preparing to leave.",
+   "t0": 47.367,
+   "t1": 51.124
+  },
+  {
+   "id": "N12",
+   "spk": "NARRATOR",
+   "text": "At this point, Germany might as well open a branch campus here.",
+   "t0": 51.584,
+   "t1": 54.369
+  },
+  {
+   "id": "S1b",
+   "spk": "STUDENT",
+   "text": "He's booked the entire day!",
+   "t0": 55.329,
+   "t1": 57.039
+  },
+  {
+   "id": "S3b",
+   "spk": "ANOTHER STUDENT",
+   "text": "Why don't we just contact Germany ourselves?",
+   "t0": 57.399,
+   "t1": 59.929
+  },
+  {
+   "id": "Z1",
+   "spk": "ZAINA",
+   "text": "Let's just call them.",
+   "t0": 60.269,
+   "t1": 61.309
+  },
+  {
+   "id": "J1",
+   "spk": "JASWANT",
+   "text": "Finally. Some international cooperation.",
+   "t0": 61.629,
+   "t1": 65.149
+  },
+  {
+   "id": "Z2",
+   "spk": "ZAINA",
+   "text": "Hello? Germany? We have a question.",
+   "t0": 67.209,
+   "t1": 70.039
+  },
+  {
+   "id": "G1",
+   "spk": "GERMANY",
+   "text": "Yes?",
+   "t0": 70.409,
+   "t1": 71.019
+  },
+  {
+   "id": "Z3",
+   "spk": "ZAINA",
+   "text": "Have you received any students from AJ Science College recently?",
+   "t0": 71.429,
+   "t1": 74.819
+  },
+  {
+   "id": "G2",
+   "spk": "GERMANY",
+   "text": "What students? We haven't received anyone.",
+   "t0": 75.229,
+   "t1": 77.979
+  },
+  {
+   "id": "J2",
+   "spk": "JASWANT",
+   "text": "Wait. WHAT?",
+   "t0": 80.119,
+   "t1": 81.379
+  },
+  {
+   "id": "NT",
+   "spk": "NETIK",
+   "text": "Then where did everyone go?",
+   "t0": 81.629,
+   "t1": 83.509
+  },
+  {
+   "id": "N13",
+   "spk": "NARRATOR",
+   "text": "And that was the day everything became suspicious.",
+   "t0": 84.219,
+   "t1": 86.902
+  },
+  {
+   "id": "D3",
+   "spk": "DNK",
+   "text": "Ya, ya!",
+   "t0": 88.112,
+   "t1": 88.982
+  },
+  {
+   "id": "N14",
+   "spk": "NARRATOR",
+   "text": "They had one suspect.",
+   "t0": 90.592,
+   "t1": 92.115
+  }
+ ],
+ "beats": {
+  "STAMP": [
+   27.436,
+   30.136
+  ],
+  "STING": [
+   54.439,
+   54.939
+  ],
+  "RING": [
+   65.569,
+   67.169
+  ],
+  "FREEZE": [
+   77.979,
+   80.079
+  ],
+  "WALK": [
+   87.272,
+   88.072
+  ],
+  "SHADOW": [
+   89.252,
+   90.552
+  ],
+  "BLACK": [
+   92.422,
+   92.772
+  ],
+  "TBC": [
+   92.772,
+   95.272
+  ]
+ },
+ "end": 95.422
+}

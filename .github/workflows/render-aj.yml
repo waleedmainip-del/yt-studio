@@ -1,13 +1,13 @@
-name: Render Bunty neighbour's-son film
+name: Render AJ Future Fest part 1
 on:
   workflow_dispatch:
   push:
-    branches: [bn-film]
-    paths: ["bn/jobs.json"]
+    branches: [aj-film]
+    paths: ["aj/jobs.json"]
 permissions:
   contents: write
 concurrency:
-  group: bn-render
+  group: aj-render
   cancel-in-progress: false
 jobs:
   render:
@@ -40,17 +40,17 @@ jobs:
       - name: Link project path
         run: |
           sudo mkdir -p /home/claude
-          sudo ln -sfn "$GITHUB_WORKSPACE/bn" /home/claude/bunty
-          mkdir -p bn/frames bn/stills
+          sudo ln -sfn "$GITHUB_WORKSPACE/aj" /home/claude/ajff
+          mkdir -p aj/frames aj/stills
       - name: Render pieces
-        run: python3 tools/gh_render_bn.py ${{ matrix.job }}
+        run: python3 tools/gh_render_aj.py ${{ matrix.job }}
       - name: Push results branch
         if: always()
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          B=render/bn-${{ github.run_id }}-j${{ matrix.job }}
+          B=render/aj-${{ github.run_id }}-j${{ matrix.job }}
           mkdir -p gh_out && cd gh_out
           git init -q && git checkout -q -b $B && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "bunty render job ${{ matrix.job }}" --allow-empty
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "aj render job ${{ matrix.job }}" --allow-empty
           for k in 1 2 3; do git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/$B && break; sleep 5; done

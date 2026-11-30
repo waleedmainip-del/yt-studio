@@ -1,5 +1,5 @@
 # ================================================================ OUII sample — textures, loaded fries, the branch (built from the client's photos)
-TEX='/home/claude/bunty/tex/'; WM_AR=613/1332
+TEX='/home/claude/ajff/tex/'; WM_AR=613/1332
 _IM={}
 def img_mat(path,emit=0.0,alpha=False,rough=.6,spec=.3):
     k=(path,emit,alpha,rough,spec)
