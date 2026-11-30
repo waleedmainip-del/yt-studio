@@ -1,0 +1,145 @@
+{
+ "floor_wood": {
+  "id": "wood_floor_deck",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "floor_wood/Diffuse.jpg",
+   "nor_gl": "floor_wood/nor_gl.jpg",
+   "Rough": "floor_wood/Rough.jpg"
+  }
+ },
+ "log_wall": {
+  "id": "brown_planks_03",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "log_wall/Diffuse.jpg",
+   "nor_gl": "log_wall/nor_gl.jpg",
+   "Rough": "log_wall/Rough.jpg"
+  }
+ },
+ "bark": {
+  "id": "pine_bark",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "bark/Diffuse.jpg",
+   "nor_gl": "bark/nor_gl.jpg",
+   "Rough": "bark/Rough.jpg"
+  }
+ },
+ "forest_ground": {
+  "id": "forrest_ground_01",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "forest_ground/Diffuse.jpg",
+   "nor_gl": "forest_ground/nor_gl.jpg",
+   "Rough": "forest_ground/Rough.jpg"
+  }
+ },
+ "mud": {
+  "id": "brown_mud_leaves_01",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "mud/Diffuse.jpg",
+   "nor_gl": "mud/nor_gl.jpg",
+   "Rough": "mud/Rough.jpg"
+  }
+ },
+ "asphalt": {
+  "id": "asphalt_02",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "asphalt/Diffuse.jpg",
+   "nor_gl": "asphalt/nor_gl.jpg",
+   "Rough": "asphalt/Rough.jpg"
+  }
+ },
+ "plaster": {
+  "id": "painted_plaster_wall",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "plaster/Diffuse.jpg",
+   "nor_gl": "plaster/nor_gl.jpg",
+   "Rough": "plaster/Rough.jpg"
+  }
+ },
+ "shingles": {
+  "id": "roof_09",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "shingles/Diffuse.jpg",
+   "nor_gl": "shingles/nor_gl.jpg",
+   "Rough": "shingles/Rough.jpg"
+  }
+ },
+ "siding": {
+  "id": "wood_planks_grey",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "siding/Diffuse.jpg",
+   "nor_gl": "siding/nor_gl.jpg",
+   "Rough": "siding/Rough.jpg"
+  }
+ },
+ "concrete": {
+  "id": "concrete_floor_worn_001",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "concrete/Diffuse.jpg",
+   "nor_gl": "concrete/nor_gl.jpg",
+   "Rough": "concrete/Rough.jpg"
+  }
+ },
+ "grass": {
+  "id": "aerial_grass_rock",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "grass/Diffuse.jpg",
+   "nor_gl": "grass/nor_gl.jpg",
+   "Rough": "grass/Rough.jpg"
+  }
+ },
+ "rock_moss": {
+  "id": "mossy_rock",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "rock_moss/Diffuse.jpg",
+   "nor_gl": "rock_moss/nor_gl.jpg",
+   "Rough": "rock_moss/Rough.jpg"
+  }
+ },
+ "night": {
+  "id": "moonless_golf",
+  "kind": "hdris",
+  "files": {
+   "hdr": "night/env.hdr"
+  }
+ },
+ "overcast": {
+  "id": "kloppenheim_06",
+  "kind": "hdris",
+  "files": {
+   "hdr": "overcast/env.hdr"
+  }
+ },
+ "dead_tree": {
+  "id": "dead_tree_trunk",
+  "kind": "models",
+  "files": {
+   "gltf": "dead_tree/dead_tree_trunk_1k.gltf"
+  }
+ },
+ "fern": {
+  "id": "fern_02",
+  "kind": "models",
+  "files": {
+   "gltf": "fern/fern_02_1k.gltf"
+  }
+ },
+ "rocks": {
+  "id": "rock_moss_set_01",
+  "kind": "models",
+  "files": {
+   "gltf": "rocks/rock_moss_set_01_1k.gltf"
+  }
+ }
+}
