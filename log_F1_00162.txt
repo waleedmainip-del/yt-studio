@@ -1,0 +1,43 @@
+16:14:58 | INFO: Data are loaded, start creating Blender stuff
+16:14:58 | INFO: Blender create Mesh node modelShape.005
+16:14:58 | INFO: Blender create Mesh node modelShape.002
+16:14:58 | INFO: Blender create Mesh node modelShape
+16:14:58 | INFO: Blender create Mesh node medium.001
+16:14:59 | INFO: Blender create Mesh node modelShape.003
+16:14:59 | INFO: Blender create Mesh node mesh1-geometry.003
+16:14:59 | INFO: glTF import finished in 0.17s
+16:14:59 | INFO: Data are loaded, start creating Blender stuff
+16:14:59 | INFO: Blender create Mesh node dead_tree
+16:14:59 | INFO: glTF import finished in 0.27s
+BUILD 0.7s objects 813
+00:01.316  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:01.372  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:58.111  render           | Saved: '/tmp/frames/SF1/f00162.png'
+FRAME 162 116.8s
+03:55.063  render           | Saved: '/tmp/frames/SF1/f00163.png'
+FRAME 163 116.9s
+05:52.150  render           | Saved: '/tmp/frames/SF1/f00164.png'
+FRAME 164 117.1s
+07:48.863  render           | Saved: '/tmp/frames/SF1/f00165.png'
+FRAME 165 116.7s
+09:45.412  render           | Saved: '/tmp/frames/SF1/f00166.png'
+FRAME 166 116.5s
+11:41.957  render           | Saved: '/tmp/frames/SF1/f00167.png'
+FRAME 167 116.5s
+13:39.190  render           | Saved: '/tmp/frames/SF1/f00168.png'
+FRAME 168 117.2s
+15:36.172  render           | Saved: '/tmp/frames/SF1/f00169.png'
+FRAME 169 117.0s
+17:32.759  render           | Saved: '/tmp/frames/SF1/f00170.png'
+FRAME 170 116.6s
+19:29.326  render           | Saved: '/tmp/frames/SF1/f00171.png'
+FRAME 171 116.5s
+21:25.964  render           | Saved: '/tmp/frames/SF1/f00172.png'
+FRAME 172 116.6s
+23:23.075  render           | Saved: '/tmp/frames/SF1/f00173.png'
+FRAME 173 117.1s
+25:20.299  render           | Saved: '/tmp/frames/SF1/f00174.png'
+FRAME 174 117.2s
+27:17.013  render           | Saved: '/tmp/frames/SF1/f00175.png'
+FRAME 175 116.7s
+DONE 1636.4s
