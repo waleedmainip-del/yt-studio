@@ -1,0 +1,80 @@
+21:56:13 | INFO: Data are loaded, start creating Blender stuff
+21:56:13 | INFO: Blender create Mesh node Cube
+21:56:14 | INFO: glTF import finished in 0.09s
+21:56:14 | INFO: Data are loaded, start creating Blender stuff
+21:56:14 | INFO: Blender create Mesh node Cube.003
+21:56:14 | INFO: Blender create Mesh node Cylinder.002
+21:56:14 | INFO: Blender create Mesh node Cylinder.004
+21:56:14 | INFO: Blender create Mesh node Cube.006
+21:56:14 | INFO: glTF import finished in 0.11s
+21:56:14 | INFO: Data are loaded, start creating Blender stuff
+21:56:14 | INFO: Blender create Mesh node Circle
+21:56:14 | INFO: Blender create Mesh node Circle.005
+21:56:14 | INFO: Blender create Mesh node Circle.008
+21:56:14 | INFO: Blender create Mesh node Circle.012
+21:56:14 | INFO: glTF import finished in 0.20s
+21:56:14 | INFO: Data are loaded, start creating Blender stuff
+21:56:14 | INFO: Blender create Mesh node plastic_gallon_01
+21:56:14 | INFO: glTF import finished in 0.12s
+21:56:14 | INFO: Data are loaded, start creating Blender stuff
+21:56:14 | INFO: Blender create Mesh node rusty_can_01
+21:56:14 | INFO: glTF import finished in 0.09s
+21:56:14 | INFO: Data are loaded, start creating Blender stuff
+21:56:14 | INFO: Blender create Mesh node Cylinder.005
+21:56:14 | INFO: Blender create Mesh node Cylinder.006
+21:56:15 | INFO: glTF import finished in 0.11s
+21:56:15 | INFO: Data are loaded, start creating Blender stuff
+21:56:15 | INFO: Blender create Mesh node Cylinder
+21:56:15 | INFO: glTF import finished in 0.10s
+21:56:15 | INFO: Data are loaded, start creating Blender stuff
+21:56:15 | INFO: Blender create Mesh node Mesh
+21:56:15 | INFO: glTF import finished in 0.13s
+21:56:15 | INFO: Data are loaded, start creating Blender stuff
+21:56:15 | INFO: Blender create Mesh node 02_low
+21:56:15 | INFO: glTF import finished in 0.17s
+21:56:15 | INFO: Data are loaded, start creating Blender stuff
+21:56:15 | INFO: Blender create Mesh node Cube.002
+21:56:16 | INFO: glTF import finished in 0.16s
+21:56:16 | INFO: Data are loaded, start creating Blender stuff
+21:56:16 | INFO: Blender create Mesh node Cube.001
+21:56:16 | INFO: glTF import finished in 0.18s
+21:56:16 | INFO: Data are loaded, start creating Blender stuff
+21:56:16 | INFO: Blender create Mesh node Cash_register
+21:56:16 | INFO: Blender create Mesh node Cash_register.001
+21:56:16 | INFO: glTF import finished in 0.17s
+21:56:16 | INFO: Data are loaded, start creating Blender stuff
+21:56:16 | INFO: Blender create Mesh node Cigarette_Pack.001
+21:56:16 | INFO: Blender create Mesh node Lining_Foil.001
+21:56:16 | INFO: Blender create Mesh node Cigarette.001
+21:56:16 | INFO: Blender create Mesh node Cigarette.015
+21:56:17 | INFO: glTF import finished in 0.17s
+BUILD 11.5s objects 2680
+00:12.167  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:12.557  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+03:02.307  render           | Saved: '/tmp/frames/SRL/f01457.png'
+FRAME 1457 170.0s
+05:52.634  render           | Saved: '/tmp/frames/SRL/f01458.png'
+FRAME 1458 170.3s
+08:42.036  render           | Saved: '/tmp/frames/SRL/f01459.png'
+FRAME 1459 169.4s
+11:30.775  render           | Saved: '/tmp/frames/SRL/f01460.png'
+FRAME 1460 168.7s
+14:20.051  render           | Saved: '/tmp/frames/SRL/f01461.png'
+FRAME 1461 169.2s
+17:11.112  render           | Saved: '/tmp/frames/SRL/f01462.png'
+FRAME 1462 171.0s
+20:01.381  render           | Saved: '/tmp/frames/SRL/f01463.png'
+FRAME 1463 170.2s
+22:51.194  render           | Saved: '/tmp/frames/SRL/f01464.png'
+FRAME 1464 169.8s
+25:41.619  render           | Saved: '/tmp/frames/SRL/f01465.png'
+FRAME 1465 170.4s
+28:31.398  render           | Saved: '/tmp/frames/SRL/f01466.png'
+FRAME 1466 169.7s
+31:20.690  render           | Saved: '/tmp/frames/SRL/f01467.png'
+FRAME 1467 169.2s
+34:11.663  render           | Saved: '/tmp/frames/SRL/f01468.png'
+FRAME 1468 170.9s
+37:01.524  render           | Saved: '/tmp/frames/SRL/f01469.png'
+FRAME 1469 169.8s
+DONE 2220.9s
