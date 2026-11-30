@@ -1,0 +1,80 @@
+23:00:55 | INFO: glTF import finished in 0.07s
+23:00:55 | INFO: Data are loaded, start creating Blender stuff
+23:00:55 | INFO: Blender create Mesh node Cube.003
+23:00:55 | INFO: Blender create Mesh node Cylinder.002
+23:00:55 | INFO: Blender create Mesh node Cylinder.004
+23:00:55 | INFO: Blender create Mesh node Cube.006
+23:00:55 | INFO: glTF import finished in 0.10s
+23:00:55 | INFO: Data are loaded, start creating Blender stuff
+23:00:55 | INFO: Blender create Mesh node Circle
+23:00:55 | INFO: Blender create Mesh node Circle.005
+23:00:55 | INFO: Blender create Mesh node Circle.008
+23:00:55 | INFO: Blender create Mesh node Circle.012
+23:00:55 | INFO: glTF import finished in 0.17s
+23:00:55 | INFO: Data are loaded, start creating Blender stuff
+23:00:55 | INFO: Blender create Mesh node plastic_gallon_01
+23:00:55 | INFO: glTF import finished in 0.10s
+23:00:55 | INFO: Data are loaded, start creating Blender stuff
+23:00:55 | INFO: Blender create Mesh node rusty_can_01
+23:00:55 | INFO: glTF import finished in 0.08s
+23:00:55 | INFO: Data are loaded, start creating Blender stuff
+23:00:55 | INFO: Blender create Mesh node Cylinder.005
+23:00:55 | INFO: Blender create Mesh node Cylinder.006
+23:00:56 | INFO: glTF import finished in 0.09s
+23:00:56 | INFO: Data are loaded, start creating Blender stuff
+23:00:56 | INFO: Blender create Mesh node Cylinder
+23:00:56 | INFO: glTF import finished in 0.09s
+23:00:56 | INFO: Data are loaded, start creating Blender stuff
+23:00:56 | INFO: Blender create Mesh node Mesh
+23:00:56 | INFO: glTF import finished in 0.13s
+23:00:56 | INFO: Data are loaded, start creating Blender stuff
+23:00:56 | INFO: Blender create Mesh node 02_low
+23:00:56 | INFO: glTF import finished in 0.16s
+23:00:56 | INFO: Data are loaded, start creating Blender stuff
+23:00:56 | INFO: Blender create Mesh node Cube.002
+23:00:57 | INFO: glTF import finished in 0.15s
+23:00:57 | INFO: Data are loaded, start creating Blender stuff
+23:00:57 | INFO: Blender create Mesh node Cube.001
+23:00:57 | INFO: glTF import finished in 0.17s
+23:00:57 | INFO: Data are loaded, start creating Blender stuff
+23:00:57 | INFO: Blender create Mesh node Cash_register
+23:00:57 | INFO: Blender create Mesh node Cash_register.001
+23:00:57 | INFO: glTF import finished in 0.16s
+23:00:57 | INFO: Data are loaded, start creating Blender stuff
+23:00:57 | INFO: Blender create Mesh node Cigarette_Pack.001
+23:00:57 | INFO: Blender create Mesh node Lining_Foil.001
+23:00:57 | INFO: Blender create Mesh node Cigarette.001
+23:00:57 | INFO: Blender create Mesh node Cigarette.015
+23:00:57 | INFO: glTF import finished in 0.17s
+BUILD 7.5s objects 2684
+00:08.202  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:08.579  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:58.518  render           | Saved: '/tmp/frames/SHE/f00612.png'
+FRAME 612 170.1s
+05:48.618  render           | Saved: '/tmp/frames/SHE/f00613.png'
+FRAME 613 169.9s
+08:37.438  render           | Saved: '/tmp/frames/SHE/f00614.png'
+FRAME 614 168.6s
+11:26.025  render           | Saved: '/tmp/frames/SHE/f00615.png'
+FRAME 615 168.4s
+14:15.018  render           | Saved: '/tmp/frames/SHE/f00616.png'
+FRAME 616 168.8s
+17:04.158  render           | Saved: '/tmp/frames/SHE/f00617.png'
+FRAME 617 168.9s
+19:52.904  render           | Saved: '/tmp/frames/SHE/f00618.png'
+FRAME 618 168.5s
+22:41.700  render           | Saved: '/tmp/frames/SHE/f00619.png'
+FRAME 619 168.6s
+25:30.629  render           | Saved: '/tmp/frames/SHE/f00620.png'
+FRAME 620 168.7s
+28:19.264  render           | Saved: '/tmp/frames/SHE/f00621.png'
+FRAME 621 168.4s
+31:08.716  render           | Saved: '/tmp/frames/SHE/f00622.png'
+FRAME 622 169.2s
+33:58.290  render           | Saved: '/tmp/frames/SHE/f00623.png'
+FRAME 623 169.4s
+36:47.264  render           | Saved: '/tmp/frames/SHE/f00624.png'
+FRAME 624 168.8s
+39:36.593  render           | Saved: '/tmp/frames/SHE/f00625.png'
+FRAME 625 169.1s
+DONE 2375.9s
