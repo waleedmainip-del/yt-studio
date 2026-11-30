@@ -231,7 +231,7 @@ class M1:
         move_phone(s.ph, Mp); phone_state(s.ph, 'lock', .7, light=.15)
         u = ease((t - s.t0) / (s.t1 - s.t0))
         tgt = c.bone_w('spine_03') + Vector((0, 0, .1))
-        pos = tgt + Vector((-1.6 + .3 * u, -2.6 + .5 * u, .15))
+        pos = tgt + Vector((.95 - .25 * u, -2.2 + .35 * u, .5))
         world.place_camera(ctx.cam, pos, tgt, lens=35, focus=(pos - tgt).length, fstop=2.8, shake=.004, t=t, seed=41)
 
 
