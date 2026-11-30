@@ -1,0 +1,80 @@
+23:18:36 | INFO: Blender create Mesh node Cylinder.055
+23:18:36 | INFO: Blender create Mesh node Cylinder.077
+23:18:36 | INFO: Blender create Mesh node Cylinder.057
+23:18:36 | INFO: Blender create Mesh node Cylinder.056
+23:18:36 | INFO: Blender create Mesh node Cylinder.059
+23:18:36 | INFO: Blender create Mesh node Cylinder.060
+23:18:36 | INFO: Blender create Mesh node BezierCurve.007
+23:18:36 | INFO: Blender create Mesh node Cube.002
+23:18:36 | INFO: Blender create Mesh node Cylinder.019
+23:18:36 | INFO: Blender create Mesh node Cylinder.022
+23:18:36 | INFO: Blender create Mesh node Cylinder.027
+23:18:36 | INFO: Blender create Mesh node Cylinder.021
+23:18:36 | INFO: Blender create Mesh node Cylinder.018
+23:18:36 | INFO: Blender create Mesh node Cylinder.023
+23:18:36 | INFO: Blender create Mesh node Cylinder.030
+23:18:36 | INFO: Blender create Mesh node Cylinder.025
+23:18:36 | INFO: Blender create Mesh node Cylinder.024
+23:18:36 | INFO: Blender create Mesh node Cylinder.026
+23:18:36 | INFO: Blender create Mesh node Cylinder.031
+23:18:36 | INFO: Blender create Mesh node Cylinder.029
+23:18:36 | INFO: Blender create Mesh node Cylinder.038
+23:18:36 | INFO: Blender create Mesh node Cylinder.039
+23:18:36 | INFO: Blender create Mesh node Cylinder.040
+23:18:36 | INFO: Blender create Mesh node Cylinder.041
+23:18:36 | INFO: Blender create Mesh node Cylinder.042
+23:18:36 | INFO: Blender create Mesh node Cylinder.043
+23:18:36 | INFO: Blender create Mesh node Cylinder.044
+23:18:36 | INFO: Blender create Mesh node Cylinder.045
+23:18:36 | INFO: Blender create Mesh node Cylinder.046
+23:18:36 | INFO: Blender create Mesh node Cube.001
+23:18:36 | INFO: Blender create Mesh node Cylinder.002
+23:18:36 | INFO: Blender create Mesh node Cylinder.006
+23:18:36 | INFO: Blender create Mesh node Cylinder.003
+23:18:36 | INFO: Blender create Mesh node Cylinder.009
+23:18:36 | INFO: Blender create Mesh node Cylinder.007
+23:18:36 | INFO: Blender create Mesh node Cylinder.010
+23:18:36 | INFO: Blender create Mesh node BezierCurve.002
+23:18:36 | INFO: Blender create Mesh node Cylinder.004
+23:18:36 | INFO: Blender create Mesh node Cylinder.033
+23:18:36 | INFO: Blender create Mesh node Cylinder.015
+23:18:36 | INFO: Blender create Mesh node Cylinder.011
+23:18:36 | INFO: Blender create Mesh node Cylinder.012
+23:18:36 | INFO: Blender create Mesh node Cylinder.013
+23:18:36 | INFO: Blender create Mesh node Cylinder.016
+23:18:36 | INFO: Blender create Mesh node Cylinder.017
+23:18:36 | INFO: Blender create Mesh node BezierCurve.001
+23:18:36 | INFO: Blender create Mesh node Cylinder.005
+23:18:36 | INFO: glTF import finished in 0.70s
+BUILD 2.8s objects 1409
+00:03.235  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:03.431  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+00:44.626  render           | Saved: '/tmp/frames/ST1/f00161.png'
+FRAME 161 41.3s
+01:24.281  render           | Saved: '/tmp/frames/ST1/f00162.png'
+FRAME 162 39.6s
+02:04.444  render           | Saved: '/tmp/frames/ST1/f00163.png'
+FRAME 163 40.1s
+02:44.626  render           | Saved: '/tmp/frames/ST1/f00164.png'
+FRAME 164 40.2s
+03:24.909  render           | Saved: '/tmp/frames/ST1/f00165.png'
+FRAME 165 40.3s
+04:05.481  render           | Saved: '/tmp/frames/ST1/f00166.png'
+FRAME 166 40.6s
+04:46.554  render           | Saved: '/tmp/frames/ST1/f00167.png'
+FRAME 167 41.1s
+05:28.033  render           | Saved: '/tmp/frames/ST1/f00168.png'
+FRAME 168 41.5s
+06:08.686  render           | Saved: '/tmp/frames/ST1/f00169.png'
+FRAME 169 40.6s
+06:49.147  render           | Saved: '/tmp/frames/ST1/f00170.png'
+FRAME 170 40.4s
+07:29.841  render           | Saved: '/tmp/frames/ST1/f00171.png'
+FRAME 171 40.7s
+08:09.667  render           | Saved: '/tmp/frames/ST1/f00172.png'
+FRAME 172 39.8s
+08:49.729  render           | Saved: '/tmp/frames/ST1/f00173.png'
+FRAME 173 40.0s
+09:30.537  render           | Saved: '/tmp/frames/ST1/f00174.png'
+FRAME 174 40.8s
+DONE 570.1s
