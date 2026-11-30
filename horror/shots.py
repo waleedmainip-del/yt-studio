@@ -138,15 +138,19 @@ class S02:
 
 
 # ------------------------------------------------------------------ S03 aerial: end of a forest road
-@shot('03', 5.62, 9.18, mist=(25, 160), exposure=1.6)
+@shot('03', 5.62, 9.18, mist=(6, 70), exposure=1.5, glow=.8)
 class S03:
+    """ground level, far down the forest road: the cabin's one lit window at the end of it"""
     def setup(s, ctx):
         ctx.L.strike(8.55, .35)
+        ctx.rain = world.Rain((-5, -34, -.2), (5, -14, 6), n=2600, seed=3)
 
     def frame(s, ctx, t):
         u = (t - s.t0) / (s.t1 - s.t0)
-        pos = lerp3((9, -44, 31), (6.5, -33, 24), ease(u))
-        world.place_camera(ctx.cam, pos, (.4, 1.5, 0), lens=34, roll=-2, shake=.05, t=t, seed=3)
+        y0, y1 = -31.0, -27.5
+        pos = lerp3((cabin.road_x(y0) - .55, y0, 1.45), (cabin.road_x(y1) - .5, y1, 1.5), ease(u))
+        world.place_camera(ctx.cam, pos, (DOOR['x'] - .4, 0.0, 1.9), lens=55, focus=29, fstop=5.6, shake=.01, t=t, seed=3)
+        ctx.rain.update(t, pos)
 
 
 # ------------------------------------------------------------------ S04 clock 3:07

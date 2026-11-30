@@ -98,8 +98,8 @@ def materials():
        roof=mat('roof', '#2E2C2A', .65, kind='shingle'),
        deck=mat('deck', '#4D3A2A', .35, kind='planks', width=.14, direction='X', coat=.3),
        mud=mat('mud', '#2F261E', .5, kind='soil', sc=1.0),
-       grass=mat('grass', '#3E4F2A', .8, kind='grass', h2='#2F3D22', sc=1.0),
-       road=mat('road', '#4A4036', .35, kind='soil', sc=1.6),
+       grass=mat('grass', '#2A3720', .8, kind='grass', h2='#1F2A18', sc=1.0),
+       road=mat('road', '#2E2822', .22, kind='soil', sc=1.6, coat=.25),
        fabric_red=mat('rug', '#7A2E22', .9, kind='plaid', h2='#2B1B14', h3='#C9A86A', freq=4.0),
        cushion=mat('cushion', '#5C4A3A', .9, kind='fabric'),
        shade=mat('lampshade', '#E8D2A8', .8, sss=.6, sssr=(1, .8, .5), ssss=.05, emit=0.0),
@@ -496,7 +496,7 @@ def forest(dawn=False):
         # clearing around cabin + road corridor
         d_cab = math.hypot(x / 1.0, (y - 3.5) / 1.15)
         if d_cab < 10.5: continue
-        if abs(x - road_x(y)) < 3.2 and y < 2: continue
+        if abs(x - road_x(y)) < (3.2 if y > -12 else 5.2) and y < 2: continue
         o = bpy.data.objects.new('pine', None); o.instance_type = 'COLLECTION'; o.instance_collection = variants[k % 4]
         s = r2.uniform(.8, 1.25)
         o.matrix_world = T(x, y, -.1) @ Rz(r2.uniform(0, 360)) @ S(s, s, s * r2.uniform(.9, 1.15))
