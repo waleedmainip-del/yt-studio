@@ -1,0 +1,20 @@
+{
+ "floor_wood": {"kind": "textures", "id": "wood_floor_deck", "words": ["wood", "floor", "planks"], "avoid": ["parquet", "herringbone", "tiles"]},
+ "log_wall": {"kind": "textures", "id": "brown_planks_03", "words": ["planks", "wood", "wall"], "avoid": ["floor", "parquet"]},
+ "bark": {"kind": "textures", "id": "pine_bark", "words": ["bark", "pine", "tree"]},
+ "forest_ground": {"kind": "textures", "id": "forrest_ground_01", "words": ["forest", "ground", "leaves", "needles"]},
+ "mud": {"kind": "textures", "id": "brown_mud_leaves_01", "words": ["mud", "wet", "dirt"]},
+ "asphalt": {"kind": "textures", "id": "asphalt_02", "words": ["asphalt", "road"], "avoid": ["marking", "line"]},
+ "plaster": {"kind": "textures", "id": "painted_plaster_wall", "words": ["plaster", "wall", "painted"], "avoid": ["brick"]},
+ "shingles": {"kind": "textures", "id": "roof_09", "words": ["roof", "shingles", "tiles"]},
+ "siding": {"kind": "textures", "id": "wood_planks_grey", "words": ["siding", "wood", "planks", "painted"], "avoid": ["floor"]},
+ "concrete": {"kind": "textures", "id": "concrete_floor_worn_001", "words": ["concrete", "pavement", "sidewalk"]},
+ "grass": {"kind": "textures", "id": "aerial_grass_rock", "words": ["grass", "ground"], "avoid": ["aerial"]},
+ "rock_moss": {"kind": "textures", "id": "mossy_rock", "words": ["rock", "moss"]},
+ "night": {"kind": "hdris", "id": "moonless_golf", "words": ["night", "moon"], "avoid": ["city", "street", "urban"]},
+ "overcast": {"kind": "hdris", "id": "kloppenheim_06", "words": ["overcast", "forest", "morning", "fog"]},
+ "pine_model": {"kind": "models", "id": "fir_tree_01", "words": ["pine", "fir", "conifer", "tree"]},
+ "dead_tree": {"kind": "models", "id": "dead_tree_trunk", "words": ["dead", "tree", "trunk", "stump"]},
+ "fern": {"kind": "models", "id": "fern_02", "words": ["fern", "plant", "shrub"]},
+ "rocks": {"kind": "models", "id": "rock_moss_set_01", "words": ["rock", "moss", "boulder"]}
+}

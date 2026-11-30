@@ -1,0 +1,23 @@
+name: fetch-assets
+on:
+  push:
+    branches: [horror-video]
+    paths: ["horror/assets_req.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: python3 tools/fetch_polyhaven.py horror/assets_req.json gh_out
+      - name: Push assets branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          B=assets/horror-${{ github.run_id }}
+          cd gh_out && git init -q && git checkout -q -b $B && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "poly haven assets" --allow-empty
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/$B
