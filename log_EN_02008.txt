@@ -1,0 +1,32 @@
+BUILD 3.6s objects 1552
+00:04.746  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:05.137  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:17.673  render           | Saved: '/tmp/frames/SEN/f02008.png'
+FRAME 2008 72.8s
+02:21.461  render           | Saved: '/tmp/frames/SEN/f02009.png'
+FRAME 2009 63.7s
+03:24.820  render           | Saved: '/tmp/frames/SEN/f02010.png'
+FRAME 2010 63.2s
+04:28.195  render           | Saved: '/tmp/frames/SEN/f02011.png'
+FRAME 2011 63.2s
+05:31.584  render           | Saved: '/tmp/frames/SEN/f02012.png'
+FRAME 2012 63.3s
+06:34.991  render           | Saved: '/tmp/frames/SEN/f02013.png'
+FRAME 2013 63.3s
+07:38.098  render           | Saved: '/tmp/frames/SEN/f02014.png'
+FRAME 2014 63.0s
+08:41.033  render           | Saved: '/tmp/frames/SEN/f02015.png'
+FRAME 2015 62.8s
+09:44.152  render           | Saved: '/tmp/frames/SEN/f02016.png'
+FRAME 2016 63.0s
+10:46.861  render           | Saved: '/tmp/frames/SEN/f02017.png'
+FRAME 2017 62.6s
+11:49.427  render           | Saved: '/tmp/frames/SEN/f02018.png'
+FRAME 2018 62.4s
+12:51.864  render           | Saved: '/tmp/frames/SEN/f02019.png'
+FRAME 2019 62.3s
+13:54.522  render           | Saved: '/tmp/frames/SEN/f02020.png'
+FRAME 2020 62.5s
+14:57.876  render           | Saved: '/tmp/frames/SEN/f02021.png'
+FRAME 2021 63.2s
+DONE 896.7s
