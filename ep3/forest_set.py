@@ -78,17 +78,13 @@ def build():
         trunk = gltf('dead_tree')
         for ob in trunk: ob.matrix_world = T(-3.2, 4.6, 0) @ Rz(65) @ ob.matrix_world
         OBJ['trunk'] = trunk
-        # fire-ring stones: small copies of the boulders
-        for k in range(11):
-            src = rocks[k % len(rocks)]; st = src.copy(); lib.COL.objects.link(st)
-            a = k / 11 * 2 * math.pi; st.matrix_world = T(math.cos(a) * .62, math.sin(a) * .62, -.03) @ Rz(k * 33) @ S(.075, .075, .07)
     except Exception as e:
         print('gltf import failed', e)
     # sitting log
     bark = pbr.pbr('bark_s', 'bark', size=.8, val=.7)
     cyl(.17, 1.8, bark, T(-.2, 1.75, .17) @ Ry(90) @ Rx(0), seg=16)
     # campfire: charred logs, embers, flames
-    char = pbr.pbr('bark_char', 'bark', size=.22, val=.1, rough_mul=1.1)
+    char = char_mat(); OBJ['char'] = char
     r3 = random.Random(12)
     for k in range(7):
         a = k / 7 * 2 * math.pi + r3.uniform(-.2, .2); rad = r3.uniform(.032, .05)
@@ -103,6 +99,7 @@ def build():
     OBJ['fire_light'] = world.light('POINT', (0, 0, .6), (0, 0, 0), 220, '#FF8A3A', .3, 'fire')
     OBJ['fire_light2'] = world.light('POINT', (.1, -.1, .4), (0, 0, 0), 60, '#FF6A20', .15, 'fire_lo')
     OBJ['sparks'] = None
+    dress_camp()
 
 
 def set_fire(t, size=1.0):
@@ -112,6 +109,7 @@ def set_fire(t, size=1.0):
     OBJ['fire_light'].data.energy = 220 * size ** 1.3 * fl
     OBJ['fire_light2'].data.energy = 60 * size * fl + 4 * (size < .05)
     OBJ['embers'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1 * max(.06, size) * fl
+    if OBJ.get('char'): OBJ['char'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 4.0 * max(.12, size) * fl
 
 
 class FireSprites:
@@ -271,3 +269,57 @@ class FirePlanes:
             sc = max(.05, size) ** .6
             o.matrix_world = T(0, 0, .03) @ Rz(k * 60 + 10 * math.sin(t * .7 + k)) @ S(sc, sc, max(.05, size) ** .8)
             o.hide_render = size < .02
+
+
+def dress_camp():
+    """a lived-in campsite (real CC0 props), kept off the footprint trails and off the sight-line to the eyes"""
+    import props, random
+    r = random.Random(17)
+    P = lambda name, x, y, z=0.0, rz=0.0, **kw: props.place(name, T(x, y, z) @ Rz(rz), **kw)
+    P('stone_fire_pit', 0, 0, -.06, 15, scale=.95)
+    P('tree_stump_01', 2.35, 1.15, -.05, 40, scale=.8)
+    props.place('wooden_axe', T(2.3, 1.2, .38) @ Rz(30) @ lib.Ry(-28), anchor='center')
+    P('dry_branches_medium_01', -1.75, -.95, 0, 30)
+    P('dry_branches_medium_01', -1.55, -1.25, .05, 75, scale=.8)
+    P('folding_wooden_stool', 1.75, -.5, 0, 75)
+    P('modified_thermos', -.95, 1.45, 0, 20)
+    P('lantern_01', -1.25, 1.55, 0, -30)
+    P('tree_stump_02', -2.7, 2.6, -.08, 10, scale=.75)
+    P('dead_tree_trunk_02', -5.6, -2.4, -.1, 25, scale=.9)
+    P('boulder_01', 6.4, -1.8, -.15, 60, scale=.7)
+    # undergrowth ring (between trails, outside the creatures' circle, never on the 35-65 deg sight-line)
+    trail = [-90, -45, 0, 45, 90, 135, 180, 225]
+    k = 0
+    for a in range(0, 360, 9):
+        if any(abs(((a - t + 180) % 360) - 180) < 9 for t in trail): continue
+        if 30 <= a <= 70: continue
+        rr = r.uniform(5.3, 7.6); x, y = math.cos(math.radians(a)) * rr, math.sin(math.radians(a)) * rr
+        kind = r.random()
+        if kind < .45: props.place_part('fern_02', 'fern_02_' + 'abcd'[k % 4], T(x, y, -.02) @ Rz(r.uniform(0, 360)), scale=r.uniform(.9, 1.4))
+        elif kind < .7: props.place_part('pine_sapling_small', 'pine_sapling_small_' + 'abc'[k % 3], T(x, y, -.02) @ Rz(r.uniform(0, 360)), scale=r.uniform(.9, 1.3))
+        elif kind < .85: props.place_part('shrub_02', 'shrub_02_' + 'abcd'[k % 4], T(x, y, -.1) @ Rz(r.uniform(0, 360)), scale=r.uniform(.5, .75))
+        else: props.place('pine_roots', T(x, y, -.02) @ Rz(r.uniform(0, 360)))
+        k += 1
+
+
+def char_mat():
+    """charred firewood: black, cracked into scales with glowing orange seams"""
+    m = bpy.data.materials.new('charlog'); nt = m.node_tree; N = nt.nodes; L = nt.links
+    bs = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    tc = N.new('ShaderNodeTexCoord')
+    mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.0, 1.0, .3); L.new(tc.outputs['Object'], mp.inputs['Vector'])
+    vo = N.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 34.0; L.new(mp.outputs['Vector'], vo.inputs['Vector'])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 9.0; nz.inputs['Detail'].default_value = 3.0; L.new(tc.outputs['Object'], nz.inputs['Vector'])
+    cr = N.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = .018; cr.inputs['From Max'].default_value = 0.0
+    L.new(vo.outputs['Distance'], cr.inputs['Value'])
+    pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; L.new(nz.outputs['Fac'], pw.inputs[0]); pw.inputs[1].default_value = 4.0
+    pm = N.new('ShaderNodeMath'); pm.operation = 'MULTIPLY'; pm.use_clamp = True; L.new(pw.outputs[0], pm.inputs[0]); pm.inputs[1].default_value = 9.0
+    gl = N.new('ShaderNodeMath'); gl.operation = 'MULTIPLY'; L.new(cr.outputs['Result'], gl.inputs[0]); L.new(pm.outputs[0], gl.inputs[1])
+    ramp = N.new('ShaderNodeValToRGB'); E = ramp.color_ramp.elements
+    E[0].position = .25; E[0].color = (0, 0, 0, 1); E[1].position = .75; E[1].color = (1.0, .32, .05, 1)
+    L.new(gl.outputs[0], ramp.inputs['Fac'])
+    L.new(ramp.outputs['Color'], bs.inputs['Emission Color']); bs.inputs['Emission Strength'].default_value = 3.0
+    bs.inputs['Base Color'].default_value = (.018, .014, .012, 1); bs.inputs['Roughness'].default_value = .92
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .6; bp.inputs['Distance'].default_value = .004
+    L.new(vo.outputs['Distance'], bp.inputs['Height']); L.new(bp.outputs['Normal'], bs.inputs['Normal'])
+    return m

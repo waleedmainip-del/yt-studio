@@ -261,7 +261,9 @@ class Human:
         co = (Vp[s.used] + s.shift).astype(np.float32).ravel()
         s.body_obj.data.vertices.foreach_set('co', co); s.body_obj.data.update()
         for p, o in zip(s.proxies, s.objs[1:]):
-            pv = s.skin(p.get('Vcur', p['V']), p['W'])[:p['d']['nv']]
+            pv = s.skin(p.get('Vcur', p['V']), p['W'])
+            if getattr(s, 'post', None) is not None: pv = s.post(s, pv, p['W'])
+            pv = pv[:p['d']['nv']]
             o.data.vertices.foreach_set('co', (pv + s.shift).astype(np.float32).ravel()); o.data.update()
 
     def zmin_posed(s):

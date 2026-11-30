@@ -156,6 +156,9 @@ def make_camera():
     return cam
 
 
+MIN_FSTOP = 5.6
+
+
 def place_camera(cam, pos, target, lens=35, roll=0.0, focus=None, fstop=2.8, shake=0.0, t=0.0, seed=0):
     pos = Vector(pos); target = Vector(target)
     if shake:
@@ -167,6 +170,7 @@ def place_camera(cam, pos, target, lens=35, roll=0.0, focus=None, fstop=2.8, sha
     M.translation = pos; cam.matrix_world = M
     cam.data.type = 'PERSP'; cam.data.lens = lens
     cam.data.dof.use_dof = focus is not None
+    fstop = max(fstop, MIN_FSTOP)
     if focus is not None: cam.data.dof.focus_distance = focus; cam.data.dof.aperture_fstop = fstop; cam.data.dof.aperture_blades = 7
 
 

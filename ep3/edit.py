@@ -21,6 +21,25 @@ def final_words():
 RED = set(EP.get('red', []))
 
 
+def chunks(ws):
+    """2-3 word caption phrases, breaking after punctuation"""
+    out = []; cur = []
+    for w in ws:
+        cur.append(w)
+        t = w['t']
+        if len(cur) >= 3 or t.endswith(('.', ',', '?', '!', '...', '…')) or (len(cur) >= 2 and len(t) > 7):
+            out.append(cur); cur = []
+    if cur: out.append(cur)
+    return out
+
+
+def clean(t):
+    t = t.strip('"').replace('...', '').replace('…', '')
+    t = re.sub(r'[",]+$', '', t).strip('"')
+    if t.endswith('.') and not t.endswith('AM.'): t = t[:-1]
+    return t.upper()
+
+
 def ass(path):
     W, Hh = 1080, 1920
     hdr = f"""[Script Info]
@@ -32,8 +51,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Montserrat,104,&H0000D4FF,&H000000FF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,7,4,5,40,40,0,1
-Style: Wm,Poppins,40,&H99FFFFFF,&H000000FF,&H99000000,&H00000000,-1,0,0,0,100,100,1,0,1,1.4,0,5,0,0,0,1
+Style: Cap,Montserrat ExtraBold,88,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,6,3,5,60,60,0,1
+Style: Wm,Poppins,34,&HB4FFFFFF,&H000000FF,&HB4000000,&H00000000,-1,0,0,0,100,100,1,0,1,1.2,0,5,0,0,0,1
 Style: End,Anton,150,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,4,0,1,0,0,5,0,0,0,1
 Style: End2,Montserrat,46,&H00D4FFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,0,0,5,0,0,0,1
 
@@ -41,20 +60,25 @@ Style: End2,Montserrat,46,&H00D4FFFF,&H000000FF,&H00000000,&H00000000,-1,0,0,0,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    ws = final_words()
-    cy = int(Hh * .72)
-    for i, w in enumerate(ws):
-        txt = w['t'].strip('"').replace('...', '').replace('…', '')
-        txt = re.sub(r'[",]+$', '', txt).strip('"')
-        if txt.endswith('.') and not txt.endswith('AM.'): txt = txt[:-1]
-        nxt = ws[i + 1]['s'] if i + 1 < len(ws) else w['e'] + .5
-        s = w['s'] - .03; e = min(nxt - .02, w['e'] + .35)
-        if e - s < .12: e = s + .12
-        if s >= CUT_BLACK: continue
-        e = min(e, CUT_BLACK - .02)
-        col = '&H003B3BFF&' if w['t'] in RED else '&H0000D4FF&'
-        txt = txt.upper()
-        ev.append(f"Dialogue: 2,{ts(s)},{ts(e)},Cap,,0,0,0,,{{\\pos({W // 2},{cy})\\c{col}\\fscx80\\fscy80\\t(0,90,\\fscx100\\fscy100)}}{txt}")
+    ws = [w for w in final_words() if w['s'] < CUT_BLACK]
+    cy = int(Hh * .70)
+    for ch in chunks(ws):
+        c0 = ch[0]['s'] - .04
+        nxt_i = ws.index(ch[-1]) + 1
+        c1 = min((ws[nxt_i]['s'] - .02) if nxt_i < len(ws) else ch[-1]['e'] + .6, ch[-1]['e'] + .5, CUT_BLACK - .02)
+        for k, w in enumerate(ch):
+            s0 = c0 if k == 0 else w['s'] - .02
+            s1 = (ch[k + 1]['s'] - .02) if k + 1 < len(ch) else c1
+            if s1 - s0 < .04: continue
+            parts = []
+            for m, ww in enumerate(ch):
+                t = clean(ww['t'])
+                if m == k:
+                    col = '&H003B3BFF&' if ww['t'] in RED else '&H0000D4FF&'
+                    parts.append('{\\c%s\\fscx108\\fscy108}%s{\\c&H00FFFFFF&\\fscx100\\fscy100}' % (col, t))
+                else: parts.append(t)
+            pop = '\\fscx86\\fscy86\\t(0,110,\\fscx100\\fscy100)' if k == 0 else ''
+            ev.append(f"Dialogue: 2,{ts(s0)},{ts(s1)},Cap,,0,0,0,,{{\\pos({W // 2},{cy}){pop}}}" + ' '.join(parts))
     # moving watermark (keeps moving the whole time)
     pts = [(250, 300), (820, 520), (300, 980), (800, 1350), (260, 1640), (820, 1180), (240, 700), (830, 260), (250, 300)]
     seg = END / (len(pts) - 1)
@@ -69,31 +93,47 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def concat(pieces_dir, out):
-    ps = sorted(glob.glob(os.path.join(pieces_dir, 'piece_*.mp4')), key=lambda p: int(re.findall(r'piece_\d+_(\d+)_', p)[0]))
+    ps = sorted(glob.glob(os.path.join(pieces_dir, 'piece_*.mp4')), key=lambda p: int(re.findall(r'_(\d{5})_\d{5}\.mp4$', p)[0]))
     # verify continuity
     last = 0; missing = []
     for p in ps:
-        a, b = map(int, re.findall(r'piece_\d+_(\d+)_(\d+)', p)[0])
+        a, b = map(int, re.findall(r'_(\d{5})_(\d{5})\.mp4$', p)[0])
         if a != last: missing.append((last, a))
         last = b
     if missing or last != int(round(CUT_BLACK * FPS)): print('MISSING', missing, last); sys.exit(1)
     # black tail
-    tail = os.path.join(pieces_dir, 'tail.mp4')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=1080x1920:r=30', '-frames:v', str(int(round((END - CUT_BLACK) * FPS))),
+    tail = os.path.join(pieces_dir, 'tail.mp4'); nt = int(round((END - CUT_BLACK) * FPS))
+    if nt > 0: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=1080x1920:r=30', '-frames:v', str(int(round((END - CUT_BLACK) * FPS))),
                     '-c:v', 'libx264', '-crf', '12', '-preset', 'medium', '-pix_fmt', 'yuv420p', tail], check=True)
     lst = os.path.join(pieces_dir, 'list.txt')
-    open(lst, 'w').write(''.join("file '%s'\n" % p for p in ps + [tail]))
+    open(lst, 'w').write(''.join("file '%s'\n" % p for p in ps + ([tail] if nt > 0 else [])))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out], check=True)
 
 
+def hits():
+    """punch-in zoom + flash on the scare words (episode.json 'hits': list of [word, flash])"""
+    ws = final_words(); out = []
+    for word, flash in EP.get('hits', []):
+        t = next((w['s'] for w in ws if w['t'] == word), None)
+        if t is not None: out.append((t, flash))
+    return out
+
+
 def finish(video, audio, out, subs):
-    vf = ("curves=all='0/0 0.04/0.08 0.15/0.23 0.5/0.56 1/1',"
-          "eq=contrast=1.04:saturation=0.94:gamma=0.98,"
-          "vignette=angle=PI/4.6,"
-          "noise=c0s=5:c0f=t+u,"
+    H_ = hits()
+    z = '1' + ''.join('+0.055*exp(-pow((t-%.3f)/0.22,2))*gte(t,%.3f)+0.055*exp(-pow((t-%.3f)/0.45,2))*lt(t,%.3f)' % (t, t, t, t) for t, _ in H_)
+    zoom = (f"scale=w='trunc(1080*({z})/2)*2':h='trunc(1920*({z})/2)*2':eval=frame:flags=bicubic,crop=1080:1920,")
+    flash = ''.join("drawbox=x=0:y=0:w=iw:h=ih:color=white@0.55:t=fill:enable='between(t,%.3f,%.3f)',drawbox=x=0:y=0:w=iw:h=ih:color=white@0.22:t=fill:enable='between(t,%.3f,%.3f)'," % (t, t + .05, t + .05, t + .12)
+                    for t, f in H_ if f)
+    vf = (zoom + flash +
+          "curves=all='0/0 0.04/0.07 0.15/0.21 0.5/0.55 1/1',"
+          "colorbalance=rs=-.04:gs=.0:bs=.07:rm=.0:gm=.0:bm=.02:rh=.05:gh=.02:bh=-.04,"
+          "eq=contrast=1.07:saturation=0.98:gamma=0.98,"
+          "vignette=angle=PI/4.2,"
+          "noise=c0s=3:c0f=t+u,"
           f"ass={subs}:fontsdir=/usr/share/fonts")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', vf,
-                    '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-r', '30',
+                    '-c:v', 'libx264', '-crf', '19', '-preset', 'slow', '-maxrate', '18M', '-bufsize', '36M', '-pix_fmt', 'yuv420p', '-r', '30',
                     '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart', out], check=True)
 
 

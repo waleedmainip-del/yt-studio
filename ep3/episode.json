@@ -1,2 +1,1 @@
-{"red": ["dying", "campfire?", "them.", "Waiting.", "closer.", "died.", "silent.", "gone.", "footprints.", "away", "out.", "nothing"],
- "title": ["THE 3AM RULES", "RULE #3\\NNEVER LET YOUR FIRE GO OUT"], "title_t": 65.8}
+{"red": ["dying", "campfire?", "them.", "Waiting.", "closer.", "died.", "silent.", "gone.", "footprints.", "away", "out.", "nothing"], "title": ["THE 3AM RULES", "RULE #3\\NNEVER LET YOUR FIRE GO OUT"], "title_t": 65.8, "hits": [["campfire?", true], ["Waiting.", false], ["closer.", true], ["died.", true], ["gone.", false], ["footprints.", true], ["away", false], ["out.", true], ["nothing", true]]}

@@ -149,7 +149,7 @@ class F2:
         fire_on(t); u = ease((t - s.t0) / (s.t1 - s.t0))
         import forest_set
         for k in ('fire_light', 'fire_light2'): forest_set.OBJ[k].data.energy *= .4
-        pos = Vector((.0, -1.3 + .4 * u, .32 + .1 * u)); cam(ctx, pos, (0, 0, .35), 45, t, 3, fstop=2.0)
+        pos = Vector((.0, -1.6 + .35 * u, .78 + .05 * u)); cam(ctx, pos, (0, 0, .48), 40, t, 3, fstop=5.6)
 
 
 @shot('N1', 12.70, 14.65, exposure=.8)
@@ -219,7 +219,7 @@ class C2:
 
     def frame(s, ctx, t):
         fire_on(t); creatures(ctx, t)
-        pos = Vector((.4, -1.0, .3)); cam(ctx, pos, (0, 0, .25), 50, t, 8, fstop=2.2)
+        pos = Vector((.55, -1.25, .72)); cam(ctx, pos, (0, 0, .4), 45, t, 8, fstop=5.6)
 
 
 @shot('C3', 28.95, 30.90, exposure=.75)
@@ -305,7 +305,7 @@ class D1:
 
     def frame(s, ctx, t):
         fire_on(t); u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = Vector((.0, -.85 + .2 * u, .22)); cam(ctx, pos, (0, 0, .12), 60, t, 14, fstop=2.0)
+        pos = Vector((.0, -1.05 + .2 * u, .62)); cam(ctx, pos, (0, 0, .2), 55, t, 14, fstop=5.6)
 
 
 @shot('D2', 39.30, 42.20, exposure=.9)
