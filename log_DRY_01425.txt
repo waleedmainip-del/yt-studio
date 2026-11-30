@@ -1,0 +1,80 @@
+19:38:42 | INFO: glTF import finished in 0.06s
+19:38:42 | INFO: Data are loaded, start creating Blender stuff
+19:38:42 | INFO: Blender create Mesh node Cube.001
+19:38:42 | INFO: glTF import finished in 0.06s
+19:38:42 | INFO: Data are loaded, start creating Blender stuff
+19:38:42 | INFO: Blender create Mesh node Plane.005
+19:38:42 | INFO: Blender create Mesh node Plane.006
+19:38:42 | INFO: glTF import finished in 0.07s
+19:38:42 | INFO: Data are loaded, start creating Blender stuff
+19:38:42 | INFO: Blender create Mesh node Cube.004
+19:38:42 | INFO: Blender create Mesh node Cube.049
+19:38:42 | INFO: Blender create Mesh node Cube.050
+19:38:42 | INFO: Blender create Mesh node Cube.051
+19:38:42 | INFO: Blender create Mesh node Cube.052
+19:38:42 | INFO: Blender create Mesh node Cube.053
+19:38:42 | INFO: Blender create Mesh node Cube.054
+19:38:42 | INFO: Blender create Mesh node Cube.055
+19:38:42 | INFO: Blender create Mesh node Cube.056
+19:38:42 | INFO: Blender create Mesh node Cube.057
+19:38:42 | INFO: Blender create Mesh node Cube.058
+19:38:42 | INFO: Blender create Mesh node Cube.059
+19:38:42 | INFO: Blender create Mesh node Cube.060
+19:38:43 | INFO: Blender create Mesh node Cube.061
+19:38:43 | INFO: Blender create Mesh node Cube.062
+19:38:43 | INFO: Blender create Mesh node Cube.063
+19:38:43 | INFO: Blender create Mesh node Cube.064
+19:38:43 | INFO: Blender create Mesh node Cube.065
+19:38:43 | INFO: Blender create Mesh node Cube.066
+19:38:43 | INFO: Blender create Mesh node Cube.067
+19:38:43 | INFO: glTF import finished in 0.29s
+19:38:43 | INFO: Data are loaded, start creating Blender stuff
+19:38:43 | INFO: Blender create Mesh node Plane.004
+19:38:43 | INFO: Blender create Mesh node Plane.005
+19:38:43 | INFO: glTF import finished in 0.07s
+19:38:43 | INFO: Data are loaded, start creating Blender stuff
+19:38:43 | INFO: Blender create Mesh node Cube.009
+19:38:43 | INFO: glTF import finished in 0.07s
+19:38:43 | INFO: Data are loaded, start creating Blender stuff
+19:38:43 | INFO: Blender create Mesh node Cube.003
+19:38:43 | INFO: glTF import finished in 0.07s
+19:38:43 | INFO: Data are loaded, start creating Blender stuff
+19:38:43 | INFO: Blender create Mesh node Plane.002
+19:38:43 | INFO: Blender create Mesh node Plane.001
+19:38:43 | INFO: glTF import finished in 0.12s
+19:38:43 | INFO: Data are loaded, start creating Blender stuff
+19:38:43 | INFO: Blender create Mesh node minutes.001
+19:38:43 | INFO: Blender create Mesh node hub.001
+19:38:43 | INFO: Blender create Mesh node hours.001
+19:38:43 | INFO: Blender create Mesh node frame.001
+19:38:44 | INFO: glTF import finished in 0.09s
+BUILD 6.4s objects 1634
+00:07.300  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:07.631  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:50.206  render           | Saved: '/tmp/frames/SDRY/f01425.png'
+FRAME 1425 102.8s
+03:26.260  render           | Saved: '/tmp/frames/SDRY/f01426.png'
+FRAME 1426 96.0s
+05:03.187  render           | Saved: '/tmp/frames/SDRY/f01427.png'
+FRAME 1427 96.9s
+06:39.683  render           | Saved: '/tmp/frames/SDRY/f01428.png'
+FRAME 1428 96.5s
+08:15.551  render           | Saved: '/tmp/frames/SDRY/f01429.png'
+FRAME 1429 95.8s
+09:51.581  render           | Saved: '/tmp/frames/SDRY/f01430.png'
+FRAME 1430 96.0s
+11:27.554  render           | Saved: '/tmp/frames/SDRY/f01431.png'
+FRAME 1431 95.9s
+13:04.764  render           | Saved: '/tmp/frames/SDRY/f01432.png'
+FRAME 1432 97.2s
+14:42.323  render           | Saved: '/tmp/frames/SDRY/f01433.png'
+FRAME 1433 97.5s
+16:19.372  render           | Saved: '/tmp/frames/SDRY/f01434.png'
+FRAME 1434 97.0s
+17:57.272  render           | Saved: '/tmp/frames/SDRY/f01435.png'
+FRAME 1435 97.9s
+19:34.699  render           | Saved: '/tmp/frames/SDRY/f01436.png'
+FRAME 1436 97.4s
+21:12.637  render           | Saved: '/tmp/frames/SDRY/f01437.png'
+FRAME 1437 97.9s
+DONE 1271.7s
