@@ -1,0 +1,80 @@
+21:10:32 | INFO: Blender create Mesh node dead_tree
+21:10:33 | INFO: glTF import finished in 0.21s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node texturedMesh.002
+21:10:33 | INFO: glTF import finished in 0.03s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node tt_01_rep.001
+21:10:33 | INFO: glTF import finished in 0.10s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node Plane.008
+21:10:33 | INFO: glTF import finished in 0.03s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node branches_b_dynamesh.001
+21:10:33 | INFO: Blender create Mesh node branches_b_dynamesh.002
+21:10:33 | INFO: Blender create Mesh node branches_b_dynamesh.003
+21:10:33 | INFO: glTF import finished in 0.06s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node Plane
+21:10:33 | INFO: glTF import finished in 0.04s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node Mesh.004
+21:10:33 | INFO: glTF import finished in 0.05s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node Mesh
+21:10:33 | INFO: Blender create Mesh node Mesh.002
+21:10:33 | INFO: glTF import finished in 0.08s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node tt_02_reproject.001
+21:10:33 | INFO: glTF import finished in 0.14s
+21:10:33 | INFO: Data are loaded, start creating Blender stuff
+21:10:33 | INFO: Blender create Mesh node fallen_log_5m_PROXY.002
+21:10:34 | INFO: glTF import finished in 0.16s
+21:10:34 | INFO: Data are loaded, start creating Blender stuff
+21:10:34 | INFO: Blender create Mesh node rock_PROXY_5m.002
+21:10:34 | INFO: glTF import finished in 0.19s
+21:10:34 | INFO: Data are loaded, start creating Blender stuff
+21:10:34 | INFO: Blender create Mesh node Plane.024
+21:10:34 | INFO: Blender create Mesh node Plane.029
+21:10:34 | INFO: Blender create Mesh node Plane.041
+21:10:34 | INFO: Blender create Mesh node Plane.036
+21:10:34 | INFO: glTF import finished in 0.08s
+21:10:34 | INFO: Data are loaded, start creating Blender stuff
+21:10:34 | INFO: Blender create Mesh node Plane.024
+21:10:34 | INFO: Blender create Mesh node Plane.044
+21:10:34 | INFO: Blender create Mesh node Plane.006
+21:10:34 | INFO: Blender create Mesh node Plane.059
+21:10:34 | INFO: glTF import finished in 0.04s
+21:10:34 | INFO: Data are loaded, start creating Blender stuff
+21:10:34 | INFO: Blender create Mesh node fgt_01.001
+21:10:34 | INFO: Blender create Mesh node fgt_02_rep.001
+21:10:34 | INFO: glTF import finished in 0.32s
+21:10:34 | INFO: Data are loaded, start creating Blender stuff
+21:10:34 | INFO: Blender create Mesh node pine_sapling_small_b
+21:10:35 | INFO: Blender create Mesh node pine_sapling_small_a
+21:10:35 | INFO: Blender create Mesh node pine_sapling_small_c
+21:10:35 | INFO: glTF import finished in 0.93s
+BUILD 3.1s objects 869
+00:04.012  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:04.177  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:34.925  render           | Saved: '/tmp/frames/SB3/f01048.png'
+FRAME 1048 90.9s
+02:58.956  render           | Saved: '/tmp/frames/SB3/f01049.png'
+FRAME 1049 84.0s
+04:23.155  render           | Saved: '/tmp/frames/SB3/f01050.png'
+FRAME 1050 84.2s
+05:48.219  render           | Saved: '/tmp/frames/SB3/f01051.png'
+FRAME 1051 85.0s
+07:13.969  render           | Saved: '/tmp/frames/SB3/f01052.png'
+FRAME 1052 85.7s
+08:38.562  render           | Saved: '/tmp/frames/SB3/f01053.png'
+FRAME 1053 84.6s
+10:03.162  render           | Saved: '/tmp/frames/SB3/f01054.png'
+FRAME 1054 84.6s
+11:27.030  render           | Saved: '/tmp/frames/SB3/f01055.png'
+FRAME 1055 83.8s
+12:51.317  render           | Saved: '/tmp/frames/SB3/f01056.png'
+FRAME 1056 84.3s
+14:16.617  render           | Saved: '/tmp/frames/SB3/f01057.png'
+FRAME 1057 85.3s
+DONE 855.7s
