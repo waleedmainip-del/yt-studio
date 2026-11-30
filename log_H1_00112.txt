@@ -1,0 +1,39 @@
+18:24:26 | INFO: Data are loaded, start creating Blender stuff
+18:24:26 | INFO: Blender create Mesh node modelShape.005
+18:24:26 | INFO: Blender create Mesh node modelShape.002
+18:24:26 | INFO: Blender create Mesh node modelShape
+18:24:26 | INFO: Blender create Mesh node medium.001
+18:24:26 | INFO: Blender create Mesh node modelShape.003
+18:24:26 | INFO: Blender create Mesh node mesh1-geometry.003
+18:24:26 | INFO: glTF import finished in 0.19s
+18:24:26 | INFO: Data are loaded, start creating Blender stuff
+18:24:26 | INFO: Blender create Mesh node dead_tree
+18:24:26 | INFO: glTF import finished in 0.29s
+BUILD 1.3s objects 822
+00:02.304  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:03.362  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+02:49.154  render           | Saved: '/tmp/frames/SH1/f00112.png'
+FRAME 112 165.8s
+05:31.590  render           | Saved: '/tmp/frames/SH1/f00113.png'
+FRAME 113 162.2s
+08:11.037  render           | Saved: '/tmp/frames/SH1/f00114.png'
+FRAME 114 159.3s
+10:50.629  render           | Saved: '/tmp/frames/SH1/f00115.png'
+FRAME 115 159.4s
+13:29.770  render           | Saved: '/tmp/frames/SH1/f00116.png'
+FRAME 116 159.0s
+16:10.073  render           | Saved: '/tmp/frames/SH1/f00117.png'
+FRAME 117 160.1s
+18:49.673  render           | Saved: '/tmp/frames/SH1/f00118.png'
+FRAME 118 159.4s
+21:32.418  render           | Saved: '/tmp/frames/SH1/f00119.png'
+FRAME 119 162.6s
+24:15.843  render           | Saved: '/tmp/frames/SH1/f00120.png'
+FRAME 120 163.2s
+26:58.076  render           | Saved: '/tmp/frames/SH1/f00121.png'
+FRAME 121 162.0s
+29:41.289  render           | Saved: '/tmp/frames/SH1/f00122.png'
+FRAME 122 163.0s
