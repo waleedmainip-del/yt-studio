@@ -1,0 +1,43 @@
+16:05:11 | INFO: Data are loaded, start creating Blender stuff
+16:05:11 | INFO: Blender create Mesh node modelShape.005
+16:05:11 | INFO: Blender create Mesh node modelShape.002
+16:05:11 | INFO: Blender create Mesh node modelShape
+16:05:11 | INFO: Blender create Mesh node medium.001
+16:05:11 | INFO: Blender create Mesh node modelShape.003
+16:05:11 | INFO: Blender create Mesh node mesh1-geometry.003
+16:05:11 | INFO: glTF import finished in 0.13s
+16:05:11 | INFO: Data are loaded, start creating Blender stuff
+16:05:11 | INFO: Blender create Mesh node dead_tree
+16:05:11 | INFO: glTF import finished in 0.21s
+BUILD 3.0s objects 1161
+00:03.741  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:03.892  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:29.972  render           | Saved: '/tmp/frames/SEN/f02010.png'
+FRAME 2010 86.2s
+02:51.470  render           | Saved: '/tmp/frames/SEN/f02011.png'
+FRAME 2011 81.4s
+04:12.965  render           | Saved: '/tmp/frames/SEN/f02012.png'
+FRAME 2012 81.4s
+05:37.488  render           | Saved: '/tmp/frames/SEN/f02013.png'
+FRAME 2013 84.4s
+07:01.115  render           | Saved: '/tmp/frames/SEN/f02014.png'
+FRAME 2014 83.5s
+08:25.105  render           | Saved: '/tmp/frames/SEN/f02015.png'
+FRAME 2015 83.9s
+09:50.107  render           | Saved: '/tmp/frames/SEN/f02016.png'
+FRAME 2016 84.9s
+11:18.083  render           | Saved: '/tmp/frames/SEN/f02017.png'
+FRAME 2017 87.9s
+12:40.287  render           | Saved: '/tmp/frames/SEN/f02018.png'
+FRAME 2018 82.1s
+14:02.307  render           | Saved: '/tmp/frames/SEN/f02019.png'
+FRAME 2019 81.9s
+15:23.325  render           | Saved: '/tmp/frames/SEN/f02020.png'
+FRAME 2020 80.9s
+16:44.317  render           | Saved: '/tmp/frames/SEN/f02021.png'
+FRAME 2021 80.9s
+18:07.103  render           | Saved: '/tmp/frames/SEN/f02022.png'
+FRAME 2022 82.7s
+19:31.011  render           | Saved: '/tmp/frames/SEN/f02023.png'
+FRAME 2023 83.8s
+DONE 1170.3s
