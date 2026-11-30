@@ -564,10 +564,25 @@ def ground():
 
 
 # ------------------------------------------------------------------ dawn extras: footprints
+def rough_outline(pts, k=4, amp=.0028):
+    """densify a print outline and jitter it so edges read as smeared mud, not a cut-out"""
+    out = []
+    n = len(pts)
+    cx = sum(p[0] for p in pts) / n; cy = sum(p[1] for p in pts) / n
+    for i in range(n):
+        a = pts[i]; b = pts[(i + 1) % n]
+        for j in range(k):
+            u = j / k; x = a[0] + (b[0] - a[0]) * u; y = a[1] + (b[1] - a[1]) * u
+            dx, dy = x - cx, y - cy; L = (dx * dx + dy * dy) ** .5 or 1
+            r = rnd.uniform(-amp, amp * .6)
+            out.append((x + dx / L * r, y + dy / L * r))
+    return out
+
+
 def footprints():
     """two pairs of wet muddy prints from the threshold into the hallway (sole outline with heel gap + tread)"""
-    mud = mat('mudprint', '#3F2D1F', .3, coat=.35, spec=.6)
-    mud2 = mat('mudprint2', '#4A3726', .28, coat=.4, spec=.6)
+    mud = mat('mudprint', '#30200F', .62, spec=.25)
+    mud2 = mat('mudprint2', '#3D2A18', .7, spec=.2)
     sole = [(-.04, .02), (-.045, .06), (-.04, .1), (-.026, .128), (0, .136), (.026, .128), (.04, .1), (.045, .06), (.04, .02), (.032, -.01), (-.032, -.01)]
     heel = [(-.034, -.04), (-.036, -.08), (-.028, -.115), (0, -.125), (.028, -.115), (.036, -.08), (.034, -.04)]
     for track, (dx, rot) in enumerate(((-.2, 4), (.22, -3))):
@@ -580,8 +595,8 @@ def footprints():
             sc = 1 + .05 * track
             Mf = T(x, y, Z0 + .0012) @ Rz(rot + rnd.uniform(-4, 4)) @ Rx(-90) @ S(sc, 1, sc)
             m_ = mud if fade > .45 else mud2
-            shape2d(sole, .001, m_, Mf, bevel=0)
-            shape2d(heel, .001, m_, Mf, bevel=0)
+            shape2d(rough_outline(sole), .001, m_, Mf, bevel=0)
+            shape2d(rough_outline(heel), .001, m_, Mf, bevel=0)
             y += .36 + rnd.uniform(-.02, .03); kk += 1
 
 
