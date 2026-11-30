@@ -16,6 +16,7 @@ def light(kind, loc, aim, energy, color, size=.1, name='L', shadow=True):
     else: ld.shadow_soft_size = size
     o = bpy.data.objects.new(name, ld); lib.COL.objects.link(o)
     if kind == 'AREA': o.visible_camera = False; o.visible_transmission = False
+    if kind in ('POINT', 'SPOT'): o.visible_camera = False
     d = (Vector(loc) - Vector(aim)).normalized()
     M = frame_from(d).to_4x4(); M.translation = Vector(loc); o.matrix_world = M
     o['base'] = energy

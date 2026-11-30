@@ -53,7 +53,7 @@ def fire_mat():
 
 def build():
     cabin.materials(); OBJ.clear()
-    ground = pbr.pbr('fground', 'forest_ground', size=2.4, sat=.85, val=.55, wet=.35)
+    ground = pbr.pbr('fground', 'forest_ground', size=2.4, sat=.85, val=.55, wet=0.0, rough_mul=1.15)
     mud = pbr.pbr('fmud', 'mud', size=1.4, val=.55, wet=.6)
     rbox((140, 140, .1), ground, T(0, 0, -.05), bevel=0)
     # pines around the clearing (radius > 7.5)
@@ -88,12 +88,17 @@ def build():
     bark = pbr.pbr('bark_s', 'bark', size=.8, val=.7)
     cyl(.17, 1.8, bark, T(-.2, 1.75, .17) @ Ry(90) @ Rx(0), seg=16)
     # campfire: charred logs, embers, flames
-    char = mat('charred', '#0A0807', .95, kind='wood', sc=3)
-    for k in range(6):
-        a = k / 6 * 2 * math.pi
-        cyl(.035, .6, char, T(math.cos(a) * .16, math.sin(a) * .16, .07) @ Rz(math.degrees(a)) @ Ry(76), seg=10)
-    emb = mat('embers', '#0B0705', .95, emit=.6, emitc='#FF3A06', kind='soil', sc=9); OBJ['embers'] = emb
-    cyl(.2, .02, emb, T(0, 0, .012), seg=24)
+    char = pbr.pbr('bark_char', 'bark', size=.22, val=.1, rough_mul=1.1)
+    r3 = random.Random(12)
+    for k in range(7):
+        a = k / 7 * 2 * math.pi + r3.uniform(-.2, .2); rad = r3.uniform(.032, .05)
+        cyl(rad, r3.uniform(.5, .7), char, T(math.cos(a) * .15, math.sin(a) * .15, .08) @ Rz(math.degrees(a)) @ Ry(72 + r3.uniform(-6, 6)) @ Rx(r3.uniform(0, 360)), seg=12)
+    ash = mat('ash', '#3A3632', .95, kind='soil', sc=14)
+    cyl(.34, .012, ash, T(0, 0, .004), seg=32)
+    emb = mat('embers', '#050302', .95, emit=1.0, emitc='#FF6A12', kind='soil', sc=9); OBJ['embers'] = emb
+    for k in range(34):
+        a = r3.uniform(0, 2 * math.pi); rr = .2 * math.sqrt(r3.random()); sz = r3.uniform(.01, .022)
+        lib.uvsphere(sz, emb, T(math.cos(a) * rr, math.sin(a) * rr, .01) @ Rz(r3.uniform(0, 180)), sc=(1, r3.uniform(.6, 1.3), .7), u=6, v=4, name='ember')
     OBJ['fire'] = FirePlanes()
     OBJ['fire_light'] = world.light('POINT', (0, 0, .6), (0, 0, 0), 220, '#FF8A3A', .3, 'fire')
     OBJ['fire_light2'] = world.light('POINT', (.1, -.1, .4), (0, 0, 0), 60, '#FF6A20', .15, 'fire_lo')
@@ -106,7 +111,7 @@ def set_fire(t, size=1.0):
     fl = .82 + .12 * math.sin(t * 9.3) + .06 * math.sin(t * 23.7 + 1) + .05 * math.sin(t * 41.0)
     OBJ['fire_light'].data.energy = 220 * size ** 1.3 * fl
     OBJ['fire_light2'].data.energy = 60 * size * fl + 4 * (size < .05)
-    OBJ['embers'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.0 * max(.15, size)
+    OBJ['embers'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1 * max(.06, size) * fl
 
 
 class FireSprites:
@@ -158,26 +163,34 @@ class FireSprites:
         s.col.data.foreach_set('color', col.astype(np.float32).ravel())
 
 
-def footprints(n=72, seed=4):
-    """long thin prints in a ring around the fire, toes pointing away from it"""
-    m = mat('fprint', '#0E0A07', .12, coat=1.0, spec=.9)
+def footprints(seed=4):
+    """trails of long-toed prints walking out from the fire, every print facing away from it"""
+    m = mat('fprint', '#0D0906', .14, coat=1.0, spec=.9)
     r2 = random.Random(seed)
-    toe = [(-.035, .0), (-.05, .12), (-.045, .26), (-.03, .36), (-.012, .45), (.0, .47), (.012, .45), (.03, .36), (.045, .26), (.05, .12), (.035, .0),
-           (.03, -.05), (0, -.08), (-.03, -.05)]
-    spots = [(k / n * 2 * math.pi + r2.uniform(-.06, .06), r2.uniform(1.4, 3.6)) for k in range(n)]
-    spots += [(math.radians(-90 + r2.uniform(-14, 14)), 1.5 + .25 * j) for j in range(6)]
-    for a, rr in spots:
-        p = Vector((math.cos(a) * rr, math.sin(a) * rr, .022))
-        yaw = math.degrees(a) - 90 + r2.uniform(-8, 8)
-        shape2d(toe, .002, m, T(p.x, p.y, p.z) @ Rz(yaw) @ Rx(-90), bevel=0)
+    def ell(cx, cy, rx, ry, n=12):
+        return [(cx + rx * math.cos(k / n * 2 * math.pi), cy + ry * math.sin(k / n * 2 * math.pi)) for k in range(n)]
+    pads = [ell(0, .05, .042, .06), ell(0, .2, .052, .046)]
+    for k, x in enumerate((-.05, -.017, .017, .05)):
+        pads.append(ell(x * 1.1, .3 + .025 * (1.5 - abs(k - 1.5)), .013, .04, 8))
+    angs = [math.radians(a + r2.uniform(-8, 8)) for a in (-90, -45, 0, 45, 90, 135, 180, 225)]
+    for a in angs:
+        d = Vector((math.cos(a), math.sin(a), 0)); n = Vector((-d.y, d.x, 0))
+        for j in range(7):
+            side = 1 if j % 2 else -1
+            p = d * (1.15 + .42 * j + r2.uniform(-.03, .03)) + n * (.11 * side)
+            yaw = math.degrees(a) - 90 + r2.uniform(-7, 7) + 6 * side
+            for pd in pads:
+                shape2d([(x * 1.15, y * 1.15) for x, y in pd], .002, m, T(p.x, p.y, .02) @ Rz(yaw) @ Rx(-90), bevel=0)
 
 
 def giant_eyes():
     em = mat('geye', '#000000', .9, emit=7.0, emitc='#E8E0A8')
     eyes = []
-    base = Vector((4.0, 5.7, 5.0))
+    base = Vector((5.46, 6.51, 3.2)); yaw = -35.0; px = Vector((math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), 0))
     for dx in (-.45, .45):
-        eyes.append(lib.uvsphere(.11, em, T(base.x + dx, base.y, base.z), sc=(1.3, 1, .55), u=16, v=8, name='geye'))
+        q = base + px * dx
+        eyes.append(lib.uvsphere(.11, em, T(q.x, q.y, q.z) @ Rz(yaw), sc=(1.3, 1, .55), u=16, v=8, name='geye'))
+        eyes[-1].visible_diffuse = False; eyes[-1].visible_glossy = False; eyes[-1].visible_shadow = False
     OBJ['eyes'] = (eyes, em)
     return eyes
 
@@ -239,7 +252,7 @@ class FirePlanes:
         for pos, col in ((.25, (.5, .05, .01, .6)), (.45, (1, .3, .03, .9)), (.65, (1, .62, .18, 1))):
             e = E.new(pos); e.color = col
         L.new(mask, cr.inputs['Fac'])
-        em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 5.0; L.new(cr.outputs['Color'], em.inputs['Color'])
+        em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 3.2; L.new(cr.outputs['Color'], em.inputs['Color'])
         tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
         L.new(cr.outputs['Alpha'], mx.inputs['Fac']); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], out.inputs['Surface'])
         s.m = m; s.objs = []

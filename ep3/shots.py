@@ -141,12 +141,14 @@ class F1:
         pos = Vector((5.4 - .6 * u, -4.6 + .5 * u, 2.4 - .3 * u)); cam(ctx, pos, (0, .5, .6), 26, t, 2, fstop=8, shake=.008, focus=6)
 
 
-@shot('F2', 8.15, 12.70, exposure=.6)
+@shot('F2', 8.15, 12.70, exposure=.5)
 class F2:
     def setup(s, ctx): pass
 
     def frame(s, ctx, t):
         fire_on(t); u = ease((t - s.t0) / (s.t1 - s.t0))
+        import forest_set
+        for k in ('fire_light', 'fire_light2'): forest_set.OBJ[k].data.energy *= .4
         pos = Vector((.0, -1.3 + .4 * u, .32 + .1 * u)); cam(ctx, pos, (0, 0, .35), 45, t, 3, fstop=2.0)
 
 
@@ -404,7 +406,7 @@ class FA:
         cam(ctx, pos, Vector((0, .0, 0)), 24, t, 20, fstop=8, focus=7)
 
 
-@shot('FB', 57.25, 59.25, exposure=.8)
+@shot('FB', 57.25, 59.25, exposure=.55)
 class FB:
     """they were never waiting to get in (the fire again: they stand with their backs to it, facing the forest)"""
     def setup(s, ctx): pass
@@ -413,8 +415,9 @@ class FB:
         import forest_set; forest_set.set_fire(t, .9)
         cs = creatures(ctx, 21.0)
         u = ease((t - s.t0) / (s.t1 - s.t0)); c = cs[1]
-        hd = c.bone_w('head'); a = math.radians(72)
-        pos = Vector((math.cos(a) * 1.4, math.sin(a) * 1.4, 1.9 + .2 * u)); cam(ctx, pos, hd + Vector((math.cos(a) * 6, math.sin(a) * 6, -.8)), 30, t, 21, fstop=4, focus=3.4)
+        a = math.radians(72); d = Vector((math.cos(a), math.sin(a), 0)); n = Vector((-d.y, d.x, 0))
+        pos = -d * (1.7 - .5 * u) + n * .55 + Vector((0, 0, .85 + .1 * u)); tgt = c.bone_w('spine_03') + Vector((0, 0, .1))
+        cam(ctx, pos, tgt, 32, t, 21, fstop=4, focus=(pos - tgt).length)
 
 
 @shot('EY', 59.25, 61.40, exposure=1.4, mist=(60, 300))
@@ -426,8 +429,8 @@ class EY:
     def frame(s, ctx, t):
         fire_on(t); op = smooth((t - 59.9) / .9)
         for e in s.eyes: e.scale = (1, 1, max(.02, op))
-        b = s.eyes[0].matrix_world.translation; u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = Vector((1.5, 2.0, 1.4)); cam(ctx, pos, b + Vector((.45, 0, -1.2 + .6 * u)), 55 + 20 * u, t, 22, fstop=5.6, focus=20)
+        b = (s.eyes[0].matrix_world.translation + s.eyes[1].matrix_world.translation) / 2; u = ease((t - s.t0) / (s.t1 - s.t0))
+        pos = b + .6 * (Vector((-2.2, -4.6, 1.5)) - b); cam(ctx, pos, b + Vector((0, 0, -.7 + .6 * u)), 40 + 18 * u, t, 22, fstop=5.6, focus=(pos - b).length)
 
 
 @shot('EN', 61.40, 69.68, exposure=1.6, mist=(60, 300))
@@ -438,6 +441,6 @@ class EN:
 
     def frame(s, ctx, t):
         fire_on(t); c = s.c; sp = seated(c, t, lean=8); forearms_on_knees(c, sp); head_look(sp, -20, 0); c.apply(sp, ex_fear(t, 1.0, (), mouth=.3, breath=1.5), M=NOAH_M)
-        p = LOG + Vector((.1, -.35, 1.0)); aim_light(s.L, p, Vector((-3, -2, .5)), 500)
+        p = LOG + Vector((.1, -.35, 1.0)); aim_light(s.L, p, Vector((-3.6, 2.8, .3)), 120)
         u = ease((t - s.t0) / (s.t1 - s.t0)); pos = Vector((-2.2 - .8 * u, -4.6 - 1.0 * u, 1.5 + .3 * u))
-        cam(ctx, pos, Vector((4.6, 8.0, 3.6)), 26, t, 23, fstop=8, focus=9)
+        cam(ctx, pos, Vector((4.2, 6.2, 2.6)), 26, t, 23, fstop=8, focus=9)
