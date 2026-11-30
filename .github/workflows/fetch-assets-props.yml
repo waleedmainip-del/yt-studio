@@ -1,0 +1,25 @@
+name: fetch-assets-props
+on:
+  push:
+    branches: [horror-video]
+    paths: ["horror/assets_req2.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: python3 tools/fetch_polyhaven.py horror/assets_req2.json gh_out
+      - name: Push assets branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          B=assets/props-${{ github.run_id }}
+          git config --global http.postBuffer 524288000
+          du -sh gh_out; du -sh gh_out/* | sort -h | tail -5; find gh_out -size +90M -print -delete
+          cd gh_out && git init -q && git checkout -q -b $B && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "poly haven assets" --allow-empty
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/$B

@@ -1,0 +1,316 @@
+{
+ "sofa": {
+  "kind": "models",
+  "words": [
+   "sofa"
+  ],
+  "avoid": [
+   "bed"
+  ],
+  "res": "1k"
+ },
+ "armchair": {
+  "kind": "models",
+  "words": [
+   "armchair",
+   "arm chair"
+  ],
+  "avoid": [
+   "office",
+   "gaming"
+  ],
+  "res": "1k"
+ },
+ "coffee_table": {
+  "kind": "models",
+  "words": [
+   "coffee table",
+   "coffee"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "side_table": {
+  "kind": "models",
+  "words": [
+   "side table",
+   "nightstand",
+   "end table"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "bookshelf": {
+  "kind": "models",
+  "words": [
+   "bookshelf",
+   "bookcase",
+   "shelf"
+  ],
+  "avoid": [
+   "steel",
+   "industrial"
+  ],
+  "res": "1k"
+ },
+ "books": {
+  "kind": "models",
+  "words": [
+   "book",
+   "books"
+  ],
+  "avoid": [
+   "bookshelf"
+  ],
+  "res": "1k"
+ },
+ "plant_a": {
+  "kind": "models",
+  "words": [
+   "potted plant",
+   "houseplant",
+   "plant"
+  ],
+  "avoid": [
+   "tree",
+   "grass",
+   "weed"
+  ],
+  "res": "1k"
+ },
+ "plant_b": {
+  "kind": "models",
+  "words": [
+   "ficus",
+   "monstera",
+   "fern pot",
+   "calathea",
+   "pothos"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "tv": {
+  "kind": "models",
+  "words": [
+   "television",
+   "tv"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "clock": {
+  "kind": "models",
+  "words": [
+   "wall clock",
+   "clock"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "frame": {
+  "kind": "models",
+  "words": [
+   "picture frame",
+   "frame"
+  ],
+  "avoid": [
+   "bed",
+   "window"
+  ],
+  "res": "1k"
+ },
+ "vase": {
+  "kind": "models",
+  "words": [
+   "vase"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "table_lamp": {
+  "kind": "models",
+  "words": [
+   "table lamp",
+   "desk lamp",
+   "lamp"
+  ],
+  "avoid": [
+   "street",
+   "ceiling",
+   "floor",
+   "chandelier"
+  ],
+  "res": "1k"
+ },
+ "pillow": {
+  "kind": "models",
+  "words": [
+   "pillow",
+   "cushion"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "mug": {
+  "kind": "models",
+  "words": [
+   "mug",
+   "cup"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "radiator": {
+  "kind": "models",
+  "words": [
+   "radiator"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "basket": {
+  "kind": "models",
+  "words": [
+   "basket",
+   "wicker"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "boots": {
+  "kind": "models",
+  "words": [
+   "boots",
+   "shoes"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "coat_rack": {
+  "kind": "models",
+  "words": [
+   "coat",
+   "hanger",
+   "rack"
+  ],
+  "avoid": [
+   "clothes rail"
+  ],
+  "res": "1k"
+ },
+ "hydrant": {
+  "kind": "models",
+  "words": [
+   "hydrant"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "trash": {
+  "kind": "models",
+  "words": [
+   "trash",
+   "garbage",
+   "bin",
+   "dumpster"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "barrel": {
+  "kind": "models",
+  "words": [
+   "barrel"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "mailbox": {
+  "kind": "models",
+  "words": [
+   "mailbox",
+   "post box",
+   "letterbox"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "fence": {
+  "kind": "models",
+  "words": [
+   "fence"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "bench": {
+  "kind": "models",
+  "words": [
+   "bench"
+  ],
+  "avoid": [
+   "work"
+  ],
+  "res": "1k"
+ },
+ "sign": {
+  "kind": "models",
+  "words": [
+   "road sign",
+   "street sign",
+   "sign"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "bicycle": {
+  "kind": "models",
+  "words": [
+   "bicycle",
+   "bike"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "car": {
+  "kind": "models",
+  "words": [
+   "car",
+   "vehicle"
+  ],
+  "avoid": [
+   "cart",
+   "card"
+  ],
+  "res": "1k"
+ },
+ "pole": {
+  "kind": "models",
+  "words": [
+   "utility pole",
+   "power pole",
+   "telephone pole"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "crate": {
+  "kind": "models",
+  "words": [
+   "crate",
+   "wooden box"
+  ],
+  "avoid": [],
+  "res": "1k"
+ },
+ "leaves": {
+  "kind": "models",
+  "words": [
+   "leaves",
+   "leaf pile"
+  ],
+  "avoid": [],
+  "res": "1k"
+ }
+}
