@@ -1,0 +1,32 @@
+BUILD 3.5s objects 1548
+00:04.497  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:04.899  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:49.128  render           | Saved: '/tmp/frames/SCM/f01220.png'
+FRAME 1220 104.5s
+03:31.795  render           | Saved: '/tmp/frames/SCM/f01221.png'
+FRAME 1221 102.6s
+05:12.024  render           | Saved: '/tmp/frames/SCM/f01222.png'
+FRAME 1222 100.2s
+06:51.261  render           | Saved: '/tmp/frames/SCM/f01223.png'
+FRAME 1223 99.2s
+08:31.994  render           | Saved: '/tmp/frames/SCM/f01224.png'
+FRAME 1224 100.7s
+10:13.369  render           | Saved: '/tmp/frames/SCM/f01225.png'
+FRAME 1225 101.3s
+11:53.576  render           | Saved: '/tmp/frames/SCM/f01226.png'
+FRAME 1226 100.2s
+13:32.676  render           | Saved: '/tmp/frames/SCM/f01227.png'
+FRAME 1227 99.1s
+15:12.587  render           | Saved: '/tmp/frames/SCM/f01228.png'
+FRAME 1228 99.9s
+16:53.050  render           | Saved: '/tmp/frames/SCM/f01229.png'
+FRAME 1229 100.4s
+18:32.786  render           | Saved: '/tmp/frames/SCM/f01230.png'
+FRAME 1230 99.7s
+20:13.019  render           | Saved: '/tmp/frames/SCM/f01231.png'
+FRAME 1231 100.2s
+21:55.108  render           | Saved: '/tmp/frames/SCM/f01232.png'
+FRAME 1232 102.0s
+23:36.152  render           | Saved: '/tmp/frames/SCM/f01233.png'
+FRAME 1233 101.0s
+DONE 1415.1s
