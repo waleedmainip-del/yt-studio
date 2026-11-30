@@ -57,13 +57,13 @@ def phone(M):
     return dict(mat=scr, light=lt, M0=M.copy(), parts=parts, base={o.name: o.matrix_world.copy() for o in parts})
 
 
-def phone_state(ph, state, strength=1.0):
+def phone_state(ph, state, strength=1.0, light=0.0):
     nt = ph['mat'].node_tree
     if state == 'off':
         nt.nodes['em'].inputs['Strength'].default_value = 0.0; ph['light'].data.energy = 0.0; return
     nt.nodes['tx'].image = bpy.data.images.load(os.path.join(HERE, 'tex', 'phone_%s.png' % state), check_existing=True)
     nt.nodes['em'].inputs['Strength'].default_value = 1.6 * strength
-    ph['light'].data.energy = 4.0 * strength
+    ph['light'].data.energy = 4.0 * strength * light
 
 
 def move_phone(ph, M):
@@ -390,7 +390,7 @@ class S14:
 
     def frame(s, ctx, t):
         c = ctx.chars['daniel']
-        sp, Mp = daniel_phone_pose(c, t, head=(0, 16))
+        c.M = s.M; sp, Mp = daniel_phone_pose(c, t, head=(0, 16))
         c.apply(sp, ex_fear(t, .55, (26.9,), mouth=.2, breath=1), M=s.M, gaze=(0, 10))
         move_phone(s.ph, Mp); phone_state(s.ph, 'lock', 1.0)
         f = face_w(c); u = (t - s.t0) / (s.t1 - s.t0)
@@ -406,9 +406,9 @@ class S15:
 
     def frame(s, ctx, t):
         c = ctx.chars['daniel']
-        sp, Mp = daniel_phone_pose(c, t, head=(0, 16))
+        c.M = s.M; sp, Mp = daniel_phone_pose(c, t, head=(0, 16))
         c.apply(sp, ex_fear(t, .6), M=s.M, gaze=(0, 10))
-        move_phone(s.ph, Mp); phone_state(s.ph, 'typing' if t < 28.45 else 'msg', 1.0)
+        move_phone(s.ph, Mp); phone_state(s.ph, 'typing' if t < 28.45 else 'msg', 1.0, light=0.0)
         p = Mp.translation; n = (Mp.to_3x3() @ Vector((0, -1, 0))).normalized(); up = (Mp.to_3x3() @ Vector((0, 0, 1))).normalized()
         u = (t - s.t0) / (s.t1 - s.t0)
         pos = p + n * (.24 - .05 * ease(u)) + up * .03
@@ -426,7 +426,7 @@ class S16:
     def frame(s, ctx, t):
         c = ctx.chars['daniel']
         turn = smooth((t - 31.9) / 1.2)
-        sp, Mp = daniel_phone_pose(c, t, head=(18 * turn, 16 - 10 * turn))
+        c.M = s.M; sp, Mp = daniel_phone_pose(c, t, head=(18 * turn, 16 - 10 * turn))
         c.apply(sp, ex_fear(t, .7 + .3 * turn, (30.6,), mouth=.25), M=s.M, gaze=(32 * smooth((t - 31.0) / .5), 6 - 6 * turn))
         move_phone(s.ph, Mp); phone_state(s.ph, 'msg', 1.0)
         sc = ctx.chars['inside']; sp2 = stand(sc, t, seed=21, sway=.2); head_look(sp2, 0, 6)
@@ -468,7 +468,7 @@ class S18:
 
     def frame(s, ctx, t):
         c = ctx.chars['daniel']; d = ctx.chars['inside']
-        sp, Mp = daniel_phone_pose(c, t, head=(4, 14))
+        c.M = s.M; sp, Mp = daniel_phone_pose(c, t, head=(4, 14))
         c.apply(sp, ex_fear(t, 1.0, (), mouth=.3, breath=1), M=s.M, gaze=(26 * smooth((t - 36.1) / .3), 2))
         move_phone(s.ph, Mp); phone_state(s.ph, 'msg', 1.0)
         u = smooth((t - s.t0) / 1.4)
@@ -496,7 +496,7 @@ class S19:
 
     def frame(s, ctx, t):
         c = ctx.chars['daniel']; d = ctx.chars['inside']
-        sp, Mp = daniel_phone_pose(c, t, head=(4, 14))
+        c.M = s.M; sp, Mp = daniel_phone_pose(c, t, head=(4, 14))
         c.apply(sp, ex_fear(t, 1.0, (), mouth=.3), M=s.M)
         move_phone(s.ph, Mp)
         Md = s.M @ Matrix.Translation((.17, .32, 0)) @ Matrix.Rotation(math.radians(-6), 4, 'Z')
