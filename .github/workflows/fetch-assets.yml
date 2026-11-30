@@ -18,6 +18,8 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           B=assets/horror-${{ github.run_id }}
+          git config --global http.postBuffer 524288000
+          du -sh gh_out; du -sh gh_out/* | sort -h | tail -5; rm -f gh_out/catalog.json
           cd gh_out && git init -q && git checkout -q -b $B && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "poly haven assets" --allow-empty
           git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/$B
