@@ -1,0 +1,60 @@
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.10 | Syncing p.1574
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.10 | Syncing p.1575
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.10 | Syncing p.1576
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.10 | Syncing p.1577
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.10 | Syncing p.1578
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.10 | Syncing p.1579
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.10 | Syncing t.005
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:00.15 | Rendering 1 / 8 samples
+Fra:778 Mem:248.37M (Peak 322.25M) | Time:00:06.84 | Rendering 8 / 8 samples
+Fra:778 Mem:246.82M (Peak 322.25M) | Time:00:07.93 | Compositing
+Fra:778 Mem:246.82M (Peak 322.25M) | Time:00:07.93 | Compositing | Determining resolution
+Fra:778 Mem:246.82M (Peak 322.25M) | Time:00:07.93 | Compositing | Initializing execution
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 1-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 2-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 3-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 4-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 5-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 6-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 7-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 8-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 9-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.94 | Compositing | Tile 10-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 11-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 12-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 13-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 14-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 15-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 16-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 17-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 18-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 19-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 20-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 21-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 22-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 23-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.95 | Compositing | Tile 24-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 25-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 26-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 27-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 28-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 29-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 30-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 31-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 32-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 33-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 34-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 35-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 36-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 37-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 38-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 39-40
+Fra:778 Mem:278.53M (Peak 322.25M) | Time:00:07.96 | Compositing | Tile 40-40
+Fra:778 Mem:278.47M (Peak 322.25M) | Time:00:07.96 | Compositing | De-initializing execution
+Saved: '/home/claude/ajff/frames/S09/f00778.png'
+Time: 00:08.25 (Saving: 00:00.28)
+
+FRAME 1 300.4
+SHOT_DONE 9
+
+Blender quit
