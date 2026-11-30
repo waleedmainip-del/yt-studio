@@ -1,0 +1,80 @@
+22:54:01 | INFO: Blender create Mesh node Cylinder.463
+22:54:01 | INFO: Blender create Mesh node Cylinder.062
+22:54:01 | INFO: Blender create Mesh node Cylinder.063
+22:54:01 | INFO: Blender create Mesh node Cylinder.064
+22:54:01 | INFO: Blender create Mesh node Cylinder.065
+22:54:01 | INFO: Blender create Mesh node Cylinder.066
+22:54:01 | INFO: Blender create Mesh node Cylinder.067
+22:54:01 | INFO: Blender create Mesh node Cube.003
+22:54:01 | INFO: Blender create Mesh node Cylinder.075
+22:54:01 | INFO: Blender create Mesh node Cylinder.051
+22:54:01 | INFO: Blender create Mesh node Cylinder.076
+22:54:01 | INFO: Blender create Mesh node BezierCurve.008
+22:54:01 | INFO: Blender create Mesh node Cylinder.061
+22:54:01 | INFO: Blender create Mesh node Cylinder.058
+22:54:01 | INFO: Blender create Mesh node Cylinder.055
+22:54:01 | INFO: Blender create Mesh node Cylinder.077
+22:54:01 | INFO: Blender create Mesh node Cylinder.057
+22:54:01 | INFO: Blender create Mesh node Cylinder.056
+22:54:01 | INFO: Blender create Mesh node Cylinder.059
+22:54:01 | INFO: Blender create Mesh node Cylinder.060
+22:54:01 | INFO: Blender create Mesh node BezierCurve.007
+22:54:01 | INFO: Blender create Mesh node Cube.002
+22:54:01 | INFO: Blender create Mesh node Cylinder.019
+22:54:01 | INFO: Blender create Mesh node Cylinder.022
+22:54:01 | INFO: Blender create Mesh node Cylinder.027
+22:54:01 | INFO: Blender create Mesh node Cylinder.021
+22:54:01 | INFO: Blender create Mesh node Cylinder.018
+22:54:01 | INFO: Blender create Mesh node Cylinder.023
+22:54:01 | INFO: Blender create Mesh node Cylinder.030
+22:54:01 | INFO: Blender create Mesh node Cylinder.025
+22:54:01 | INFO: Blender create Mesh node Cylinder.024
+22:54:01 | INFO: Blender create Mesh node Cylinder.026
+22:54:01 | INFO: Blender create Mesh node Cylinder.031
+22:54:01 | INFO: Blender create Mesh node Cylinder.029
+22:54:01 | INFO: Blender create Mesh node Cylinder.038
+22:54:01 | INFO: Blender create Mesh node Cylinder.039
+22:54:01 | INFO: Blender create Mesh node Cylinder.040
+22:54:01 | INFO: Blender create Mesh node Cylinder.041
+22:54:01 | INFO: Blender create Mesh node Cylinder.042
+22:54:01 | INFO: Blender create Mesh node Cylinder.043
+22:54:01 | INFO: Blender create Mesh node Cylinder.044
+22:54:01 | INFO: Blender create Mesh node Cylinder.045
+22:54:01 | INFO: Blender create Mesh node Cylinder.046
+22:54:01 | INFO: Blender create Mesh node Cube.001
+22:54:01 | INFO: Blender create Mesh node Cylinder.002
+22:54:01 | INFO: Blender create Mesh node Cylinder.006
+22:54:02 | INFO: Blender create Mesh node Cylinder.003
+22:54:02 | INFO: Blender create Mesh node Cylinder.009
+22:54:02 | INFO: Blender create Mesh node Cylinder.007
+22:54:02 | INFO: Blender create Mesh node Cylinder.010
+22:54:02 | INFO: Blender create Mesh node BezierCurve.002
+22:54:02 | INFO: Blender create Mesh node Cylinder.004
+22:54:02 | INFO: Blender create Mesh node Cylinder.033
+22:54:02 | INFO: Blender create Mesh node Cylinder.015
+22:54:02 | INFO: Blender create Mesh node Cylinder.011
+22:54:02 | INFO: Blender create Mesh node Cylinder.012
+22:54:02 | INFO: Blender create Mesh node Cylinder.013
+22:54:02 | INFO: Blender create Mesh node Cylinder.016
+22:54:02 | INFO: Blender create Mesh node Cylinder.017
+22:54:02 | INFO: Blender create Mesh node BezierCurve.001
+22:54:02 | INFO: Blender create Mesh node Cylinder.005
+22:54:02 | INFO: glTF import finished in 1.04s
+BUILD 6.9s objects 1419
+00:07.492  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:07.827  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+03:52.866  render           | Saved: '/tmp/frames/ST3/f00371.png'
+FRAME 371 225.2s
+07:37.350  render           | Saved: '/tmp/frames/ST3/f00372.png'
+FRAME 372 224.4s
+11:21.609  render           | Saved: '/tmp/frames/ST3/f00373.png'
+FRAME 373 224.2s
+15:06.683  render           | Saved: '/tmp/frames/ST3/f00374.png'
+FRAME 374 225.0s
+18:51.834  render           | Saved: '/tmp/frames/ST3/f00375.png'
+FRAME 375 225.1s
+22:37.321  render           | Saved: '/tmp/frames/ST3/f00376.png'
+FRAME 376 225.4s
+26:22.475  render           | Saved: '/tmp/frames/ST3/f00377.png'
+FRAME 377 225.1s
+DONE 1581.8s

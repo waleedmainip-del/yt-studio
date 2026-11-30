@@ -1,0 +1,80 @@
+22:08:39 | INFO: Blender create Mesh node Circle.004
+22:08:39 | INFO: Blender create Mesh node Circle.005
+22:08:40 | INFO: glTF import finished in 0.22s
+22:08:40 | INFO: Data are loaded, start creating Blender stuff
+22:08:40 | INFO: Blender create Mesh node brass_vase_03
+22:08:40 | INFO: glTF import finished in 0.10s
+22:08:40 | INFO: Data are loaded, start creating Blender stuff
+22:08:40 | INFO: Blender create Mesh node Cube.001
+22:08:40 | INFO: glTF import finished in 0.10s
+22:08:40 | INFO: Data are loaded, start creating Blender stuff
+22:08:40 | INFO: Blender create Mesh node Cube.001
+22:08:40 | INFO: glTF import finished in 0.10s
+22:08:40 | INFO: Data are loaded, start creating Blender stuff
+22:08:40 | INFO: Blender create Mesh node Plane.005
+22:08:40 | INFO: Blender create Mesh node Plane.006
+22:08:40 | INFO: glTF import finished in 0.11s
+22:08:40 | INFO: Data are loaded, start creating Blender stuff
+22:08:40 | INFO: Blender create Mesh node Cube.004
+22:08:40 | INFO: Blender create Mesh node Cube.049
+22:08:41 | INFO: Blender create Mesh node Cube.050
+22:08:41 | INFO: Blender create Mesh node Cube.051
+22:08:41 | INFO: Blender create Mesh node Cube.052
+22:08:41 | INFO: Blender create Mesh node Cube.053
+22:08:41 | INFO: Blender create Mesh node Cube.054
+22:08:41 | INFO: Blender create Mesh node Cube.055
+22:08:41 | INFO: Blender create Mesh node Cube.056
+22:08:41 | INFO: Blender create Mesh node Cube.057
+22:08:41 | INFO: Blender create Mesh node Cube.058
+22:08:41 | INFO: Blender create Mesh node Cube.059
+22:08:41 | INFO: Blender create Mesh node Cube.060
+22:08:41 | INFO: Blender create Mesh node Cube.061
+22:08:41 | INFO: Blender create Mesh node Cube.062
+22:08:41 | INFO: Blender create Mesh node Cube.063
+22:08:41 | INFO: Blender create Mesh node Cube.064
+22:08:41 | INFO: Blender create Mesh node Cube.065
+22:08:41 | INFO: Blender create Mesh node Cube.066
+22:08:41 | INFO: Blender create Mesh node Cube.067
+22:08:41 | INFO: glTF import finished in 0.41s
+22:08:41 | INFO: Data are loaded, start creating Blender stuff
+22:08:41 | INFO: Blender create Mesh node Plane.004
+22:08:41 | INFO: Blender create Mesh node Plane.005
+22:08:41 | INFO: glTF import finished in 0.11s
+22:08:42 | INFO: Data are loaded, start creating Blender stuff
+22:08:42 | INFO: Blender create Mesh node Cube.009
+22:08:42 | INFO: glTF import finished in 0.11s
+22:08:42 | INFO: Data are loaded, start creating Blender stuff
+22:08:42 | INFO: Blender create Mesh node Cube.003
+22:08:42 | INFO: glTF import finished in 0.11s
+22:08:42 | INFO: Data are loaded, start creating Blender stuff
+22:08:42 | INFO: Blender create Mesh node Plane.002
+22:08:42 | INFO: Blender create Mesh node Plane.001
+22:08:42 | INFO: glTF import finished in 0.17s
+22:08:42 | INFO: Data are loaded, start creating Blender stuff
+22:08:42 | INFO: Blender create Mesh node minutes.001
+22:08:42 | INFO: Blender create Mesh node hub.001
+22:08:42 | INFO: Blender create Mesh node hours.001
+22:08:42 | INFO: Blender create Mesh node frame.001
+22:08:42 | INFO: glTF import finished in 0.12s
+BUILD 10.5s objects 1645
+00:11.180  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:11.559  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+03:24.770  render           | Saved: '/tmp/frames/SMIR/f01671.png'
+FRAME 1671 193.4s
+06:36.074  render           | Saved: '/tmp/frames/SMIR/f01672.png'
+FRAME 1672 191.2s
+09:49.139  render           | Saved: '/tmp/frames/SMIR/f01673.png'
+FRAME 1673 193.0s
+13:01.680  render           | Saved: '/tmp/frames/SMIR/f01674.png'
+FRAME 1674 192.5s
+16:14.323  render           | Saved: '/tmp/frames/SMIR/f01675.png'
+FRAME 1675 192.6s
+19:25.978  render           | Saved: '/tmp/frames/SMIR/f01676.png'
+FRAME 1676 191.6s
+22:37.987  render           | Saved: '/tmp/frames/SMIR/f01677.png'
+FRAME 1677 191.9s
+25:50.822  render           | Saved: '/tmp/frames/SMIR/f01678.png'
+FRAME 1678 192.8s
+29:03.622  render           | Saved: '/tmp/frames/SMIR/f01679.png'
+FRAME 1679 192.7s
+DONE 1743.0s
