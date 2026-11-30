@@ -1,0 +1,22 @@
+18:11:51 | INFO: Data are loaded, start creating Blender stuff
+18:11:51 | INFO: Blender create Mesh node modelShape.005
+18:11:51 | INFO: Blender create Mesh node modelShape.002
+18:11:51 | INFO: Blender create Mesh node modelShape
+18:11:51 | INFO: Blender create Mesh node medium.001
+18:11:51 | INFO: Blender create Mesh node modelShape.003
+18:11:51 | INFO: Blender create Mesh node mesh1-geometry.003
+18:11:51 | INFO: glTF import finished in 0.13s
+18:11:51 | INFO: Data are loaded, start creating Blender stuff
+18:11:51 | INFO: Blender create Mesh node dead_tree
+18:11:51 | INFO: glTF import finished in 0.22s
+BUILD 1.0s objects 822
+00:01.453  cycles           | WARNING CUEW initialization failed: Error opening the library
+Traceback (most recent call last):
+  File "/home/runner/work/yt-studio/yt-studio/ep3/render.py", line 81, in <module>
+    S.frame(ctx, t)
+    ~~~~~~~^^^^^^^^
+  File "/home/runner/work/yt-studio/yt-studio/ep3/shots.py", line 131, in frame
+    f = face_w(c); u = ease(t / 4.95)
+  File "/home/runner/work/yt-studio/yt-studio/ep3/shots.py", line 42, in face_w
+    from shots_old import eyes_w
+ModuleNotFoundError: No module named 'shots_old'
