@@ -149,6 +149,18 @@ def stand(c, t, arms=True, breath=.22, amp=1.0, seed=0, sway=1.0):
     return sp
 
 
+def alive(sp, t, seed=0, k=1.0, fear=0.0):
+    """small living motion on top of any pose: head/neck drift, shoulder settle, and (with fear) a fine tremble in the hands"""
+    def add(b, *ops): sp[b] = sp.get(b, []) + list(ops)
+    add('neck_01', ('rz', 2.2 * k * noise1(t, seed + 31, .45)), ('rx', 1.6 * k * noise1(t, seed + 32, .38)))
+    add('head', ('rz', 2.8 * k * noise1(t, seed + 33, .55)), ('rx', 2.0 * k * noise1(t, seed + 34, .5)), ('ry', 1.5 * k * noise1(t, seed + 35, .4)))
+    for sd, sg in (('l', 1), ('r', -1)):
+        add('clavicle_' + sd, ('rx', 1.2 * k * noise1(t, seed + 40 + sg, .3)))
+        if fear > 0:
+            add('hand_' + sd, ('rx', 1.6 * fear * noise1(t, seed + 50 + sg, 7.0)), ('rz', 1.2 * fear * noise1(t, seed + 52 + sg, 8.5)))
+    return sp
+
+
 def plant_feet(c, sp, stance=.12, back=0.0, yaw=0.0, pelvis_move=(0, 0, 0), knee_bend=0.0):
     """keep both feet planted at their rest spot (optionally offset) while the pelvis moves"""
     h = c.h
@@ -299,35 +311,41 @@ def mara(name, M, subsurf=1, strands=True):
     return c
 
 
-def _arm_stretch(c, k_arm=1.45, k_fing=1.9, k_neck=1.5):
-    """post-skin hook: lengthen arms (along shoulder->wrist), fingers (along knuckle->tip) and neck. Works for straight limbs."""
-    h = c.h; b = h.b; bx = b.bidx
+def _arm_stretch(c, k_arm=1.45, k_fing=1.9, k_neck=1.5, k_head=1.0, k_hw=1.0):
+    """post-skin hook: lengthen arms (along shoulder->wrist), fingers (along knuckle->tip), neck; optionally a longer, narrower skull.
+    Applied to the body and to every proxy (eyes, teeth...) using each mesh's own bone weights."""
+    h = c.h; b = h.b
     names = b.bones
-    def wsum(pred):
-        idx = [i for i, n in enumerate(names) if pred(n)]
-        return b.W[:, idx].sum(1)
-    side_w = {}
+    def cols(pred): return [i for i, n in enumerate(names) if pred(n)]
+    side_c = {}
     for sd in 'lr':
-        arm = wsum(lambda n, sd=sd: n.endswith('_' + sd) and any(n.startswith(p) for p in ('upperarm', 'lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')))
-        fing = wsum(lambda n, sd=sd: n.endswith('_' + sd) and any(n.startswith(p) for p in ('index', 'middle', 'ring', 'pinky')))
-        side_w[sd] = (arm, fing)
-    neckw = wsum(lambda n: n.startswith('neck') or n == 'head')
-    def post(hh, Vp):
+        arm = cols(lambda n, sd=sd: n.endswith('_' + sd) and any(n.startswith(p) for p in ('upperarm', 'lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')))
+        fing = cols(lambda n, sd=sd: n.endswith('_' + sd) and any(n.startswith(p) for p in ('index', 'middle', 'ring', 'pinky')))
+        side_c[sd] = (arm, fing)
+    neck_c = cols(lambda n: n.startswith('neck') or n == 'head'); head_c = cols(lambda n: n == 'head')
+    def post(hh, Vp, W=None):
+        W = hh.b.W if W is None else W
         V = Vp.copy()
         for sd in 'lr':
-            arm, fing = side_w[sd]
-            S = hh.bone_pos('upperarm_' + sd); Wr = hh.bone_pos('hand_' + sd)
-            d = Wr - S; L = np.linalg.norm(d); d /= max(L, 1e-6)
-            x = np.clip(((Vp - S) @ d), 0, None)
+            ac, fc = side_c[sd]; arm = W[:, ac].sum(1); fing = W[:, fc].sum(1)
+            S0 = hh.bone_pos('upperarm_' + sd); Wr = hh.bone_pos('hand_' + sd)
+            d = Wr - S0; L = np.linalg.norm(d); d /= max(L, 1e-6)
+            x = np.clip(((Vp - S0) @ d), 0, None)
             V += ((k_arm - 1) * x * arm)[:, None] * d[None, :]
             K = hh.bone_pos('middle_01_' + sd); Tp = hh.bone_pos('middle_03_' + sd, tail=True)
             df = Tp - K; df /= max(np.linalg.norm(df), 1e-6)
             xf = np.clip(((Vp - K) @ df), 0, None)
-            V += ((k_fing - 1) * xf * fing)[:, None] * df[None, :] + ((k_arm - 1) * L * fing)[:, None] * 0
+            V += ((k_fing - 1) * xf * fing)[:, None] * df[None, :]
         N0 = hh.bone_pos('neck_01'); H0 = hh.bone_pos('head')
         dn = H0 - N0; ln = np.linalg.norm(dn); dn /= max(ln, 1e-6)
         xn = np.clip(((Vp - N0) @ dn) / max(ln, 1e-6), 0, 1)
+        neckw = W[:, neck_c].sum(1)
         V += ((k_neck - 1) * ln * xn * np.clip(neckw * 4, 0, 1))[:, None] * dn[None, :]
+        if k_head != 1.0 or k_hw != 1.0:
+            hw = np.clip(W[:, head_c].sum(1) * 1.5, 0, 1)
+            rel = Vp - H0; along = np.clip(rel @ dn, 0, None)
+            lat = rel - np.outer(rel @ dn, dn)
+            V += (hw * along * (k_head - 1))[:, None] * dn[None, :] + hw[:, None] * lat * (k_hw - 1)
         return V
     h.post = post
 
@@ -336,28 +354,147 @@ def pale_thing(name, M, subsurf=1):
     """the creature: too tall, grey skin over bone, arms past the knees, long fingers, no eyes (sealed lids)"""
     tints = dict(skin=dict(s=.06, v=.3, mul=(.78, .9, 1.0)), brows=dict(v=0))
     c = Char(name, M, gender=1.0, age=.9, muscle=0.0, weight=0.0, height=1.0, prop=1.0, outfit=None, shoes=None, hairstyle=None,
-             tints=tints, subsurf=subsurf, skin_tex=A('skins', 'old_caucasian_male', 'old_lightskinned_male_diffuse.png'), face=False, skin_rough=.75)
-    _arm_stretch(c)
+             tints=tints, subsurf=subsurf, skin_tex=A('skins', 'old_caucasian_male', 'old_lightskinned_male_diffuse.png'), face=True, skin_rough=.75)
+    _arm_stretch(c, k_head=1.26, k_hw=.86)
     c.creature = True
+    thing_skin(c)
+    # no eyes: the eyeballs become two black voids; no brows, no lashes; old yellowed teeth
+    void = mat('thing_void', '#000000', 1.0, spec=0.0)
+    teeth = mat('thing_teeth', '#6E6450', .45)
+    for p, o in zip(c.h.proxies, c.h.objs[1:]):
+        if p['kind'] in ('brows', 'lashes'): o.hide_render = True; o.hide_viewport = True
+        elif p['kind'] == 'eyes':
+            for i in range(len(o.data.materials)): o.data.materials[i] = void
+        elif p['kind'] == 'teeth':
+            for i in range(len(o.data.materials)): o.data.materials[i] = teeth
     return c
 
 
+def thing_skin(c):
+    """realistic creature skin: sick grey-violet mottling, dark veins, stretched wrinkles, bony lumps, a thin wet film"""
+    import mh
+    key = 'thing_skin'
+    m = bpy.data.materials.get(key)
+    if m is None:
+        m = bpy.data.materials.new(key); nt = m.node_tree; N = nt.nodes; L = nt.links
+        bs = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+        def node(t, **kw):
+            n = N.new(t)
+            for k, v in kw.items():
+                if k.startswith('i_'): n.inputs[k[2:].replace('_', ' ')].default_value = v
+                else: setattr(n, k, v)
+            return n
+        def math_(op, a, b=None, clamp=False):
+            n = node('ShaderNodeMath', operation=op, use_clamp=clamp)
+            for i, v in enumerate((a, b)):
+                if v is None: continue
+                if isinstance(v, (int, float)): n.inputs[i].default_value = v
+                else: L.new(v, n.inputs[i])
+            return n.outputs[0]
+        def mix(fac, a, b, blend='MIX'):
+            n = node('ShaderNodeMix', data_type='RGBA', blend_type=blend)
+            ids = {x.identifier: x for x in n.inputs}
+            if isinstance(fac, (int, float)): ids['Factor_Float'].default_value = fac
+            else: L.new(fac, ids['Factor_Float'])
+            for sl, v in (('A_Color', a), ('B_Color', b)):
+                if isinstance(v, tuple): ids[sl].default_value = v + (1,) if len(v) == 3 else v
+                else: L.new(v, ids[sl])
+            return next(o for o in n.outputs if o.identifier == 'Result_Color')
+        tc = node('ShaderNodeTexCoord'); uv = tc.outputs['UV']
+        hh = c.h; sh = hh.shift
+        sep = node('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sep.inputs['Vector'])
+        img = node('ShaderNodeTexImage'); img.image = mh._img(A('skins', 'old_caucasian_male', 'old_lightskinned_male_diffuse.png')); L.new(uv, img.inputs['Vector'])
+        hsv = node('ShaderNodeHueSaturation', i_Saturation=.12, i_Value=.9); L.new(img.outputs['Color'], hsv.inputs['Color'])
+        base = mix(1.0, hsv.outputs['Color'], (.6, .58, .53), 'MULTIPLY')
+        # large mottling: bruise-violet and jaundiced patches
+        n1 = node('ShaderNodeTexNoise', i_Scale=14.0, i_Detail=8.0, i_Roughness=.62); L.new(uv, n1.inputs['Vector'])
+        n2 = node('ShaderNodeTexNoise', i_Scale=34.0, i_Detail=6.0, i_Roughness=.55); L.new(uv, n2.inputs['Vector'])
+        bruise = math_('POWER', math_('MULTIPLY', math_('SUBTRACT', n1.outputs['Fac'], .42), 2.6, True), 1.4)
+        jaund = math_('MULTIPLY', math_('SUBTRACT', n2.outputs['Fac'], .55), 3.0, True)
+        col = mix(math_('MULTIPLY', bruise, .6), base, (.32, .26, .31))
+        col = mix(math_('MULTIPLY', jaund, .25), col, (.55, .52, .4))
+        # veins: distorted voronoi edges
+        vdist = node('ShaderNodeTexNoise', i_Scale=9.0, i_Detail=4.0); L.new(uv, vdist.inputs['Vector'])
+        vec = node('ShaderNodeVectorMath', operation='MULTIPLY_ADD'); L.new(vdist.outputs['Color'], vec.inputs[0]); vec.inputs[1].default_value = (.035, .035, .035); L.new(uv, vec.inputs[2])
+        vo = node('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE', i_Scale=42.0); L.new(vec.outputs[0], vo.inputs['Vector'])
+        vein = math_('SUBTRACT', 1.0, math_('DIVIDE', vo.outputs['Distance'], .022), True)
+        vmask = math_('MULTIPLY', vein, math_('MULTIPLY', math_('SUBTRACT', n2.outputs['Fac'], .35), 2.2, True))
+        col = mix(math_('MULTIPLY', vmask, .7), col, (.17, .13, .24))
+        # grime: dark cavities (AO) and filthy feet / shins
+        ao = node('ShaderNodeAmbientOcclusion', samples=8, inside=False); ao.inputs['Distance'].default_value = .06
+        col = mix(.75, col, ao.outputs['Color'], 'MULTIPLY')
+        dz = node('ShaderNodeMapRange', interpolation_type='LINEAR', clamp=True); L.new(sep.outputs['Z'], dz.inputs['Value'])
+        dz.inputs['From Min'].default_value = .6; dz.inputs['From Max'].default_value = .04; dz.inputs['To Min'].default_value = 0; dz.inputs['To Max'].default_value = 1
+        col = mix(math_('MULTIPLY', dz.outputs['Result'], math_('ADD', .45, math_('MULTIPLY', n2.outputs['Fac'], .5))), col, (.09, .075, .06))
+        L.new(col, bs.inputs['Base Color'])
+        # ribs: bands across the front of the chest (object space = the character's own space)
+        hh = c.h; sh = hh.shift
+        z0 = float(hh.bone_pos('spine_01')[2] + sh[2]) + .05; z1 = float(hh.bone_pos('spine_03')[2] + sh[2]) + .1; yf = float(hh.bone_pos('spine_02')[1] + sh[1])
+        zr = node('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); L.new(sep.outputs['Z'], zr.inputs['Value'])
+        zr.inputs['From Min'].default_value = z0; zr.inputs['From Max'].default_value = z0 + .08; zr.inputs['To Min'].default_value = 0; zr.inputs['To Max'].default_value = 1
+        zr2 = node('ShaderNodeMapRange', interpolation_type='LINEAR', clamp=True); L.new(sep.outputs['Z'], zr2.inputs['Value'])
+        zr2.inputs['From Min'].default_value = z1; zr2.inputs['From Max'].default_value = z1 - .1; zr2.inputs['To Min'].default_value = 0; zr2.inputs['To Max'].default_value = 1
+        yr = node('ShaderNodeMapRange', interpolation_type='LINEAR', clamp=True); L.new(sep.outputs['Y'], yr.inputs['Value'])
+        yr.inputs['From Min'].default_value = yf + .02; yr.inputs['From Max'].default_value = yf - .06; yr.inputs['To Min'].default_value = 0; yr.inputs['To Max'].default_value = 1
+        xr = node('ShaderNodeMapRange', interpolation_type='LINEAR', clamp=True); L.new(math_('ABSOLUTE', math_('SUBTRACT', sep.outputs['X'], float(sh[0]))), xr.inputs['Value'])
+        xr.inputs['From Min'].default_value = .15; xr.inputs['From Max'].default_value = .07; xr.inputs['To Min'].default_value = 0; xr.inputs['To Max'].default_value = 1
+        rmask = math_('MULTIPLY', math_('MULTIPLY', math_('MULTIPLY', zr.outputs['Result'], zr2.outputs['Result']), yr.outputs['Result']), xr.outputs['Result'])
+        rw = node('ShaderNodeTexWave', wave_type='BANDS', bands_direction='Z', i_Scale=9.0, i_Distortion=.6, i_Detail=0.0); L.new(tc.outputs['Object'], rw.inputs['Vector'])
+        ribs = math_('MULTIPLY', rw.outputs['Fac'], math_('MULTIPLY', rmask, 3.0))
+        # height: stretched wrinkles + lumps + raised veins + pores
+        wv = node('ShaderNodeTexWave', wave_type='BANDS', bands_direction='Y', i_Scale=150.0, i_Distortion=10.0, i_Detail=4.0, i_Detail_Scale=2.0); L.new(uv, wv.inputs['Vector'])
+        po = node('ShaderNodeTexVoronoi', i_Scale=700.0); L.new(uv, po.inputs['Vector'])
+        h = math_('ADD', math_('MULTIPLY', wv.outputs['Fac'], .18), math_('MULTIPLY', n1.outputs['Fac'], .25))
+        h = math_('ADD', h, math_('MULTIPLY', vmask, .6)); h = math_('ADD', h, math_('MULTIPLY', po.outputs['Distance'], .12))
+        h = math_('ADD', h, ribs)
+        bp = node('ShaderNodeBump', i_Strength=.4, i_Distance=.004); L.new(h, bp.inputs['Height']); L.new(bp.outputs['Normal'], bs.inputs['Normal'])
+        # roughness: dry skin with wet slick patches
+        rr = node('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = .42; rr.inputs['To Max'].default_value = .72
+        L.new(n2.outputs['Fac'], rr.inputs['Value']); L.new(rr.outputs['Result'], bs.inputs['Roughness'])
+        bs.inputs['Specular IOR Level'].default_value = .38
+        bs.inputs['Coat Weight'].default_value = .08; bs.inputs['Coat Roughness'].default_value = .3
+        bs.inputs['Subsurface Weight'].default_value = .08; bs.inputs['Subsurface Radius'].default_value = (.7, .3, .3); bs.inputs['Subsurface Scale'].default_value = .008
+    o = c.h.body_obj
+    for i in range(len(o.data.materials)): o.data.materials[i] = m
+
+
 def ex_thing(t, mouth=0.0):
-    return {'eye-left-closure': 1.0, 'eye-right-closure': 1.0, 'mouth-open': mouth, 'mouth-retraction': .5 * mouth,
-            'eyebrows-left-down': .2, 'eyebrows-right-down': .2, 'nose-compression': .3}
+    m = max(mouth, .34 + .06 * math.sin(t * 1.3))
+    return {'eye-left-closure': 0.0, 'eye-right-closure': 0.0, 'eye-left-opened-up': .8, 'eye-right-opened-up': .8,
+            'mouth-open': m, 'mouth-retraction': .9 * m, 'mouth-upward-retraction': .7 * m, 'mouth-depression-retraction': .5 * m,
+            'eyebrows-left-down': .5, 'eyebrows-right-down': .5, 'nose-compression': .6, 'neck-platysma': .8, 'nose-left-dilatation': .5, 'nose-right-dilatation': .5}
+
+
+def twitch(t, seed=0, rate=.55):
+    """sudden unnatural head snaps: snap in ~0.07 s, hold, then ease back"""
+    import random
+    y = p = r = 0.0
+    for k in range(int(t * rate) - 2, int(t * rate) + 1):
+        rnd = random.Random(seed * 7919 + k * 104729)
+        te = (k + rnd.uniform(.1, .7)) / rate; d = t - te
+        if d < 0: continue
+        hold = rnd.uniform(.25, .7); a = 1.0 if d > .07 else d / .07
+        if d > hold: a = max(0.0, 1 - (d - hold) / .5); a = a * a * (3 - 2 * a)
+        y += a * rnd.uniform(-14, 14); p += a * rnd.uniform(-8, 10); r += a * rnd.choice((-1, 1)) * rnd.uniform(8, 22)
+    return y, p, r
 
 
 def thing_pose(c, t, hunch=1.0, point=0.0, side='r', target=None, seed=0):
     """hunched, arms hanging straight; optional slow point with one long finger"""
     sp = {}
-    breathe(sp, t, .05, .5, seed)
+    breathe(sp, t, .2, 1.8, seed)
     sp['spine_01'] = [('rx', 8 * hunch)]; sp['spine_02'] = [('rx', 10 * hunch)]; sp['spine_03'] = [('rx', 6 * hunch)]
     sp['neck_01'] = [('rx', -12 * hunch)]
+    ty, tp, tr = twitch(t, seed)
+    sp['head'] = [('rz', ty), ('rx', tp), ('ry', tr)]
     for sd, sg in (('l', 1), ('r', -1)):
-        sp['upperarm_' + sd] = [('aim', (sg * .12, -.05, -1))]; sp['lowerarm_' + sd] = [('aim', (sg * .1, -.04, -1))]
-        sp['hand_' + sd] = [('aim', (sg * .08, -.02, -1))]
-        for f in ('index', 'middle', 'ring', 'pinky'):
-            for k in (1, 2, 3): sp['%s_%02d_%s' % (f, k, sd)] = [('curl', 6 + 3 * k)]
+        sw = 1.5 * noise1(t, seed + (3 if sd == 'l' else 7), .35)
+        sp['clavicle_' + sd] = [('rx', 3 * noise1(t, seed + 11 + sg, .5))]
+        sp['upperarm_' + sd] = [('aim', (sg * .12 + .02 * sw, -.05 + .03 * sw, -1))]; sp['lowerarm_' + sd] = [('aim', (sg * .1, -.04 + .04 * sw, -1))]
+        sp['hand_' + sd] = [('aim', (sg * .08, -.02 + .1 * noise1(t, seed + 5 + sg, .6), -1))]
+        for fi, f in enumerate(('index', 'middle', 'ring', 'pinky')):
+            cw = 18 * noise1(t, seed + 20 + fi * 3 + (0 if sd == 'l' else 40), .8)
+            for k in (1, 2, 3): sp['%s_%02d_%s' % (f, k, sd)] = [('curl', 8 + 4 * k + cw * (.6 + .3 * k))]
     if point > 0 and target is not None:
         h = c.h; h.pose(sp); sg = -1 if side == 'r' else 1
         sh = h.bone_pos('upperarm_' + side); d = np.asarray(target, float) - sh; d /= np.linalg.norm(d)

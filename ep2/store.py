@@ -17,26 +17,76 @@ def em(name, col, s):
 def build():
     M = town.OBJ['shop_M']; OBJ['M'] = M
     rr = random.Random(9)
-    shelf = mat('gondola', '#C9C6BE', .45, metal=.3)
-    goods = [mat('sg%d' % i, c, .6, kind='fabric', sc=4) for i, c in enumerate(('#6E2A22', '#8A7A4A', '#2E4560', '#9A948A', '#34502A', '#4E3048', '#7A4A24', '#24403E'))]
+    import props
+    # clear the town model's placeholder shelves/boxes inside the store
+    inv = M.inverted()
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or not o.active_material: continue
+        n = o.active_material.name
+        if (n.startswith('g') and n[1:].isdigit()) or n.startswith('shelf'):
+            p = inv @ o.matrix_world.translation
+            if abs(p.x) < 4.6 and abs(p.y) < 3.6: bpy.data.objects.remove(o, do_unlink=True)
+    # two aisles of real steel shelving, stocked with real products
+    units = []
     for gx in (-2.6, -.7):
-        rbox((.08, 3.6, 1.75), shelf, M @ T(gx, .2, .875), bevel=0)                    # spine
-        rbox((.9, 3.6, .12), shelf, M @ T(gx, .2, .06), bevel=0)
-        for lvl in range(4):
-            z = .35 + lvl * .42
-            rbox((.9, 3.6, .03), shelf, M @ T(gx, .2, z), bevel=0)
-            for sd in (-1, 1):
-                y = -1.5
-                while y < 1.9:
-                    bw = rr.uniform(.1, .22); bh = rr.uniform(.14, .3)
-                    rbox((rr.uniform(.18, .3), bw, bh), goods[rr.randrange(8)], M @ T(gx + sd * .24, y + bw / 2, z + .02 + bh / 2), bevel=.006)
-                    y += bw + .02
-        rbox((.9, .06, 1.9), em('endcap_%d' % int(gx * 10), '#E0D8C8', .0), M @ T(gx, 2.03, .95), bevel=0)
+        for sd in (-1, 1):
+            for k in range(6):
+                y = -1.3 + .6 * k
+                e = props.place('steel_frame_shelves_02', M @ T(gx + sd * .255, y, .1) @ Rz(90 if sd > 0 else -90))
+                units.append((gx + sd * .255, y, sd))
+    # back wall: wide shelving
+    for bx in (-2.6, .2, 3.0):
+        props.place('steel_frame_shelves_03', M @ T(bx, 3.0, .1) @ Rz(180)); units.append((bx, 3.0, 'back'))
+    bpy.context.view_layer.update()
+    lv = []
+    w0 = M @ Vector((-2.6 - .255, -1.3, 0)); zt = 2.5
+    while True:
+        z = props.drop_z(w0.x, w0.y, zt)
+        if z is None or z < .2: break
+        lv.append(z); zt = z - .06
+    OBJ['levels'] = lv
+    PARTS = [('long_life_food', 'long_life_food_beans', .095), ('long_life_food', 'long_life_food_tomatoes', .115), ('long_life_food', 'long_life_food_milk', .105),
+             ('multi_cleaner_bottle', None, .1), ('all_purpose_cleaner', None, .17), ('bleach_bottle', None, .1), ('plastic_bottle_gallon', None, .18),
+             ('wine_bottles_01', 'wine_bottles_01_bordeaux', .08), ('wine_bottles_01', 'wine_bottles_01_alsace', .08), ('can_rusted', None, .125)]
+    def stock(cx, cy, facing, width, depth_rows=2):
+        """fill every level of one shelving unit; facing = unit vector the products face (towards the aisle)"""
+        fx, fy = facing; px, py = -fy, fx
+        for zi, z in enumerate(lv if facing != (0, -1) else lv_b):
+            if rr.random() < .08: continue
+            name, part, step = PARTS[rr.randrange(len(PARTS))]
+            n = int((width - .04) / step)
+            for r_ in range(depth_rows):
+                for i in range(n):
+                    if rr.random() < .06: continue
+                    off = -width / 2 + step / 2 + .02 + i * step
+                    x = cx + px * off + fx * (.12 - .13 * r_); y = cy + py * off + fy * (.12 - .13 * r_)
+                    Mw = M @ T(x, y, z + .002) @ Rz(math.degrees(math.atan2(fy, fx)) + 90 + rr.uniform(-6, 6))
+                    if part: props.place_part(name, part, Mw)
+                    else: props.place(name, Mw)
+    lv_b = []
+    wb = M @ Vector((.2, 2.95, 0)); zt = 2.6
+    while True:
+        z = props.drop_z(wb.x, wb.y, zt)
+        if z is None or z < .2: break
+        lv_b.append(z); zt = z - .06
+    for cx, cy, sd in units:
+        if sd == 'back': stock(cx, cy, (0, -1), 2.2)
+        else: stock(cx, cy, (sd, 0), .56)
+    # odds and ends
+    props.place('wetfloorsign_01', M @ T(-1.65, 1.6, .1) @ Rz(25))
+    props.place('korean_fire_extinguisher_01', M @ T(-4.25, -3.1, .1) @ Rz(80))
+    for k, (bx, by) in enumerate(((3.6, 2.2), (3.6, 1.7), (3.9, 2.0))):
+        props.place('cardboard_box_01', M @ T(bx, by, .1 + (.34 if k == 2 else 0)) @ Rz(rr.uniform(-15, 15)))
+    props.place('plastic_crate_02', M @ T(3.1, 1.5, .1) @ Rz(10))
+    props.place('metal_jerrycan', M @ T(3.2, 2.4, .1) @ Rz(-30))
     # front counter (Eli stands between it and the window, facing into the store)
     wood = mat('counter_top', '#3A2A1E', .35, kind='wood', sc=2)
     rbox((2.4, .7, 1.0), mat('counter_body', '#2C3A34', .6), M @ T(-1.65, -2.35, .5), bevel=.02)
     rbox((2.5, .78, .05), wood, M @ T(-1.65, -2.35, 1.02), bevel=.01)
-    rbox((.35, .3, .25), mat('register', '#1A1A1C', .4), M @ T(-.9, -2.4, 1.17), bevel=.02)
+    props.place('cashregister_01', M @ T(-.95, -2.4, 1.045) @ Rz(180), scale=.75)
+    for k in range(7):
+        props.place('cigarette_pack', M @ T(-2.55 + k * .075, -2.55, 1.045) @ Rz(180 + rr.uniform(-4, 4)))
+    props.place('tea_set_01', M @ T(-2.2, -2.2, 1.045) @ Rz(30), scale=.0001) if False else None
     # fluorescent fixtures: (local x, y, flicker?)
     OBJ['fixtures'] = []
     for k, (fx, fy, fl) in enumerate(((-1.65, -1.9, False), (-1.65, .2, False), (-1.65, 2.55, True), (1.6, -.6, False), (1.6, 2.0, False))):

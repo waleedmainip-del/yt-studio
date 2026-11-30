@@ -158,8 +158,8 @@ class EL:
         sp, Mp = eli_counter_pose(s.c, t); s.c.apply(sp, ex_neutral(t, (13.3, 15.7)), M=eli_M(), gaze=(0, 14))
         move_phone(s.ph, Mp); phone_state(s.ph, 'lock', .7, light=.1)
         u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = SL((1.2 - .4 * u, 2.9 - .5 * u, 2.3)); tgt = SL((-1.6, -2.7, 1.2))
-        world.place_camera(ctx.cam, pos, tgt, lens=26, focus=(pos - tgt).length, fstop=5.6, shake=.003, t=t, seed=3)
+        pos = SL((-1.62, 2.75 - .6 * u, 1.75)); tgt = SL((-1.62, -2.6, 1.25))
+        world.place_camera(ctx.cam, pos, tgt, lens=30, focus=(pos - tgt).length, fstop=8, shake=.003, t=t, seed=3)
 
 
 @shot('FL', 16.40, 20.40, exposure=.55)
@@ -285,11 +285,11 @@ class SB:
     def frame(s, ctx, t):
         s.st.flicker(t, t_on=17.4, dead_after=24.0)
         back = smooth((t - 44.2) / 2.6)
-        Mk = town.OBJ['shop_M'] @ T(-.45 + 1.2 * back, 2.45 + .35 * back, 0) @ Rz(-22)
+        Mk = town.OBJ['shop_M'] @ T(-1.45 - 1.35 * back, 2.75 + .1 * back, 0) @ Rz(-8 - 30 * back)
         sk = thing_pose(s.k, t, hunch=1.3); head_look(sk, 0, -12, roll=-16 * (1 - back)); s.k.apply(sk, ex_thing(t, .05), M=Mk)
         u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = SL((-1.55, .2 + .3 * u, 1.65)); tgt = SL((-.45, 2.2, 1.8))
-        world.place_camera(ctx.cam, pos, tgt, lens=45, focus=(pos - tgt).length, fstop=2.8, shake=.003, t=t, seed=12)
+        pos = SL((-1.55, -1.2 + .5 * u, 1.5)); tgt = SL((-1.65, 2.6, 2.1))
+        world.place_camera(ctx.cam, pos, tgt, lens=38, focus=(pos - tgt).length, fstop=8, shake=.003, t=t, seed=12)
 
 
 @shot('RL', 47.70, 49.00, exposure=.55)
@@ -365,7 +365,7 @@ def porch_thing(ctx):
     return thing_at(ctx, Matrix.Translation(d + Vector((.0, -.55, 0))) @ Matrix.Diagonal((1.08, 1.08, 1.08, 1)))
 
 
-@shot('PO', 54.60, 58.10, exposure=.95, mist=(20, 160), glow=.8, store=False)
+@shot('PO', 54.60, 58.10, exposure=1.35, mist=(20, 160), glow=.8, store=False)
 class PO:
     """...on her porch, it waits at the door"""
     def setup(s, ctx):
@@ -380,7 +380,7 @@ class PO:
         ctx.rain.update(t, pos)
 
 
-@shot('DO', 58.10, 62.75, exposure=.95, mist=(20, 160), glow=.9, store=False)
+@shot('DO', 58.10, 62.75, exposure=1.3, mist=(20, 160), glow=.9, store=False)
 class DO:
     """so it found someone who would: the door opens, warm light spills out over it"""
     def setup(s, ctx):
