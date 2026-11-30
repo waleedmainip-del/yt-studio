@@ -35,18 +35,63 @@ def build():
     rbox((1.0, .04, 2.1), mat('frontdoor_in', '#3A2A1E', .5), M @ T(0, y0 + .12, 1.05), bevel=.01)
     for x0, x1, yy in ((-W / 2, W / 2, -.07),):
         rbox((x1 - x0, .02, .1), base, M @ T(0, yy, .08), bevel=0)
-    # furniture
-    fab = mat('sofa_fab', '#5A5048', .9, kind='fabric', sc=.7)
-    sx, sy = -.6, -.75
-    rbox((2.2, .9, .42), fab, M @ T(sx, sy, .27), bevel=.06); rbox((2.2, .22, .55), fab, M @ T(sx, sy + .36, .7), bevel=.08)
-    for dx in (-1.0, 1.0): rbox((.2, .9, .6), fab, M @ T(sx + dx, sy, .35), bevel=.07)
-    for dx in (-.5, .5): rbox((.95, .7, .14), mat('cushion2', '#6A5E52', .95, kind='fabric'), M @ T(sx + dx, sy - .05, .54), bevel=.06)
-    wood = pbr.pbr('mara_table', 'floor_wood', size=.6, val=.55)
-    rbox((1.1, .55, .05), wood, M @ T(sx, -1.75, .42), bevel=.01)
-    for dx in (-.48, .48):
-        for dy in (-.22, .22): rbox((.04, .04, .4), wood, M @ T(sx + dx, -1.75 + dy, .2), bevel=0)
-    rbox((2.6, 1.8, .012), mat('rug2', '#6B3A2E', .95, kind='plaid', h2='#2A1C16', h3='#B89A6A', freq=3.0), M @ T(sx, -1.6, .066), bevel=0)
-    cyl(.045, .1, mat('mug2', '#D9D2C4', .3), M @ T(sx + .3, -1.7, .5), seg=16)
+    # furniture (CC0 scanned props)
+    import props
+    P = lambda name, x, y, z=0.0, rz=0.0, **kw: props.place(name, M @ T(x, y, z) @ Rz(rz), **kw)
+    sx, sy = -.6, -.78
+    OBJ['sofa'] = P('sofa', sx, -.5)
+    P('coffee_table', sx, -1.85)
+    rbox((3.0, 2.1, .012), mat('rug2', '#5A2A24', .95, kind='plaid', h2='#22140F', h3='#A8875A', freq=2.4), M @ T(sx, -1.75, .066), bevel=0)
+    P('armchair', -2.55, -2.45, rz=58)
+    P('ottoman_01', -2.95, -1.35, rz=12, scale=.8)
+    P('basket', -3.3, -3.0, rz=20)
+    P('side_table', .72, -.42, rz=-4)
+    P('classicconsole_01', -3.47, -1.15, rz=90)
+    P('bookshelf', 2.45, -.33)
+    P('plant_a', -3.3, -2.9, rz=40, scale=1.15)
+    props.place_part('plant_b', 'calathea_orbifolia_01_a', M @ T(3.3, -.75, 0) @ Rz(30), scale=1.3)
+    P('boots', .85, -3.05, rz=0, scale=.5)
+    P('modern_ceiling_lamp_01', sx, -1.85, 2.0)
+    bpy.context.view_layer.update()
+    # things on surfaces (dropped onto whatever is below)
+    def on(name, x, y, rz=0.0, **kw):
+        w = local((x, y, 0)); z = props.drop_z(w.x, w.y, M.translation.z + 2.6)
+        return props.place(name, Matrix.Translation((w.x, w.y, (z or 0) + .002)) @ M.to_3x3().to_4x4() @ Rz(rz), **kw)
+    on('tea_set_01', sx + .1, -1.9, rz=15, scale=.55)
+    on('vase', .62, -.35, rz=0, scale=1.3)
+    on('standing_picture_frame_01', .85, -.48, rz=-25, scale=1.2)
+    on('tv', -3.47, -1.1, rz=90, scale=1.15)
+    on('pillow', sx - .45, -.45, rz=8, scale=.75)
+    # books on every shelf of the bookshelf: scan down through the boards
+    bx, by = 2.45, -.36; w = local((bx, by, 0)); zt = M.translation.z + 2.3; k = 0
+    while True:
+        z = props.drop_z(w.x, w.y, zt)
+        if z is None or z < M.translation.z + .15: break
+        for dx in (-.33, .3):
+            if k % 3 != 2 or dx < 0:
+                props.place('book_encyclopedia_set_01', Matrix.Translation(local((bx + dx, by, 0)).to_2d().to_3d() + Vector((0, 0, z + .002))) @ M.to_3x3().to_4x4() @ Rz(180 + 3 * k), scale=.95)
+        k += 1; zt = z - .05
+    # walls: frames, a clock stopped at 3:00, dark wainscot under a rail
+    P('frame', -1.45, -.045, 1.62, anchor='back')
+    props.place('hanging_picture_frame_02', M @ T(.2, -.045, 1.58), anchor='back')
+    props.place('hanging_picture_frame_01', M @ T(-3.765, -2.3, 1.62) @ Rz(90), anchor='back', scale=.8)
+    props.place('hanging_picture_frame_03', M @ T(3.765, -1.9, 1.6) @ Rz(-90), anchor='back')
+    clock(M @ T(-.62, -.045, 2.22))
+    wain = mat('wainscot', '#26332F', .55, kind='wood', sc=3); rail = mat('rail', '#D8D0C0', .4)
+    for (cx, cy, ww, rz_) in ((.9, -.06, 5.8, 0), (-3.35, -.06, .9, 0), (-3.755, -1.7, 3.3, 90), (3.755, -1.7, 3.3, 90),
+                              (-3.45, -3.26, .7, 0), (-1.2, -3.26, 1.5, 0), (1.2, -3.26, 1.5, 0), (3.45, -3.26, .7, 0), (-2.6, -3.26, 1.0, 0), (2.6, -3.26, 1.0, 0)):
+        R = Rz(rz_)
+        rbox((ww, .012, .9), wain, M @ T(cx, cy, .45) @ R, bevel=0)
+        rbox((ww, .03, .04), rail, M @ T(cx, cy, .92) @ R, bevel=.005)
+        rbox((ww, .02, .1), rail, M @ T(cx, cy, .08) @ R, bevel=0)
+    # heavy curtains on both front windows + rods
+    velvet = mat('curtain', '#3A0F12', .85, kind='fabric', sc=2.0)
+    for wcx in (-2.6, 2.6):
+        cyl(.014, 1.9, mat('rod', '#2A2420', .3, metal=.8), M @ T(wcx, -3.16, 2.55) @ lib.Ry(90), seg=10)
+        for sd in (-1, 1): curtain(M @ T(wcx + sd * .78, -3.13, 2.53), .5, 2.46, velvet, seed=int(wcx * 10) + sd)
+    # cold moonlight through both windows (the blinds cut it into stripes)
+    for wcx in (-2.6, 2.6):
+        world.light('AREA', local((wcx + .9, -5.2, 2.7)), local((wcx - .5, -1.6, .2)), 140, '#6F8CD8', .5, 'moon_win')
     # floor lamp behind Mara's window spot
     lp = (1.55, -1.25); OBJ['lamp_xy'] = lp
     metal = mat('lampmetal', '#1C1C1E', .35, metal=.7)
@@ -56,13 +101,6 @@ def build():
     OBJ['lamp_pos'] = local((lp[0], lp[1], 1.62)); OBJ['shade'] = shade
     OBJ['lamp'] = world.light('POINT', OBJ['lamp_pos'], OBJ['lamp_pos'] + Vector((0, 0, -1)), 70, '#FFB878', .08, 'mara_lamp')
     OBJ['lamp_up'] = world.light('AREA', local((lp[0], lp[1], 2.6)), local((lp[0], lp[1], 0)), 25, '#FFC896', 1.0, 'mara_lamp_bounce')
-    # pictures + plant + shelf
-    for k, (px, pz, w, h, c) in enumerate(((-.9, 1.75, .7, .5, '#3E5A6E'), (.2, 1.85, .45, .6, '#7A6040'), (2.4, 1.7, .5, .4, '#5D6B4A'))):
-        rbox((w + .06, .03, h + .06), mat('pframe%d' % k, '#1A1512', .5), M @ T(px, -.06, pz), bevel=.01)
-        rbox((w, .01, h), mat('pic%d' % k, c, .7, kind='fabric', sc=3), M @ T(px, -.08, pz), bevel=0)
-    pot = mat('pot', '#8A4A32', .6); leaf = mat('leaf2', '#2E4A26', .7, kind='canopy')
-    cyl(.16, .3, pot, M @ T(-3.35, -2.9, .2), seg=20)
-    o = lib.sphere(.32, leaf, M @ T(-3.35, -2.9, .62), sc=(1, 1, 1.3), sub=3); lib.lumpy(o, .1, 6, 2)
     # blinds on both front windows (slats tilt open/closed; a gap can be pushed open)
     slat = mat('slat', '#E6E0D4', .45)
     OBJ['blinds'] = {}
@@ -90,3 +128,39 @@ def set_blinds(cx, tilt=25.0, gap=0.0, gap_z=1.62, raised=0.0):
 
 
 def window_world(cx=2.6, z=1.62): return local((cx, -3.4, z))
+
+
+def clock(Mw):
+    """the wall clock, hands set to 3:00"""
+    import props
+    objs = props.real('clock', Mw, anchor='center')
+    for o in objs:
+        nm = o.name.lower()
+        if 'hand' not in nm: continue
+        me = o.data; c0 = o.matrix_world.translation if False else Mw.translation
+        far = max((o.matrix_world @ v.co for v in me.vertices), key=lambda p: (p - c0).length)
+        d = far - c0; ax = Mw.to_3x3() @ Vector((1, 0, 0)); az = Mw.to_3x3() @ Vector((0, 0, 1))
+        cur = math.atan2(d.dot(az), d.dot(ax))
+        tgt = 0.0 if 'hours' in nm else (math.pi / 2 if 'minute' in nm else math.radians(90 - 6 * 7))
+        R = Matrix.Rotation(cur - tgt, 4, Mw.to_3x3() @ Vector((0, 1, 0)))
+        o.matrix_world = Matrix.Translation(c0) @ R @ Matrix.Translation(-c0) @ o.matrix_world
+    return objs
+
+
+def curtain(Mw, w, h, m, nx=64, nz=28, seed=0):
+    """a heavy drape: vertical folds that deepen toward the floor"""
+    import random
+    r = random.Random(seed); ph = r.uniform(0, 6.28)
+    V = []; F = []
+    for j in range(nz + 1):
+        z = -h * j / nz; depth = .045 + .045 * (j / nz)
+        for i in range(nx + 1):
+            x = -w / 2 + w * i / nx
+            y = depth * math.sin(2 * math.pi * x / (w / 4.5) + ph + .4 * math.sin(z * 2.1)) + .014 * math.sin(2 * math.pi * x / (w / 11) + ph * 2 + z)
+            V.append((x, y, z))
+    for j in range(nz):
+        for i in range(nx):
+            a = j * (nx + 1) + i; F.append((a, a + 1, a + nx + 2, a + nx + 1))
+    o = mesh(V, F, m, Mw, name='curtain')
+    for p in o.data.polygons: p.use_smooth = True
+    return o

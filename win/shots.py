@@ -18,6 +18,7 @@ MARA_M = Matrix.Translation((HX + 2.6, FRONT_Y + .52, 0))   # standing at the wi
 LAMP_XY = Vector((HX + 2.6, -(town.ROAD_W / 2 + .5), 0))    # the last streetlight
 THING_OUT = Matrix.Translation((HX + 2.6 + .15, -(town.ROAD_W / 2 - .25), 0)) @ Rz(180) @ Matrix.Diagonal((1.12, 1.12, 1.12, 1))
 THING_IN = Matrix.Translation((HX + 2.6 + .12, FRONT_Y + 1.3, 0)) @ Matrix.Diagonal((1.08, 1.08, 1.08, 1))
+THING_WIN = Matrix.Translation((HX + 2.6 + .3, FRONT_Y - .8, 0)) @ Rz(180) @ Matrix.Diagonal((1.12, 1.12, 1.12, 1))   # outside, bent to the glass
 
 
 def lerp3(a, b, u): return Vector(a).lerp(Vector(b), u)
@@ -97,22 +98,25 @@ def pane_mirror(strength=.45):
 
 
 # =================================================================== HOOK
-@shot('H1', 0.0, 3.45, exposure=1.1, mist=(40, 220))
+@shot('H1', 0.0, 3.45, exposure=.8, mist=(40, 220), glow=.7)
 class H1:
-    """Mara's eye in a gap of the blinds, seen through the rainy glass"""
+    """cold open: a dark living room, the blinds up - and a pale, eyeless face bent down to the glass, looking in"""
     def setup(s, ctx):
-        import mara_house; mara_house.set_blinds(2.6, 70, gap=1.0, gap_z=WIN.z)
-        s.c = mara_at(ctx); lamps_schedule()
-        s.street = world.light('AREA', WIN + Vector((.6, -3.0, .6)), WIN, 30, '#FFC08A', .6, 'h_street')
-        rain(ctx, WIN + Vector((-1.2, -2.4, -1.4)), WIN + Vector((1.2, -.15, 1.4)), n=2400, seed=2)
+        import mara_house; mara_house.set_blinds(2.6, 20, raised=1.0)
+        lamps_schedule()
+        s.k = thing_at(ctx, THING_WIN)
+        s.key = world.light('AREA', WIN + Vector((-.3, .9, .5)), WIN + Vector((0, -.6, .55)), 11, '#FFC08A', .5, 'h1_key'); s.key.visible_glossy = False
+        s.rim = world.light('SPOT', WIN + Vector((.4, -3.6, 2.6)), WIN + Vector((0, -.7, .5)), 260, '#7FA0E8', .1, 'h1_rim'); s.rim.data.spot_size = math.radians(35); s.rim.visible_glossy = False
+        rain(ctx, WIN + Vector((-2.2, -3.4, -1.6)), WIN + Vector((2.2, -.1, 2.6)), n=3000, seed=2)
 
     def frame(s, ctx, t):
-        import mara_house
-        c = s.c; sp = mara_window_pose(c, t, peek=1.0, fear=.4)
-        c.apply(sp, ex_fear(t, .45, (1.6,), mouth=.08, breath=.5), M=MARA_M, gaze=(0, -4))
-        f = face_w(c); u = ease(t / 3.45); mara_house.set_blinds(2.6, 22, gap=1.2, gap_z=f.z - .01)
-        pos = f + Vector((.05, -1.3 + .2 * u, .03))
-        world.place_camera(ctx.cam, pos, f + Vector((0, 0, -.01)), lens=85, focus=(pos - f).length, fstop=5.6, shake=.003, t=t, seed=1)
+        look = smooth((t - 2.9) / .45)
+        sk = thing_pose(s.k, t, hunch=2.9 + .2 * look, seed=4)
+        head_look(sk, 0, -38 + 6 * look, roll=-16 + 34 * look)
+        s.k.apply(sk, ex_thing(t, .15 + .25 * look), M=THING_WIN)
+        f = face_w_thing(s.k); u = ease(t / 3.45)
+        pos = WIN + Vector((.22, 1.7 - .6 * u, -.15))
+        world.place_camera(ctx.cam, pos, f + Vector((0, 0, -.12)), lens=32 + 10 * u, focus=(pos - f).length, fstop=8, shake=.003, t=t, seed=1)
         ctx.rain.update(t, pos)
 
 
@@ -187,7 +191,7 @@ class T3:
 
 
 # =================================================================== MARA
-SOFA = Matrix.Translation((HX - .6, FRONT_Y + 3.5 - .78, 0))
+SOFA = Matrix.Translation((HX - .6, FRONT_Y + 3.5 - .6, 0))
 
 
 @shot('M1', 12.60, 15.90, exposure=.85, mist=(60, 200))
@@ -206,12 +210,16 @@ class M1:
         c = s.c; c.M = SOFA
         sp = {}
         h = c.h
-        hip_rest = h.head[h.b.bidx['thigh_l']][2]; drop = (.47 + .085) - (hip_rest - c.ground)
-        sp['pelvis'] = [('move', (0, .05, drop)), ('rx', -8)]
-        sp['spine_01'] = [('rx', 14)]; sp['spine_02'] = [('rx', 6)]
+        if not hasattr(s, 'seat'):
+            import props; s.seat = props.drop_z(SOFA.translation.x, SOFA.translation.y, 2.0) or .45
+        hip_rest = h.head[h.b.bidx['thigh_l']][2]; drop = (s.seat + .07) - (hip_rest - c.ground)
+        sp['pelvis'] = [('move', (0, .0, drop)), ('rx', -10)]
+        sp['spine_01'] = [('rx', 12)]; sp['spine_02'] = [('rx', 6)]
+        from rig import leg_ik, rest_ankle
         for sd, sg in (('l', 1), ('r', -1)):
-            sp['thigh_' + sd] = [('aim', (sg * .1, -1, .05))]; sp['calf_' + sd] = [('aim', (0, .05, -1))]; sp['foot_' + sd] = [('aim', (0, -1, -.4))]
-        breathe(sp, t, .25, 1)
+            a = rest_ankle(h, sd).copy(); a[0] = sg * (.12 if sd == 'l' else .17); a[1] = -.5 - (.06 if sd == 'r' else 0)
+            leg_ik(h, sp, sd, a, pole=(sg * .12, -1, .5), foot_yaw=sg * 10)
+        breathe(sp, t, .28, 1.3)
         from cast_h import hold_phone
         h.pose(sp); Mp = hold_phone(c, sp, 'r', dist=.32, height=-.2)
         sp['upperarm_l'] = [('aim', (.25, -.3, -1))]; sp['lowerarm_l'] = [('aim', (-.2, -.8, -.3))]; fingers(sp, 'l', 35)
@@ -253,26 +261,28 @@ class BL:
         c.apply(sp, ex_fear(t, .35, (22.4,), mouth=.05), M=MARA_M, gaze=(0, -3))
         f = face_w(c); u = ease((t - s.t0) / (s.t1 - s.t0)); mara_house.set_blinds(2.6, 70, gap=2.2 * g, gap_z=f.z - .01)
         pos = f + Vector((.32, .42 - .1 * u, .02))
-        world.place_camera(ctx.cam, pos, WIN + Vector((.05, 0, 0)), lens=40, focus=(pos - WIN).length, fstop=2.4, shake=.004, t=t, seed=43)
+        world.place_camera(ctx.cam, pos, WIN + Vector((.05, 0, 0)), lens=40, focus=(pos - WIN).length, fstop=11, shake=.004, t=t, seed=43)
         ctx.rain.update(t, pos)
 
 
 class POV:
     """through the gap in the blinds: telephoto on the last streetlight"""
     def pov_setup(s, ctx, thing=True):
-        import mara_house; mara_house.set_blinds(2.6, 14, gap=1.5, gap_z=WIN.z)
+        import mara_house; mara_house.set_blinds(2.6, 10, gap=2.4, gap_z=WIN.z)
+        for o in bpy.data.objects:
+            if o.type == 'MESH' and o.active_material and 'glass' in o.active_material.name.lower() and (o.matrix_world.translation - WIN).length < 1.6: o.hide_render = True
         lamps_schedule(); street_rain(ctx, 8)
         s.c = thing_at(ctx, THING_OUT) if thing else None
 
     def pov_cam(s, ctx, t, lens=70, push=.0):
         u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = WIN + Vector((0, .62 - push * u, .0))
+        pos = WIN + Vector((.24, .5 - push * u, .0))
         tgt = LAMP_XY + Vector((0, 0, 1.55))
-        world.place_camera(ctx.cam, pos, tgt, lens=lens, focus=(pos - tgt).length, fstop=8.0, shake=.003, t=t, seed=44)
+        world.place_camera(ctx.cam, pos, tgt, lens=lens, focus=(pos - tgt).length, fstop=22.0, shake=.003, t=t, seed=44)
         ctx.rain.update(t, pos)
 
 
-@shot('CR1', 23.30, 27.45, exposure=1.0, mist=(25, 180), glow=.9)
+@shot('CR1', 23.30, 27.45, exposure=1.5, mist=(25, 180), glow=.9)
 class CR1(POV):
     def setup(s, ctx): s.pov_setup(ctx)
 
@@ -293,9 +303,10 @@ class CR2(Near):
 
     def frame(s, ctx, t):
         sp = thing_pose(s.c, t); head_look(sp, 0, -8); s.c.apply(sp, ex_thing(t), M=THING_OUT)
-        ch = s.c.bone_w('spine_03'); u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = ch + Vector((-.75 + .3 * u, 1.05, -.05))
-        world.place_camera(ctx.cam, pos, ch + Vector((0, 0, -.12)), lens=45, focus=(pos - ch).length, fstop=2.4, shake=.004, t=t, seed=45)
+        hd = s.c.bone_w('head'); ft = s.c.M.translation; u = ease((t - s.t0) / (s.t1 - s.t0))
+        pos = Vector((ft.x - .7 + .25 * u, ft.y + 1.9 - .3 * u, .22))
+        tgt = Vector((ft.x, ft.y, hd.z * (.55 + .35 * u)))
+        world.place_camera(ctx.cam, pos, tgt, lens=20, focus=(pos - tgt).length, fstop=8, shake=.004, t=t, seed=45)
         ctx.rain.update(t, pos)
 
 
@@ -305,10 +316,11 @@ class CR3(Near):
 
     def frame(s, ctx, t):
         sp = thing_pose(s.c, t); head_look(sp, 0, -8); s.c.apply(sp, ex_thing(t), M=THING_OUT)
-        kn = s.c.bone_w('calf_r'); u = ease((t - s.t0) / (s.t1 - s.t0))
-        tgt = kn + Vector((0, 0, .25 - .35 * u))
-        pos = Vector((LAMP_XY.x + .9, LAMP_XY.y + 3.2, .45))
-        world.place_camera(ctx.cam, pos, tgt, lens=32, focus=(pos - tgt).length, fstop=3.5, shake=.004, t=t, seed=46)
+        a = s.c.bone_w('spine_02'); b = s.c.bone_w('neck_01'); u = ease((t - s.t0) / (s.t1 - s.t0))
+        tgt = a.lerp(b, u)
+        fw = (THING_OUT.to_3x3() @ Vector((0, -1, 0))).normalized()
+        pos = tgt + fw * .95 + Vector((.32, 0, -.1))
+        world.place_camera(ctx.cam, pos, tgt, lens=45, focus=(pos - tgt).length, fstop=8, shake=.003, t=t, seed=46)
         ctx.rain.update(t, pos)
 
 
@@ -346,7 +358,7 @@ class CR5:
         ctx.rain.update(t, pos)
 
 
-@shot('CR6', 36.15, 40.85, exposure=1.0, mist=(25, 180), glow=.9)
+@shot('CR6', 36.15, 40.85, exposure=1.5, mist=(25, 180), glow=.9)
 class CR6(POV):
     """it slowly raises one long finger and points at her"""
     def setup(s, ctx): s.pov_setup(ctx)
@@ -358,9 +370,9 @@ class CR6(POV):
         s.pov_cam(ctx, t, lens=80 + 25 * ease((t - s.t0) / (s.t1 - s.t0)))
 
 
-@shot('MF', 40.85, 43.60, exposure=1.15, mist=(40, 200))
+@shot('MF', 40.85, 43.60, exposure=.8, mist=(40, 200))
 class MF:
-    """Mara froze (seen from outside, through the wet glass and the gap)"""
+    """Mara froze (seen from outside, through the wet glass and the gap) - kept sharp"""
     def setup(s, ctx):
         import mara_house; mara_house.set_blinds(2.6, 70, gap=1.0, gap_z=WIN.z)
         lamps_schedule(); s.c = mara_at(ctx)
@@ -372,8 +384,8 @@ class MF:
         c = s.c; sp = mara_window_pose(c, t, peek=1.0)
         c.apply(sp, ex_fear(t, .95, (), mouth=.22, breath=1.0), M=MARA_M, gaze=(0, -4))
         f = face_w(c); u = ease((t - s.t0) / (s.t1 - s.t0)); mara_house.set_blinds(2.6, 70, gap=2.2, gap_z=f.z - .01)
-        pos = f + Vector((-.04, -.95 + .3 * u, -.02))
-        world.place_camera(ctx.cam, pos, f, lens=70, focus=(pos - f).length, fstop=2.0, shake=.002, t=t, seed=49)
+        pos = f + Vector((-.06, -1.25 + .3 * u, -.03))
+        world.place_camera(ctx.cam, pos, f, lens=60, focus=(pos - f).length, fstop=11, shake=.002, t=t, seed=49)
         ctx.rain.update(t, pos)
 
 
@@ -400,13 +412,14 @@ class DRY(Near):
 
     def frame(s, ctx, t):
         sp = thing_pose(s.c, t); head_look(sp, 0, -6); s.c.apply(sp, ex_thing(t), M=THING_OUT)
-        sh = s.c.bone_w('upperarm_l'); u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = sh + Vector((.55, .55 - .15 * u, .25))
-        world.place_camera(ctx.cam, pos, sh + Vector((0, 0, .05)), lens=55, focus=(pos - sh).length, fstop=2.2, shake=.003, t=t, seed=51)
+        sh = s.c.bone_w('spine_03'); u = ease((t - s.t0) / (s.t1 - s.t0))
+        fw = (THING_OUT.to_3x3() @ Vector((0, -1, 0))).normalized()
+        pos = sh + fw * (1.9 - .35 * u) + Vector((1.1, 0, -.25))
+        world.place_camera(ctx.cam, pos, sh + Vector((0, 0, -.1)), lens=35, focus=(pos - sh).length, fstop=8, shake=.003, t=t, seed=51)
         ctx.rain.update(t, pos)
 
 
-@shot('NV', 49.65, 51.85, exposure=1.0, mist=(25, 180), glow=.9)
+@shot('NV', 49.65, 51.85, exposure=1.5, mist=(25, 180), glow=.9)
 class NV(POV):
     """...because it was never outside: the same view, nothing under the lamp"""
     def setup(s, ctx): s.pov_setup(ctx, thing=False)

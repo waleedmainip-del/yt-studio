@@ -215,7 +215,56 @@ def build():
         x = r2.uniform(-60, 80); sd = 1 if k % 2 else -1; y = sd * r2.uniform(20, 60)
         o = bpy.data.objects.new('tpine', None); o.instance_type = 'COLLECTION'; o.instance_collection = variants[k % 4]
         s = r2.uniform(.9, 1.4); o.matrix_world = T(x, y, -.1) @ Rz(r2.uniform(0, 360)) @ S(s, s, s); lib.COL.objects.link(o)
+    dress_street()
     pbr.swap_all(night_wet=True)
+
+
+def wire(a, b, sag=.6, r=.007, m=None, n=24):
+    cu = bpy.data.curves.new('wire', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 2
+    sp = cu.splines.new('POLY'); sp.points.add(n)
+    a = Vector(a); b = Vector(b)
+    for i in range(n + 1):
+        u = i / n; p = a.lerp(b, u); p.z -= sag * 4 * u * (1 - u); sp.points[i].co = (p.x, p.y, p.z, 1)
+    o = bpy.data.objects.new('wire', cu); lib.COL.objects.link(o)
+    cu.materials.append(m or mat('wire', '#0A0A0A', .5)); return o
+
+
+def dress_street():
+    """real props along the street: covered cars at the curb, bins and bags, a hydrant, power poles + sagging wires, mailboxes, a manhole"""
+    import props
+    P = lambda name, x, y, rz=0.0, **kw: props.place(name, T(x, y, 0) @ Rz(rz), **kw)
+    hw = ROAD_W / 2
+    # parked, tarp-covered cars
+    for x, sd, rz in ((-27.0, 1, 90), (-2.5, 1, 92), (31.0, -1, -88), (-8.0, -1, 268), (24.5, 1, 88)):
+        P('car', x, sd * (hw - 1.15), rz)
+    # bins + bags at the kerb in front of most houses
+    import random; r = random.Random(5)
+    for k, h in enumerate(OBJ['houses']):
+        x = h['M'].translation.x; sd = 1 if h['M'].translation.y > 0 else -1
+        if k == MARA: continue
+        if r.random() < .75:
+            props.place_part('trash', 'metal_trash_can_rust' if r.random() < .5 else 'metal_trash_can', T(x + 3.2, sd * (hw + .55), .14) @ Rz(r.uniform(0, 360)))
+            if r.random() < .7: P('trashbag', x + 3.85, sd * (hw + .5), r.uniform(0, 360), scale=r.uniform(.85, 1.1))
+        # mailbox on a post at the lawn edge
+        post = mat('mb_post', '#3A2E24', .8, kind='wood', sc=3); box = mat('mb_box', '#1E2224', .45, metal=.6)
+        mx_, my_ = x - 1.4, sd * (hw + 2.35)
+        rbox((.08, .08, 1.0), post, T(mx_, my_, .5), bevel=.005)
+        rbox((.2, .48, .22), box, T(mx_, my_, 1.1), bevel=.04)
+    props.place('hydrant', T(12.9, -(hw + .45), .14) @ Rz(90), scale=.55)
+    props.place('street_rat', T(13.35, -(hw + .7), .14) @ Rz(140), scale=1.4)
+    props.place('cardboard_box_01', T(-14.0, hw + .6, .14) @ Rz(20))
+    props.place('old_tyre', T(-13.4, hw + .9, .14) @ Rz(70) @ lib.Rx(80))
+    props.place('water_manhole_cover', T(21.0, .9, .0))
+    props.place('water_manhole_cover', T(-4.0, -.6, .0))
+    props.place('bench', T(24.0, -(hw + 1.7), .14) @ Rz(0))
+    # power poles on the south side with wires
+    tops = []
+    for x in range(-46, 70, 22):
+        e = props.place_part('modular_electricity_poles', 'preset_01_', T(x, -(hw + 2.4), .14) @ Rz(0))
+        tops.append(Vector((x, -(hw + 2.4), 5.55)))
+    for a, b in zip(tops, tops[1:]):
+        for dy, dz in ((-.45, 0), (.45, 0), (0, -.55)):
+            wire(a + Vector((0, dy, dz)), b + Vector((0, dy, dz)), sag=.55)
 
 
 class Lights:

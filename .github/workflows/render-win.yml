@@ -39,6 +39,11 @@ jobs:
       - name: Scanned CC0 textures (Poly Haven, fetched earlier)
         run: |
           mkdir -p win/ph && cd win/ph && git init -q && git fetch -q --depth 1 https://github.com/${GITHUB_REPOSITORY} refs/heads/assets/horror-46433157290 && git checkout -q FETCH_HEAD -- . && rm -rf .git && ls
+      - name: CC0 props (Poly Haven models)
+        run: |
+          mkdir -p win/props && cd win/props && git init -q
+          for b in assets/props-46490090002 assets/props-46490359421; do git fetch -q --depth 1 https://github.com/${GITHUB_REPOSITORY} refs/heads/$b && git checkout -q FETCH_HEAD -- . ; done
+          rm -rf .git && ls | wc -l
       - name: Render
         run: python3 tools/gh_render_ep.py win ${{ matrix.job }}
       - name: Push results branch
