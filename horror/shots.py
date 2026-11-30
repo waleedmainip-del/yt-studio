@@ -311,12 +311,14 @@ class S11:
         M = Matrix.Translation((DOOR['x'] + .01, -.46, Z0)) @ Matrix.Rotation(math.pi, 4, 'Z')
         sp = stand(c, t, seed=9, sway=.2); head_look(sp, 0, 9, roll=4); sp['spine_01'] = sp.get('spine_01', []) + [('rx', 4)]
         c.apply(sp, ex_uncanny(t, .32), M=M)
-        sc = c.scar_obj; n = len(sc.data.vertices); co = np.zeros(n * 3, np.float32); sc.data.vertices.foreach_get('co', co)
-        p = sc.matrix_world @ Vector(co.reshape(-1, 3).mean(0))
+        l, r = eyes_w(c); fc = (l + r) / 2
+        hm = c.h.G[c.h.b.bidx['head']][:3, :3]
+        R3 = c.M.to_3x3() @ Matrix(hm.tolist())
+        p = fc + R3 @ Vector((-.012, -.035, -.112))
         u = (t - s.t0) / (s.t1 - s.t0)
         hm = c.h.G[c.h.b.bidx['head']][:3, :3]
         fwd = (c.M.to_3x3() @ Matrix(hm.tolist()) @ Vector((0, -1, 0))).normalized()
-        pos = p + fwd * (.34 - .05 * ease(u)) + Vector((.05, 0, .07))
+        pos = p + fwd * (.34 - .05 * ease(u)) + Vector((.1, 0, .05))
         world.place_camera(ctx.cam, pos, p + Vector((0, 0, .025)), lens=75, focus=(pos - p).length, fstop=5.6, shake=.002, t=t, seed=11)
 
 

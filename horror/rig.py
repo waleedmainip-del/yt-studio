@@ -44,13 +44,14 @@ def noise1(t, seed=0, freq=1.0):
 
 class Char:
     def __init__(s, name, M, gender=1.0, age=.5, muscle=.55, weight=.48, height=.62, prop=.7, race=(0, 0, 1), sk='ycm2',
-                 outfit='male_casualsuit01', shoes='shoes02', hairstyle='short02', eye='brown', tints=None, wet=False, subsurf=1, brow='eyebrow001', outfit_tex=None):
+                 outfit='male_casualsuit01', shoes='shoes02', hairstyle='short02', eye='brown', tints=None, wet=False, subsurf=1, brow='eyebrow001', outfit_tex=None, skin_tex=None, skin_fn=None):
         h = Human(gender=gender, age=age, muscle=muscle, weight=weight, height=height, prop=prop, race=race)
         dress(h, outfit, shoes, hairstyle, eye, brow, wet=wet, outfit_tex=outfit_tex)
         h.pose({})
         s.ground = float(h.V[:13380, 2].min())
         s.h = h; s.M = M; s.name = name
-        h.build(name, M, skin_tex=A('skins', SK[sk][0], SK[sk][1]), tints=tints or {}, subsurf=subsurf, shift=(0, 0, -s.ground),
+        if skin_fn is not None: skin_tex = skin_fn(h)
+        h.build(name, M, skin_tex=skin_tex or A('skins', SK[sk][0], SK[sk][1]), tints=tints or {}, subsurf=subsurf, shift=(0, 0, -s.ground),
                 skin_rough=.3 if wet else None)
         b = h.b
         s.eye_idx = None

@@ -5,61 +5,64 @@ import lib
 from lib import *
 import rig
 from rig import Char, arm_ik, leg_ik, fingers, relaxed_arms, head_look, look_at, breathe, blink, keys, smooth, ease, noise1, rest_ankle
-import retex, cabin
+import retex, cabin, os
+from mh import A
+from rig import SK
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 DANIEL_SHIRT = '#5E2A28'
 
 
 def daniel(name, M, wet=False, subsurf=1):
     tex = retex.variant('male_casualsuit02', DANIEL_SHIRT, '#3A2A22', 'dark')
-    tints = dict(hair=dict(mul=(.42, .36, .32)), brows=dict(mul=(.5, .45, .42)))
+    tints = dict(hair=dict(mul=(.42, .36, .32)), brows=dict(mul=(.5, .45, .42)), eyes=dict(s=.42, v=.72))
     if wet:
         tints['hair'] = dict(mul=(.3, .27, .25)); tints['outfit'] = dict(v=.72, s=1.05); tints['skin'] = dict(v=.9, s=.85)
+    skin = os.path.join(HERE, 'tex', 'daniel_skin.png')
     c = Char(name, M, gender=1.0, age=.52, muscle=.56, weight=.46, height=.64, prop=.72, sk='ycm2',
-             outfit='male_casualsuit02', shoes='shoes02', hairstyle='short02', eye='brown', tints=tints, wet=wet, subsurf=subsurf, outfit_tex=tex)
-    add_scar(c, wet)
+             outfit='male_casualsuit02', shoes='shoes02', hairstyle='short02', eye='brown', tints=tints, wet=wet, subsurf=subsurf, outfit_tex=tex,
+             skin_tex=skin, skin_fn=lambda h: scar_texture(h, A('skins', *SK['ycm2']), skin)[0] if not os.path.exists(skin) else skin)
     return c
 
 
-def add_scar(c, wet=False):
-    """small healed scar on the left side of the chin, skinned to the nearest face vertex"""
-    h = c.h; V = h.V
-    face = np.arange(13380)
-    # chin region: below mouth, front-most
+def scar_texture(h, skin_path, out_path):
+    """paint a healed scar on the left side of the chin directly into the skin texture (moves with the face)"""
+    from PIL import Image, ImageDraw, ImageFilter
+    import mh
+    b = mh.base(); V = h.V
     hz = h.bone_pos('head')[2]
-    cand = face[(V[face, 2] > hz - .095) & (V[face, 2] < hz - .055) & (np.abs(V[face, 0]) < .035)]
-    cand = cand[np.argsort(V[cand, 1])][:40]
-    p0 = V[cand[np.argmin(np.abs(V[cand, 0] - .012))]]
-    pts = []; idx = []
-    for k in range(9):
-        u = k / 8
-        q = p0 + np.array([.016 * (u - .5) * 2.2, 0, .02 * (u - .5) * 2 + .003 * math.sin(u * 6)])
-        j = cand[np.argmin(np.linalg.norm(V[cand] - q, axis=1))]
-        idx.append(j); pts.append(q)
-    c.scar_idx = np.array(idx)
-    pts = np.array(pts); pts[:, 1] = V[c.scar_idx][:, 1] - .0008
-    m = mat('scar', '#9E4F4A' if not wet else '#8E4642', .3)
-    verts = []; faces = []
-    n = len(pts); w = .0028
-    for i in range(n):
-        verts += [pts[i] + np.array([0, 0, w]), pts[i] - np.array([0, 0, w]), pts[i] + np.array([0, -.0018, 0])]
-    for i in range(n - 1):
-        a = 3 * i; b = 3 * (i + 1)
-        faces += [(a, b, b + 2, a + 2), (a + 2, b + 2, b + 1, a + 1)]
-    c.scar_n = len(verts)
-    o = mesh([tuple(v) for v in verts], faces, m, name=c.name + '_scar', smooth=True)
-    c.scar_obj = o; c.scar_rest = np.array(verts) - np.repeat(V[c.scar_idx], 3, axis=0)
-    c.scar_vidx = np.repeat(c.scar_idx, 3)
-    orig_apply = c.apply
-
-    def apply(spec, expr=None, M=None, gaze=None):
-        orig_apply(spec, expr, M, gaze)
-        Vc = getattr(h, 'Vcur', h.V)
-        base_pts = Vc[c.scar_vidx] + c.scar_rest
-        W = h.b.W[c.scar_vidx]
-        P = h.skin(base_pts, W) + h.shift
-        o.data.vertices.foreach_set('co', P.astype(np.float32).ravel()); o.data.update(); o.matrix_world = c.M
-    c.apply = apply
+    face = np.arange(13380)
+    sel = face[(V[face, 2] > hz - .11) & (V[face, 2] < hz - .04) & (np.abs(V[face, 0]) < .05)]
+    P = V[sel[np.argmin(V[sel, 1] + np.abs(V[sel, 0]) * .5 + np.abs(V[sel, 2] - (hz - .08)) * .3)]]
+    uv_of = {}
+    for vs, ts, g in b.faces:
+        if g != 'body': continue
+        for v, tt in zip(vs, ts):
+            if v not in uv_of: uv_of[v] = b.UV[tt]
+    near = sel[np.argsort(np.linalg.norm(V[sel] - P, axis=1))][:80]
+    near = np.array([v for v in near if v in uv_of])
+    def uv_at(q):
+        d = np.linalg.norm(V[near] - q, axis=1); k = np.argsort(d)[:4]; w = 1 / (d[k] + 1e-4); w /= w.sum()
+        return (np.array([uv_of[v] for v in near[k]]) * w[:, None]).sum(0)
+    S = P + np.array([-.004, 0, -.013]); E = P + np.array([-.019, 0, .005])
+    pts = [S + (E - S) * u + np.array([0, 0, .0015 * math.sin(u * 5)]) for u in np.linspace(0, 1, 12)]
+    uvs = [uv_at(q) for q in pts]
+    im = Image.open(skin_path).convert('RGB'); W, H = im.size
+    a, bb = near[0], near[1]
+    ppm = np.linalg.norm((np.array(uv_of[a]) - np.array(uv_of[bb])) * [W, H]) / max(1e-6, np.linalg.norm(V[a] - V[bb]))
+    px = [(u * W, (1 - v) * H) for u, v in uvs]
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    wid = max(2, int(.0034 * ppm))
+    d.line(px, fill=(214, 150, 140, 150), width=int(wid * 2.2), joint='curve')
+    d.line(px, fill=(165, 88, 82, 230), width=wid, joint='curve')
+    d.line(px, fill=(120, 58, 55, 200), width=max(1, wid // 3), joint='curve')
+    for k in range(0, len(px) - 1, 2):   # suture marks
+        x0, y0 = px[k]; x1, y1 = px[k + 1]; dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy) + 1e-6
+        nx, ny = -dy / L * wid * 1.6, dx / L * wid * 1.6
+        d.line([(x0 - nx, y0 - ny), (x0 + nx, y0 + ny)], fill=(175, 105, 98, 120), width=max(1, wid // 3))
+    ov = ov.filter(ImageFilter.GaussianBlur(max(1, wid * .35)))
+    im = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB'); im.save(out_path)
+    return out_path, P
 
 
 # ------------------------------------------------------------------ expressions
@@ -91,7 +94,7 @@ def ex_focus(t, blinks=()):
 # ------------------------------------------------------------------ pose builders (return spec)
 def stand(c, t, arms=True, breath=.22, amp=1.0, seed=0, sway=1.0):
     sp = {}
-    if arms: relaxed_arms(sp, out=.16, fwd=.03, curl=20)
+    if arms: relaxed_arms(sp, out=.16, fwd=.03, curl=34)
     breathe(sp, t, breath, amp, seed)
     sp['spine_01'] = [('ry', .6 * sway * noise1(t, seed, .35)), ('rx', .5 * noise1(t, seed + 3, .3))]
     sp['pelvis'] = [('ry', -.6 * sway * noise1(t, seed, .35))]
@@ -232,6 +235,6 @@ class Walker:
             sw = -sg * diff * .55 * arm_swing
             sp['upperarm_' + sd] = [('aim', (sg * .14, -sw * 1.0 + .03, -1))]
             sp['lowerarm_' + sd] = [('aim', (sg * .08, -sw * 1.3 - .12, -1))]
-            fingers(sp, sd, 22)
+            fingers(sp, sd, 36, thumb=14)
         sp['spine_02'] = sp.get('spine_02', []) + [('rz', diff * 9)]
         return sp
