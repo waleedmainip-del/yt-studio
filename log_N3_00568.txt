@@ -1,0 +1,18 @@
+17:35:14 | INFO: Data are loaded, start creating Blender stuff
+17:35:14 | INFO: Blender create Mesh node modelShape.005
+17:35:14 | INFO: Blender create Mesh node modelShape.002
+17:35:14 | INFO: Blender create Mesh node modelShape
+17:35:14 | INFO: Blender create Mesh node medium.001
+17:35:14 | INFO: Blender create Mesh node modelShape.003
+17:35:14 | INFO: Blender create Mesh node mesh1-geometry.003
+17:35:14 | INFO: glTF import finished in 0.13s
+17:35:14 | INFO: Data are loaded, start creating Blender stuff
+17:35:14 | INFO: Blender create Mesh node dead_tree
+17:35:14 | INFO: glTF import finished in 0.21s
+Traceback (most recent call last):
+  File "/home/runner/work/yt-studio/yt-studio/ep3/render.py", line 32, in <module>
+    if hasattr(S, 'setup'): S.setup(ctx)
+                            ~~~~~~~^^^^^
+  File "/home/runner/work/yt-studio/yt-studio/ep3/shots.py", line 190, in setup
+    from shots_old import phone
+ModuleNotFoundError: No module named 'shots_old'
