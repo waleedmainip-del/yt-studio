@@ -1,0 +1,80 @@
+21:48:09 | INFO: Blender create Mesh node BezierCurve.001
+21:48:09 | INFO: Blender create Mesh node Cylinder.005
+21:48:10 | INFO: glTF import finished in 0.80s
+21:48:10 | INFO: Data are loaded, start creating Blender stuff
+21:48:10 | INFO: Blender create Mesh node Cylinder.007
+21:48:10 | INFO: glTF import finished in 0.08s
+21:48:10 | INFO: Data are loaded, start creating Blender stuff
+21:48:10 | INFO: Blender create Mesh node Cube.001
+21:48:10 | INFO: Blender create Mesh node Cube.002
+21:48:10 | INFO: Blender create Mesh node Cube.004
+21:48:10 | INFO: Blender create Mesh node Cube.005
+21:48:10 | INFO: glTF import finished in 0.09s
+21:48:10 | INFO: Data are loaded, start creating Blender stuff
+21:48:10 | INFO: Blender create Mesh node Cube
+21:48:10 | INFO: glTF import finished in 0.07s
+21:48:10 | INFO: Data are loaded, start creating Blender stuff
+21:48:10 | INFO: Blender create Mesh node Cube.003
+21:48:10 | INFO: Blender create Mesh node Cylinder.002
+21:48:10 | INFO: Blender create Mesh node Cylinder.004
+21:48:10 | INFO: Blender create Mesh node Cube.006
+21:48:10 | INFO: glTF import finished in 0.08s
+21:48:10 | INFO: Data are loaded, start creating Blender stuff
+21:48:10 | INFO: Blender create Mesh node Circle
+21:48:10 | INFO: Blender create Mesh node Circle.005
+21:48:10 | INFO: Blender create Mesh node Circle.008
+21:48:10 | INFO: Blender create Mesh node Circle.012
+21:48:10 | INFO: glTF import finished in 0.15s
+21:48:11 | INFO: Data are loaded, start creating Blender stuff
+21:48:11 | INFO: Blender create Mesh node plastic_gallon_01
+21:48:11 | INFO: glTF import finished in 0.10s
+21:48:11 | INFO: Data are loaded, start creating Blender stuff
+21:48:11 | INFO: Blender create Mesh node rusty_can_01
+21:48:11 | INFO: glTF import finished in 0.08s
+21:48:11 | INFO: Data are loaded, start creating Blender stuff
+21:48:11 | INFO: Blender create Mesh node Cylinder.005
+21:48:11 | INFO: Blender create Mesh node Cylinder.006
+21:48:11 | INFO: glTF import finished in 0.09s
+21:48:11 | INFO: Data are loaded, start creating Blender stuff
+21:48:11 | INFO: Blender create Mesh node Cylinder
+21:48:11 | INFO: glTF import finished in 0.08s
+21:48:11 | INFO: Data are loaded, start creating Blender stuff
+21:48:11 | INFO: Blender create Mesh node Mesh
+21:48:11 | INFO: glTF import finished in 0.13s
+21:48:11 | INFO: Data are loaded, start creating Blender stuff
+21:48:11 | INFO: Blender create Mesh node 02_low
+21:48:12 | INFO: glTF import finished in 0.16s
+21:48:12 | INFO: Data are loaded, start creating Blender stuff
+21:48:12 | INFO: Blender create Mesh node Cube.002
+21:48:12 | INFO: glTF import finished in 0.15s
+21:48:12 | INFO: Data are loaded, start creating Blender stuff
+21:48:12 | INFO: Blender create Mesh node Cube.001
+21:48:12 | INFO: glTF import finished in 0.17s
+21:48:12 | INFO: Data are loaded, start creating Blender stuff
+21:48:12 | INFO: Blender create Mesh node Cash_register
+21:48:12 | INFO: Blender create Mesh node Cash_register.001
+21:48:13 | INFO: glTF import finished in 0.16s
+21:48:13 | INFO: Data are loaded, start creating Blender stuff
+21:48:13 | INFO: Blender create Mesh node Cigarette_Pack.001
+21:48:13 | INFO: Blender create Mesh node Lining_Foil.001
+21:48:13 | INFO: Blender create Mesh node Cigarette.001
+21:48:13 | INFO: Blender create Mesh node Cigarette.015
+21:48:13 | INFO: glTF import finished in 0.17s
+BUILD 6.5s objects 2676
+00:06.972  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:07.318  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:47.930  render           | Saved: '/tmp/frames/SH1/f00140.png'
+FRAME 140 100.8s
+03:28.361  render           | Saved: '/tmp/frames/SH1/f00141.png'
+FRAME 141 100.4s
+05:08.666  render           | Saved: '/tmp/frames/SH1/f00142.png'
+FRAME 142 100.3s
+06:47.792  render           | Saved: '/tmp/frames/SH1/f00143.png'
+FRAME 143 99.1s
+08:27.168  render           | Saved: '/tmp/frames/SH1/f00144.png'
+FRAME 144 99.3s
+10:06.972  render           | Saved: '/tmp/frames/SH1/f00145.png'
+FRAME 145 99.8s
+11:47.168  render           | Saved: '/tmp/frames/SH1/f00146.png'
+FRAME 146 100.2s
+DONE 706.7s
