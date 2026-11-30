@@ -552,7 +552,7 @@ class S22:
         world.place_camera(ctx.cam, pos, tgt, lens=40, focus=(pos - tgt).length, fstop=4, shake=.006, t=t, seed=22)
 
 
-@shot('23', 46.85, 48.10, env='dawn', door=82, mist=(2.0, 20), exposure=.1, glow=.4)
+@shot('23', 46.85, 48.10, env='dawn', door=82, mist=(4.0, 45), exposure=.1, glow=.4)
 class S23:
     def setup(s, ctx):
         c = daniel_at(ctx)
