@@ -1,0 +1,80 @@
+22:42:44 | INFO: Blender create Mesh node Cylinder.055
+22:42:44 | INFO: Blender create Mesh node Cylinder.077
+22:42:44 | INFO: Blender create Mesh node Cylinder.057
+22:42:44 | INFO: Blender create Mesh node Cylinder.056
+22:42:44 | INFO: Blender create Mesh node Cylinder.059
+22:42:44 | INFO: Blender create Mesh node Cylinder.060
+22:42:44 | INFO: Blender create Mesh node BezierCurve.007
+22:42:44 | INFO: Blender create Mesh node Cube.002
+22:42:44 | INFO: Blender create Mesh node Cylinder.019
+22:42:44 | INFO: Blender create Mesh node Cylinder.022
+22:42:44 | INFO: Blender create Mesh node Cylinder.027
+22:42:44 | INFO: Blender create Mesh node Cylinder.021
+22:42:44 | INFO: Blender create Mesh node Cylinder.018
+22:42:44 | INFO: Blender create Mesh node Cylinder.023
+22:42:44 | INFO: Blender create Mesh node Cylinder.030
+22:42:44 | INFO: Blender create Mesh node Cylinder.025
+22:42:44 | INFO: Blender create Mesh node Cylinder.024
+22:42:44 | INFO: Blender create Mesh node Cylinder.026
+22:42:44 | INFO: Blender create Mesh node Cylinder.031
+22:42:44 | INFO: Blender create Mesh node Cylinder.029
+22:42:44 | INFO: Blender create Mesh node Cylinder.038
+22:42:44 | INFO: Blender create Mesh node Cylinder.039
+22:42:44 | INFO: Blender create Mesh node Cylinder.040
+22:42:44 | INFO: Blender create Mesh node Cylinder.041
+22:42:44 | INFO: Blender create Mesh node Cylinder.042
+22:42:44 | INFO: Blender create Mesh node Cylinder.043
+22:42:44 | INFO: Blender create Mesh node Cylinder.044
+22:42:44 | INFO: Blender create Mesh node Cylinder.045
+22:42:44 | INFO: Blender create Mesh node Cylinder.046
+22:42:44 | INFO: Blender create Mesh node Cube.001
+22:42:44 | INFO: Blender create Mesh node Cylinder.002
+22:42:44 | INFO: Blender create Mesh node Cylinder.006
+22:42:44 | INFO: Blender create Mesh node Cylinder.003
+22:42:44 | INFO: Blender create Mesh node Cylinder.009
+22:42:44 | INFO: Blender create Mesh node Cylinder.007
+22:42:44 | INFO: Blender create Mesh node Cylinder.010
+22:42:44 | INFO: Blender create Mesh node BezierCurve.002
+22:42:44 | INFO: Blender create Mesh node Cylinder.004
+22:42:44 | INFO: Blender create Mesh node Cylinder.033
+22:42:44 | INFO: Blender create Mesh node Cylinder.015
+22:42:44 | INFO: Blender create Mesh node Cylinder.011
+22:42:44 | INFO: Blender create Mesh node Cylinder.012
+22:42:44 | INFO: Blender create Mesh node Cylinder.013
+22:42:44 | INFO: Blender create Mesh node Cylinder.016
+22:42:44 | INFO: Blender create Mesh node Cylinder.017
+22:42:44 | INFO: Blender create Mesh node BezierCurve.001
+22:42:44 | INFO: Blender create Mesh node Cylinder.005
+22:42:44 | INFO: glTF import finished in 0.97s
+BUILD 3.0s objects 1409
+00:03.665  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:03.844  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:43.793  render           | Saved: '/tmp/frames/SMH/f00955.png'
+FRAME 955 100.1s
+03:24.512  render           | Saved: '/tmp/frames/SMH/f00956.png'
+FRAME 956 100.7s
+05:04.344  render           | Saved: '/tmp/frames/SMH/f00957.png'
+FRAME 957 99.8s
+06:46.062  render           | Saved: '/tmp/frames/SMH/f00958.png'
+FRAME 958 101.7s
+08:25.520  render           | Saved: '/tmp/frames/SMH/f00959.png'
+FRAME 959 99.4s
+10:05.977  render           | Saved: '/tmp/frames/SMH/f00960.png'
+FRAME 960 100.4s
+11:46.222  render           | Saved: '/tmp/frames/SMH/f00961.png'
+FRAME 961 100.2s
+13:27.489  render           | Saved: '/tmp/frames/SMH/f00962.png'
+FRAME 962 101.2s
+15:07.575  render           | Saved: '/tmp/frames/SMH/f00963.png'
+FRAME 963 100.1s
+16:47.326  render           | Saved: '/tmp/frames/SMH/f00964.png'
+FRAME 964 99.7s
+18:28.162  render           | Saved: '/tmp/frames/SMH/f00965.png'
+FRAME 965 100.8s
+20:10.566  render           | Saved: '/tmp/frames/SMH/f00966.png'
+FRAME 966 102.4s
+21:50.129  render           | Saved: '/tmp/frames/SMH/f00967.png'
+FRAME 967 99.5s
+23:31.200  render           | Saved: '/tmp/frames/SMH/f00968.png'
+FRAME 968 101.1s
+DONE 1410.6s
