@@ -4,7 +4,7 @@ from mathutils import Vector, Matrix
 import lib
 from lib import mat, rbox, cyl, T, Rz, Rx, Ry, S
 import world, cabin, town, timeline as TL
-from cast_h import person, mara, pale_thing, thing_pose, ex_thing, stand, plant_feet, ex_fear, ex_neutral
+from cast_h import person, mara, pale_thing, thing_pose, ex_thing, stand, plant_feet, ex_fear, ex_neutral, alive
 from rig import arm_ik, fingers, head_look, look_at, breathe, blink, smooth, ease, noise1, lerp
 FPS = 30
 W = TL.at; WE = TL.end
@@ -74,13 +74,14 @@ def thing_at(ctx, M):
 def mara_window_pose(c, t, peek=1.0, seed=3, fear=.5, hand=True):
     """Mara at the window: right hand up at the blinds, leaning in to the gap"""
     c.M = MARA_M
-    sp = stand(c, t, seed=seed, sway=.25, breath=.3); plant_feet(c, sp, stance=.1)
+    sp = stand(c, t, seed=seed, sway=.45, breath=.3 + .25 * fear, amp=1.0 + .8 * fear); plant_feet(c, sp, stance=.1)
     sp['spine_02'] = sp.get('spine_02', []) + [('rx', 6 * peek)]
     if hand:
         h = c.h; h.pose(sp)
         tgt = c.w2c(WIN + Vector((.13, .3, -.05)))
         arm_ik(h, sp, 'r', tgt, pole=(-.6, .3, -1)); fingers(sp, 'r', 20, index=8, thumb=10)
     head_look(sp, -3, -2)
+    alive(sp, t, seed, 1.0, fear)
     return sp
 
 
@@ -224,7 +225,7 @@ class M1:
         h.pose(sp); Mp = hold_phone(c, sp, 'r', dist=.32, height=-.2)
         sp['upperarm_l'] = [('aim', (.25, -.3, -1))]; sp['lowerarm_l'] = [('aim', (-.2, -.8, -.3))]; fingers(sp, 'l', 35)
         roll = smooth((t - 14.0) / .5) * (1 - smooth((t - 15.2) / .4))
-        head_look(sp, 4, 14 - 10 * roll)
+        head_look(sp, 4, 14 - 10 * roll); alive(sp, t, 7, .8)
         ex = ex_neutral(t, (13.2, 15.5)); ex['mouth-corner-puller'] = .35 * smooth((t - 14.4) / .5); ex['eyebrows-left-up'] = .3 * roll
         c.apply(sp, ex, M=SOFA, gaze=(6 * roll, 22 * roll))
         move_phone(s.ph, Mp); phone_state(s.ph, 'lock', .7, light=.15)
@@ -344,7 +345,7 @@ def face_w_thing(c):
     return p
 
 
-@shot('CR5', 34.05, 36.15, exposure=.9, mist=(25, 200), glow=.9)
+@shot('CR5', 34.05, 36.15, exposure=.6, mist=(25, 200), glow=.9)
 class CR5:
     """from behind it: it is facing her lit window"""
     def setup(s, ctx):
@@ -376,7 +377,7 @@ class MF:
     def setup(s, ctx):
         import mara_house; mara_house.set_blinds(2.6, 70, gap=1.0, gap_z=WIN.z)
         lamps_schedule(); s.c = mara_at(ctx)
-        s.street = world.light('AREA', WIN + Vector((.4, -3.2, .5)), WIN, 26, '#FFC08A', .6, 'mf_street')
+        s.street = world.light('AREA', WIN + Vector((.4, -3.2, .5)), WIN, 9, '#FFC08A', .6, 'mf_street')
         rain(ctx, WIN + Vector((-1.2, -2.4, -1.4)), WIN + Vector((1.2, -.15, 1.4)), n=2400, seed=11)
 
     def frame(s, ctx, t):
@@ -439,8 +440,9 @@ class LMP:
     def frame(s, ctx, t):
         c = s.c; sp = mara_window_pose(c, t); c.apply(sp, ex_fear(t, .9, (), mouth=.2), M=MARA_M)
         u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = LAMP_W + Vector((-.9, -.75, -.25 + .05 * u))
-        world.place_camera(ctx.cam, pos, LAMP_W + Vector((0, 0, -.05)), lens=50, focus=(pos - LAMP_W).length, fstop=2.0, shake=.003, t=t, seed=52)
+        pos = LAMP_W + Vector((-.27 + .1 * u, 1.15 - .15 * u, -.22))
+        tgt = MARA_M.translation + Vector((0, 0, 1.35))
+        world.place_camera(ctx.cam, pos, tgt, lens=32, focus=(pos - tgt).length, fstop=8, shake=.003, t=t, seed=52)
 
 
 @shot('MIR', 53.10, 56.00, exposure=1.0, mist=(60, 200))
@@ -508,7 +510,8 @@ class MR2:
 
     def frame(s, ctx, t):
         u = ease((t - s.t0) / (s.t1 - s.t0))
-        pos = LAMP_W + Vector((-.7, -.55 + .1 * u, -.2)); world.place_camera(ctx.cam, pos, LAMP_W, lens=50, focus=(pos - LAMP_W).length, fstop=2.2, shake=.002, t=t, seed=62)
+        pos = LAMP_W + Vector((-1.7 + .2 * u, 1.05, -.15)); tgt = LAMP_W + Vector((.5, -1.0, -.45))
+        world.place_camera(ctx.cam, pos, tgt, lens=26, focus=(pos - tgt).length, fstop=8, shake=.002, t=t, seed=62)
 
 
 @shot('MR3', 62.85, 64.98, env='dawn', exposure=.2, mist=(40, 200), glow=.4)

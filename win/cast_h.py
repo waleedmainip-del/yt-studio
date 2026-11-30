@@ -149,6 +149,18 @@ def stand(c, t, arms=True, breath=.22, amp=1.0, seed=0, sway=1.0):
     return sp
 
 
+def alive(sp, t, seed=0, k=1.0, fear=0.0):
+    """small living motion on top of any pose: head/neck drift, shoulder settle, and (with fear) a fine tremble in the hands"""
+    def add(b, *ops): sp[b] = sp.get(b, []) + list(ops)
+    add('neck_01', ('rz', 2.2 * k * noise1(t, seed + 31, .45)), ('rx', 1.6 * k * noise1(t, seed + 32, .38)))
+    add('head', ('rz', 2.8 * k * noise1(t, seed + 33, .55)), ('rx', 2.0 * k * noise1(t, seed + 34, .5)), ('ry', 1.5 * k * noise1(t, seed + 35, .4)))
+    for sd, sg in (('l', 1), ('r', -1)):
+        add('clavicle_' + sd, ('rx', 1.2 * k * noise1(t, seed + 40 + sg, .3)))
+        if fear > 0:
+            add('hand_' + sd, ('rx', 1.6 * fear * noise1(t, seed + 50 + sg, 7.0)), ('rz', 1.2 * fear * noise1(t, seed + 52 + sg, 8.5)))
+    return sp
+
+
 def plant_feet(c, sp, stance=.12, back=0.0, yaw=0.0, pelvis_move=(0, 0, 0), knee_bend=0.0):
     """keep both feet planted at their rest spot (optionally offset) while the pelvis moves"""
     h = c.h

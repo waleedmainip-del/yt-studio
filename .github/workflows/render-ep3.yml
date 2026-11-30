@@ -43,7 +43,7 @@ jobs:
         run: |
           mkdir -p ep3/props && cd ep3/props && git init -q
           for b in assets/props-46490090002 assets/props-46490359421; do git fetch -q --depth 1 https://github.com/${GITHUB_REPOSITORY} refs/heads/$b && git checkout -q FETCH_HEAD -- . ; done
-          rm -rf .git && ls | wc -l
+          (rm -rf .git || (sleep 3; rm -rf .git) || true); ls | wc -l
       - name: Render
         run: python3 tools/gh_render_ep.py ep3 ${{ matrix.job }}
       - name: Push results branch
