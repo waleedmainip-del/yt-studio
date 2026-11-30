@@ -223,16 +223,6 @@
    "fog"
   ]
  },
- "pine_model": {
-  "kind": "models",
-  "id": "fir_tree_01",
-  "words": [
-   "pine",
-   "fir",
-   "conifer",
-   "tree"
-  ]
- },
  "dead_tree": {
   "kind": "models",
   "id": "dead_tree_trunk",
