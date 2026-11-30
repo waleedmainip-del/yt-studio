@@ -1,0 +1,80 @@
+19:29:04 | INFO: Blender create Mesh node rubber_boots_LOD0.R
+19:29:04 | INFO: Blender create Mesh node rubber_boots_LOD0.L
+19:29:04 | INFO: Blender create Mesh node rubber_boots_LOD0.R
+19:29:04 | INFO: glTF import finished in 0.17s
+19:29:04 | INFO: Data are loaded, start creating Blender stuff
+19:29:04 | INFO: Blender create Mesh node Cylinder.003
+19:29:04 | INFO: glTF import finished in 0.09s
+19:29:04 | INFO: Data are loaded, start creating Blender stuff
+19:29:04 | INFO: Blender create Mesh node Circle.009
+19:29:04 | INFO: Blender create Mesh node Circle.012
+19:29:04 | INFO: Blender create Mesh node Circle.022
+19:29:04 | INFO: Blender create Mesh node Circle.023
+19:29:04 | INFO: Blender create Mesh node Circle.027
+19:29:04 | INFO: Blender create Mesh node Circle.001
+19:29:04 | INFO: Blender create Mesh node Circle.003
+19:29:04 | INFO: Blender create Mesh node Circle.002
+19:29:04 | INFO: Blender create Mesh node Circle.004
+19:29:04 | INFO: Blender create Mesh node Circle.005
+19:29:04 | INFO: glTF import finished in 0.19s
+19:29:04 | INFO: Data are loaded, start creating Blender stuff
+19:29:04 | INFO: Blender create Mesh node brass_vase_03
+19:29:04 | INFO: glTF import finished in 0.09s
+19:29:05 | INFO: Data are loaded, start creating Blender stuff
+19:29:05 | INFO: Blender create Mesh node Cube.001
+19:29:05 | INFO: glTF import finished in 0.09s
+19:29:05 | INFO: Data are loaded, start creating Blender stuff
+19:29:05 | INFO: Blender create Mesh node Cube.001
+19:29:05 | INFO: glTF import finished in 0.09s
+19:29:05 | INFO: Data are loaded, start creating Blender stuff
+19:29:05 | INFO: Blender create Mesh node Plane.005
+19:29:05 | INFO: Blender create Mesh node Plane.006
+19:29:05 | INFO: glTF import finished in 0.10s
+19:29:05 | INFO: Data are loaded, start creating Blender stuff
+19:29:05 | INFO: Blender create Mesh node Cube.004
+19:29:05 | INFO: Blender create Mesh node Cube.049
+19:29:05 | INFO: Blender create Mesh node Cube.050
+19:29:05 | INFO: Blender create Mesh node Cube.051
+19:29:05 | INFO: Blender create Mesh node Cube.052
+19:29:05 | INFO: Blender create Mesh node Cube.053
+19:29:05 | INFO: Blender create Mesh node Cube.054
+19:29:05 | INFO: Blender create Mesh node Cube.055
+19:29:05 | INFO: Blender create Mesh node Cube.056
+19:29:05 | INFO: Blender create Mesh node Cube.057
+19:29:05 | INFO: Blender create Mesh node Cube.058
+19:29:05 | INFO: Blender create Mesh node Cube.059
+19:29:05 | INFO: Blender create Mesh node Cube.060
+19:29:05 | INFO: Blender create Mesh node Cube.061
+19:29:05 | INFO: Blender create Mesh node Cube.062
+19:29:05 | INFO: Blender create Mesh node Cube.063
+19:29:05 | INFO: Blender create Mesh node Cube.064
+19:29:05 | INFO: Blender create Mesh node Cube.065
+19:29:05 | INFO: Blender create Mesh node Cube.066
+19:29:05 | INFO: Blender create Mesh node Cube.067
+19:29:05 | INFO: glTF import finished in 0.32s
+19:29:06 | INFO: Data are loaded, start creating Blender stuff
+19:29:06 | INFO: Blender create Mesh node Plane.004
+19:29:06 | INFO: Blender create Mesh node Plane.005
+19:29:06 | INFO: glTF import finished in 0.10s
+19:29:06 | INFO: Data are loaded, start creating Blender stuff
+19:29:06 | INFO: Blender create Mesh node Cube.009
+19:29:06 | INFO: glTF import finished in 0.15s
+19:29:06 | INFO: Data are loaded, start creating Blender stuff
+19:29:06 | INFO: Blender create Mesh node Cube.003
+19:29:07 | INFO: glTF import finished in 0.12s
+19:29:07 | INFO: Data are loaded, start creating Blender stuff
+19:29:07 | INFO: Blender create Mesh node Plane.002
+19:29:07 | INFO: Blender create Mesh node Plane.001
+19:29:07 | INFO: glTF import finished in 0.15s
+19:29:07 | INFO: Data are loaded, start creating Blender stuff
+19:29:07 | INFO: Blender create Mesh node minutes.001
+19:29:07 | INFO: Blender create Mesh node hub.001
+19:29:07 | INFO: Blender create Mesh node hours.001
+19:29:07 | INFO: Blender create Mesh node frame.001
+19:29:07 | INFO: glTF import finished in 0.12s
+BUILD 8.1s objects 1633
+00:08.933  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:09.175  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:46.251  render           | Saved: '/tmp/frames/SMR3/f01920.png'
+FRAME 1920 97.2s
+DONE 105.5s
