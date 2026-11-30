@@ -213,11 +213,15 @@ def sweater_prop(H,s=1):
     def b(e): obox((0,-.1,-.25),(.32,.05,.28),M('#8A1F2E',.95,kind='fabric'),.05,e); obox((0,-.16,-.25),(.32,.01,.04),M('#F2C14E',.9),0,e)
     return in_hand(H,s,b)
 def s_SWEATER():
-    E=home(); E['trunk']['lid'].rotation_euler=(R(-105),0,0); A,Am,D,W=fam(); sw=sweater_prop(Am,1)
+    E=home(); E['trunk']['lid'].rotation_euler=(R(-105),0,0); A,Am,D,W=fam(); sw=empty((0,0,0)); rm=M('#8A1F2E',.95,kind='fabric',sc=.5)
+    obox((0,0,0),(.46,.05,.42),rm,.06,sw); obox((0,-.055,-.3),(.46,.012,.05),M('#F2C14E',.9),0,sw); obox((0,-.055,-.12),(.46,.012,.03),M('#F2C14E',.9),0,sw); obox((0,-.06,.36),(.2,.012,.06),M('#F4E9C8',.9),0,sw)
+    for q in (-1,1): obox((q*.62,0,.12),(.2,.05,.3),rm,.05,sw,rot=(0,R(q*-35),0))
     def upd(t):
-        fam_idle(A,Am,D,W,t,skip='mw'); standp(Am,t,*SWA); fc(Am,'firm'); speak(Am,t,62,65,s=-1); look_at(Am,headw(W),.8)
-        k=ease(t/.3); Am['arm'][1].rotation_euler=(R(-100*k),0,R(14)); upright(sw,Am,1); standp(W,t,*SWW); fc(W,'worry'); look_at(W,sw.matrix_world.translation,.8)
-        c2(t,Am,W,frm=(0,-1),lens=30,tz=-.75)
+        fam_idle(A,Am,D,W,t,skip='mw'); standp(Am,t,*SWA); fc(Am,'firm'); speak(Am,t,62,65,s=-1,gesture=False); look_at(Am,headw(W),.8)
+        k=ease(t/.35); u=Am['u']; sw.location=root_mat(Am)@Vector((0,-L(.6,1.35,k)*u,L(2.6,3.55,k)*u)); c_=CAM.location; sw.rotation_euler=(0,0,R(face_dir(c_.x-sw.location.x,c_.y-sw.location.y)))
+        for q in (1,-1): arm_to(Am,q,sw.matrix_world@Vector((q*.4,0,.35)),k,base=(0,0,0))
+        standp(W,t,*SWW); fc(W,'worry'); look_at(W,sw.matrix_world.translation,.8)
+        cam2(t,(.1,-5.7,2.6),(.15,-5.3,2.55),(.15,-.15,1.85),28)
     return dict(upd=upd)
 SHOTS['SWEATER']=s_SWEATER
 def s_CLASS5():
@@ -393,7 +397,7 @@ SHOTS['BUZZ']=s_BUZZ
 def s_NAHI():
     MW=murree(); h=hasnain(.4,-.2,0)
     def upd(t):
-        snow_fall(MW,t); standp(h,t,.4,-.2,0); fc(h,'scream'); speak(h,t,406,406,gesture=False); hands_head(h,ease(t/.15)); h['root'].rotation_euler[0]=R(-8)
+        snow_fall(MW,t); standp(h,t,.4,-.2,0); fc(h,'scream'); talk(h,t,W_[406]['s'],W_[406]['e']+.3,shapes=('O','O','o','O'),rest='O'); hands_head(h,ease(t/.15)); h['root'].rotation_euler[0]=R(-8)
         SHAKE[0]=.03*(1-ease(t/1.0)); k=ease_out(t/.35); camset(LV((.4,-9.5,2.2),(.4,-3.1,2.45),k),(.4,-.2,2.35),L(24,34,k),8)
     return dict(upd=upd)
 SHOTS['NAHI']=s_NAHI
