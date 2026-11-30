@@ -1,0 +1,33 @@
+18:45:42 | INFO: Data are loaded, start creating Blender stuff
+18:45:42 | INFO: Blender create Mesh node modelShape.005
+18:45:42 | INFO: Blender create Mesh node modelShape.002
+18:45:42 | INFO: Blender create Mesh node modelShape
+18:45:42 | INFO: Blender create Mesh node medium.001
+18:45:42 | INFO: Blender create Mesh node modelShape.003
+18:45:42 | INFO: Blender create Mesh node mesh1-geometry.003
+18:45:43 | INFO: glTF import finished in 0.13s
+18:45:43 | INFO: Data are loaded, start creating Blender stuff
+18:45:43 | INFO: Blender create Mesh node dead_tree
+18:45:43 | INFO: glTF import finished in 0.21s
+BUILD 1.0s objects 826
+00:01.442  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:01.529  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+01:04.817  render           | Saved: '/tmp/frames/SN2/f00453.png'
+FRAME 453 63.3s
+02:06.543  render           | Saved: '/tmp/frames/SN2/f00454.png'
+FRAME 454 61.7s
+03:08.645  render           | Saved: '/tmp/frames/SN2/f00455.png'
+FRAME 455 62.0s
+04:10.554  render           | Saved: '/tmp/frames/SN2/f00456.png'
+FRAME 456 61.9s
+05:12.638  render           | Saved: '/tmp/frames/SN2/f00457.png'
+FRAME 457 62.0s
+06:14.268  render           | Saved: '/tmp/frames/SN2/f00458.png'
+FRAME 458 61.6s
+07:16.182  render           | Saved: '/tmp/frames/SN2/f00459.png'
+FRAME 459 61.9s
+08:18.264  render           | Saved: '/tmp/frames/SN2/f00460.png'
+FRAME 460 62.0s
