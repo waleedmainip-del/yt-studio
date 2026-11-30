@@ -1,0 +1,364 @@
+{
+ "book_encyclopedia_set_01": {
+  "id": "book_encyclopedia_set_01",
+  "kind": "models",
+  "files": {
+   "gltf": "book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf"
+  }
+ },
+ "decorative_book_set_01": {
+  "id": "decorative_book_set_01",
+  "kind": "models",
+  "files": {}
+ },
+ "hanging_picture_frame_01": {
+  "id": "hanging_picture_frame_01",
+  "kind": "models",
+  "files": {
+   "gltf": "hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf"
+  }
+ },
+ "hanging_picture_frame_02": {
+  "id": "hanging_picture_frame_02",
+  "kind": "models",
+  "files": {
+   "gltf": "hanging_picture_frame_02/hanging_picture_frame_02_1k.gltf"
+  }
+ },
+ "hanging_picture_frame_03": {
+  "id": "hanging_picture_frame_03",
+  "kind": "models",
+  "files": {
+   "gltf": "hanging_picture_frame_03/hanging_picture_frame_03_1k.gltf"
+  }
+ },
+ "standing_picture_frame_01": {
+  "id": "standing_picture_frame_01",
+  "kind": "models",
+  "files": {
+   "gltf": "standing_picture_frame_01/standing_picture_frame_01_1k.gltf"
+  }
+ },
+ "tea_set_01": {
+  "id": "tea_set_01",
+  "kind": "models",
+  "files": {
+   "gltf": "tea_set_01/tea_set_01_1k.gltf"
+  }
+ },
+ "shelf_01": {
+  "id": "Shelf_01",
+  "kind": "models",
+  "files": {
+   "gltf": "shelf_01/Shelf_01_1k.gltf"
+  }
+ },
+ "classicconsole_01": {
+  "id": "ClassicConsole_01",
+  "kind": "models",
+  "files": {
+   "gltf": "classicconsole_01/ClassicConsole_01_1k.gltf"
+  }
+ },
+ "ottoman_01": {
+  "id": "Ottoman_01",
+  "kind": "models",
+  "files": {
+   "gltf": "ottoman_01/Ottoman_01_1k.gltf"
+  }
+ },
+ "modern_ceiling_lamp_01": {
+  "id": "modern_ceiling_lamp_01",
+  "kind": "models",
+  "files": {
+   "gltf": "modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf"
+  }
+ },
+ "vintage_cabinet_01": {
+  "id": "vintage_cabinet_01",
+  "kind": "models",
+  "files": {
+   "gltf": "vintage_cabinet_01/vintage_cabinet_01_1k.gltf"
+  }
+ },
+ "modular_electricity_poles": {
+  "id": "modular_electricity_poles",
+  "kind": "models",
+  "files": {
+   "gltf": "modular_electricity_poles/modular_electricity_poles_1k.gltf"
+  }
+ },
+ "trashbag": {
+  "id": "trashbag",
+  "kind": "models",
+  "files": {
+   "gltf": "trashbag/trashbag_1k.gltf"
+  }
+ },
+ "water_manhole_cover": {
+  "id": "water_manhole_cover",
+  "kind": "models",
+  "files": {
+   "gltf": "water_manhole_cover/water_manhole_cover_1k.gltf"
+  }
+ },
+ "street_lamp_02": {
+  "id": "street_lamp_02",
+  "kind": "models",
+  "files": {
+   "gltf": "street_lamp_02/street_lamp_02_1k.gltf"
+  }
+ },
+ "old_tyre": {
+  "id": "old_tyre",
+  "kind": "models",
+  "files": {
+   "gltf": "old_tyre/old_tyre_1k.gltf"
+  }
+ },
+ "cardboard_box_01": {
+  "id": "cardboard_box_01",
+  "kind": "models",
+  "files": {
+   "gltf": "cardboard_box_01/cardboard_box_01_1k.gltf"
+  }
+ },
+ "street_rat": {
+  "id": "street_rat",
+  "kind": "models",
+  "files": {
+   "gltf": "street_rat/street_rat_1k.gltf"
+  }
+ },
+ "cashregister_01": {
+  "id": "CashRegister_01",
+  "kind": "models",
+  "files": {
+   "gltf": "cashregister_01/CashRegister_01_1k.gltf"
+  }
+ },
+ "steel_frame_shelves_01": {
+  "id": "steel_frame_shelves_01",
+  "kind": "models",
+  "files": {
+   "gltf": "steel_frame_shelves_01/steel_frame_shelves_01_1k.gltf"
+  }
+ },
+ "steel_frame_shelves_02": {
+  "id": "steel_frame_shelves_02",
+  "kind": "models",
+  "files": {
+   "gltf": "steel_frame_shelves_02/steel_frame_shelves_02_1k.gltf"
+  }
+ },
+ "steel_frame_shelves_03": {
+  "id": "steel_frame_shelves_03",
+  "kind": "models",
+  "files": {
+   "gltf": "steel_frame_shelves_03/steel_frame_shelves_03_1k.gltf"
+  }
+ },
+ "long_life_food": {
+  "id": "long_life_food",
+  "kind": "models",
+  "files": {
+   "gltf": "long_life_food/long_life_food_1k.gltf"
+  }
+ },
+ "multi_cleaner_bottle": {
+  "id": "multi_cleaner_bottle",
+  "kind": "models",
+  "files": {
+   "gltf": "multi_cleaner_bottle/multi_cleaner_bottle_1k.gltf"
+  }
+ },
+ "all_purpose_cleaner": {
+  "id": "all_purpose_cleaner",
+  "kind": "models",
+  "files": {
+   "gltf": "all_purpose_cleaner/all_purpose_cleaner_1k.gltf"
+  }
+ },
+ "bleach_bottle": {
+  "id": "bleach_bottle",
+  "kind": "models",
+  "files": {
+   "gltf": "bleach_bottle/bleach_bottle_1k.gltf"
+  }
+ },
+ "plastic_bottle_gallon": {
+  "id": "plastic_bottle_gallon",
+  "kind": "models",
+  "files": {
+   "gltf": "plastic_bottle_gallon/plastic_bottle_gallon_1k.gltf"
+  }
+ },
+ "wine_bottles_01": {
+  "id": "wine_bottles_01",
+  "kind": "models",
+  "files": {
+   "gltf": "wine_bottles_01/wine_bottles_01_1k.gltf"
+  }
+ },
+ "wetfloorsign_01": {
+  "id": "WetFloorSign_01",
+  "kind": "models",
+  "files": {
+   "gltf": "wetfloorsign_01/WetFloorSign_01_1k.gltf"
+  }
+ },
+ "korean_fire_extinguisher_01": {
+  "id": "korean_fire_extinguisher_01",
+  "kind": "models",
+  "files": {
+   "gltf": "korean_fire_extinguisher_01/korean_fire_extinguisher_01_1k.gltf"
+  }
+ },
+ "can_rusted": {
+  "id": "can_rusted",
+  "kind": "models",
+  "files": {
+   "gltf": "can_rusted/can_rusted_1k.gltf"
+  }
+ },
+ "metal_jerrycan": {
+  "id": "metal_jerrycan",
+  "kind": "models",
+  "files": {
+   "gltf": "metal_jerrycan/metal_jerrycan_1k.gltf"
+  }
+ },
+ "plastic_crate_02": {
+  "id": "plastic_crate_02",
+  "kind": "models",
+  "files": {
+   "gltf": "plastic_crate_02/plastic_crate_02_1k.gltf"
+  }
+ },
+ "cigarette_pack": {
+  "id": "cigarette_pack",
+  "kind": "models",
+  "files": {
+   "gltf": "cigarette_pack/cigarette_pack_1k.gltf"
+  }
+ },
+ "stone_fire_pit": {
+  "id": "stone_fire_pit",
+  "kind": "models",
+  "files": {
+   "gltf": "stone_fire_pit/stone_fire_pit_1k.gltf"
+  }
+ },
+ "dry_branches_medium_01": {
+  "id": "dry_branches_medium_01",
+  "kind": "models",
+  "files": {
+   "gltf": "dry_branches_medium_01/dry_branches_medium_01_1k.gltf"
+  }
+ },
+ "tree_stump_01": {
+  "id": "tree_stump_01",
+  "kind": "models",
+  "files": {
+   "gltf": "tree_stump_01/tree_stump_01_1k.gltf"
+  }
+ },
+ "tree_stump_02": {
+  "id": "tree_stump_02",
+  "kind": "models",
+  "files": {
+   "gltf": "tree_stump_02/tree_stump_02_1k.gltf"
+  }
+ },
+ "wooden_axe": {
+  "id": "wooden_axe",
+  "kind": "models",
+  "files": {
+   "gltf": "wooden_axe/wooden_axe_1k.gltf"
+  }
+ },
+ "hatchet": {
+  "id": "hatchet",
+  "kind": "models",
+  "files": {
+   "gltf": "hatchet/hatchet_1k.gltf"
+  }
+ },
+ "lantern_01": {
+  "id": "Lantern_01",
+  "kind": "models",
+  "files": {
+   "gltf": "lantern_01/Lantern_01_1k.gltf"
+  }
+ },
+ "modified_thermos": {
+  "id": "modified_thermos",
+  "kind": "models",
+  "files": {
+   "gltf": "modified_thermos/modified_thermos_1k.gltf"
+  }
+ },
+ "folding_wooden_stool": {
+  "id": "folding_wooden_stool",
+  "kind": "models",
+  "files": {
+   "gltf": "folding_wooden_stool/folding_wooden_stool_1k.gltf"
+  }
+ },
+ "fern_02": {
+  "id": "fern_02",
+  "kind": "models",
+  "files": {
+   "gltf": "fern_02/fern_02_1k.gltf"
+  }
+ },
+ "boulder_01": {
+  "id": "boulder_01",
+  "kind": "models",
+  "files": {
+   "gltf": "boulder_01/boulder_01_1k.gltf"
+  }
+ },
+ "pine_roots": {
+  "id": "pine_roots",
+  "kind": "models",
+  "files": {
+   "gltf": "pine_roots/pine_roots_1k.gltf"
+  }
+ },
+ "dead_tree_trunk_02": {
+  "id": "dead_tree_trunk_02",
+  "kind": "models",
+  "files": {
+   "gltf": "dead_tree_trunk_02/dead_tree_trunk_02_1k.gltf"
+  }
+ },
+ "pine_sapling_small": {
+  "id": "pine_sapling_small",
+  "kind": "models",
+  "files": {
+   "gltf": "pine_sapling_small/pine_sapling_small_1k.gltf"
+  }
+ },
+ "root_cluster_01": {
+  "id": "root_cluster_01",
+  "kind": "models",
+  "files": {
+   "gltf": "root_cluster_01/root_cluster_01_1k.gltf"
+  }
+ },
+ "shrub_01": {
+  "id": "shrub_01",
+  "kind": "models",
+  "files": {
+   "gltf": "shrub_01/shrub_01_1k.gltf"
+  }
+ },
+ "shrub_02": {
+  "id": "shrub_02",
+  "kind": "models",
+  "files": {
+   "gltf": "shrub_02/shrub_02_1k.gltf"
+  }
+ }
+}
