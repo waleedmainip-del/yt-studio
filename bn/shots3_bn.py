@@ -315,8 +315,8 @@ def SH_NIGHT(view):
     elif view=='FROZE':
         TW=wt('WHAT','FROZE')
         def upd(t):
-            reset(b); put_at(b,t,2.4,3.2,90,z=.025); son_desk(son,t); k=sm(t,.05,.3); face(b,mouth='O',brow=.06*k,eyes=L(1,1.35,k)); GEST(b,1,L(0,15,k),L(0,35,k)); GEST(b,-1,L(0,15,k),L(0,35,k))
-            z=sm(t,TW-.12,TW+.12); camset((L(2.72,2.68,z),L(1.25,2.1,z),L(1.72,1.66,z)),(2.38,3.2,1.58),L(28,40,z),4.0,focus=(2.4,3.2,1.58))
+            reset(b); put_at(b,t,2.4,3.2,90,z=.025); blink(b,t,force=0); son_desk(son,t); k=sm(t,.05,.3); face(b,mouth='O',brow=.06*k,eyes=L(1,1.35,k)); GEST(b,1,L(0,15,k),L(0,35,k)); GEST(b,-1,L(0,15,k),L(0,35,k))
+            q=ease(cl(t/dur('FROZE'))); z=sm(t,TW-.1,TW+.1); camset((L(3.95,3.75,z),L(3.08,3.14,z),1.7),(2.42,3.2,1.6),L(L(24,28,q),46,z),2.8,focus=(2.42,3.2,1.6))
     elif view=='AUR':
         T0=wt('AUR','AUR'); T1=wt('BETA','AUR',end=True)
         def upd(t):
