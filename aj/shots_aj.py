@@ -318,10 +318,10 @@ def SH_CORR(view):
         elif view=='JCONF':
             T0,T1=lt('J1','JCONF')
             def upd(t):
-                group(t); J['root'].rotation_euler[2]=R(-72); look_at(J,(17.2,-1.6,1.9),.7); talk(J,t,T0,T1,rest='smirk'); face(J,brow=.05,brow_r=6)
+                group(t); J['root'].rotation_euler[2]=R(-80); look_at(J,(17.2,-1.6,1.9),.7); talk(J,t,T0,T1,rest='smirk'); face(J,brow=.05,brow_r=6)
                 for s_ in (1,-1): GEST(J,s_,L(7,4,sm(t,.2,.6)),L(6,18,sm(t,.2,.6)))
                 J['root'].rotation_euler[0]=R(-5*sm(t,.2,.6)); J['head'].rotation_euler[0]+=R(-8*sm(t,.2,.6))
-                q=ease(cl(t/dur('JCONF'))); cf(J,d=L(3.2,1.4,q),lat=L(.5,.15,q),dz=L(-.6,-.1,q),lens=L(26,34,q),fs=3.0,tgt_dz=.15)
+                q=ease(cl(t/dur('JCONF'))); cf(J,d=L(2.6,1.4,q),lat=L(.25,.1,q),dz=L(-.5,-.1,q),lens=L(26,34,q),fs=3.0,tgt_dz=.15)
         elif view=='RING':
             def upd(t):
                 group(t,lean=.6); vib=.006*math.sin(t*90)*(int(t*2.2)%2==0); ph.location.x+=vib; ph.rotation_euler[2]+=R(4)*math.sin(t*70)*(int(t*2.2)%2==0)
