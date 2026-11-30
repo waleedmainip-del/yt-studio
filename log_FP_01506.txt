@@ -1,0 +1,43 @@
+18:36:59 | INFO: Data are loaded, start creating Blender stuff
+18:36:59 | INFO: Blender create Mesh node modelShape.005
+18:36:59 | INFO: Blender create Mesh node modelShape.002
+18:36:59 | INFO: Blender create Mesh node modelShape
+18:36:59 | INFO: Blender create Mesh node medium.001
+18:36:59 | INFO: Blender create Mesh node modelShape.003
+18:36:59 | INFO: Blender create Mesh node mesh1-geometry.003
+18:36:59 | INFO: glTF import finished in 0.14s
+18:36:59 | INFO: Data are loaded, start creating Blender stuff
+18:36:59 | INFO: Blender create Mesh node dead_tree
+18:36:59 | INFO: glTF import finished in 0.22s
+BUILD 0.6s objects 1150
+00:01.095  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:01.205  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+01:19.857  render           | Saved: '/tmp/frames/SFP/f01506.png'
+FRAME 1506 78.7s
+02:38.401  render           | Saved: '/tmp/frames/SFP/f01507.png'
+FRAME 1507 78.5s
+03:56.578  render           | Saved: '/tmp/frames/SFP/f01508.png'
+FRAME 1508 78.1s
+05:14.687  render           | Saved: '/tmp/frames/SFP/f01509.png'
+FRAME 1509 78.0s
+06:32.926  render           | Saved: '/tmp/frames/SFP/f01510.png'
+FRAME 1510 78.2s
+07:50.620  render           | Saved: '/tmp/frames/SFP/f01511.png'
+FRAME 1511 77.6s
+09:08.390  render           | Saved: '/tmp/frames/SFP/f01512.png'
+FRAME 1512 77.7s
+10:25.846  render           | Saved: '/tmp/frames/SFP/f01513.png'
+FRAME 1513 77.4s
+11:43.436  render           | Saved: '/tmp/frames/SFP/f01514.png'
+FRAME 1514 77.5s
+13:00.831  render           | Saved: '/tmp/frames/SFP/f01515.png'
+FRAME 1515 77.3s
+14:17.798  render           | Saved: '/tmp/frames/SFP/f01516.png'
+FRAME 1516 76.9s
+15:34.796  render           | Saved: '/tmp/frames/SFP/f01517.png'
+FRAME 1517 76.9s
+16:51.527  render           | Saved: '/tmp/frames/SFP/f01518.png'
+FRAME 1518 76.7s
