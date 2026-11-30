@@ -1,0 +1,32 @@
+BUILD 0.7s objects 1301
+00:01.156  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:01.395  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:03.093  render           | Saved: '/tmp/frames/SEND/f01977.png'
+FRAME 1977 121.8s
+04:04.488  render           | Saved: '/tmp/frames/SEND/f01978.png'
+FRAME 1978 121.4s
+06:05.132  render           | Saved: '/tmp/frames/SEND/f01979.png'
+FRAME 1979 120.6s
+08:06.056  render           | Saved: '/tmp/frames/SEND/f01980.png'
+FRAME 1980 120.9s
+10:05.754  render           | Saved: '/tmp/frames/SEND/f01981.png'
+FRAME 1981 119.7s
+12:06.769  render           | Saved: '/tmp/frames/SEND/f01982.png'
+FRAME 1982 121.0s
+14:07.106  render           | Saved: '/tmp/frames/SEND/f01983.png'
+FRAME 1983 120.3s
+16:09.146  render           | Saved: '/tmp/frames/SEND/f01984.png'
+FRAME 1984 122.0s
+18:11.793  render           | Saved: '/tmp/frames/SEND/f01985.png'
+FRAME 1985 122.6s
+20:12.596  render           | Saved: '/tmp/frames/SEND/f01986.png'
+FRAME 1986 120.8s
+22:12.302  render           | Saved: '/tmp/frames/SEND/f01987.png'
+FRAME 1987 119.7s
+24:12.283  render           | Saved: '/tmp/frames/SEND/f01988.png'
+FRAME 1988 119.9s
+26:12.244  render           | Saved: '/tmp/frames/SEND/f01989.png'
+FRAME 1989 119.9s
+28:11.890  render           | Saved: '/tmp/frames/SEND/f01990.png'
+FRAME 1990 119.6s
+DONE 1691.4s
