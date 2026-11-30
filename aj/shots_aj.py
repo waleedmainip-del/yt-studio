@@ -470,7 +470,7 @@ def SH_CLASS(view):
             kids_idle(t,lookat=(gx,gy,1.9)); stand_at(g,t,gx,gy,L(10,-5,sm(t,0,.5))); wave(g,t,1,sm(t,.1,.4)); face(g,mouth='grin',brow=.04)
             GEST(g,-1,10,14); bpy.context.view_layer.update(); hp=hand_pos(g,-1); place_case(sc,hp,0,90)
             cx=3.15 if view=='PRIYANKA' else 5.85; hp2=headpos(g); tag_face(tag,(hp2.x,hp2.y,hp2.z+.72),sm(t,.05,.35),yaw_to=(cx,.6))
-            camset((cx,.6,2.6),(4.5+(gx-4.5)*.3,6.0,1.95),28,5.0,focus=(gx,gy,1.8))
+            camset((cx,.6,2.6),((3.6 if view=='PRIYANKA' else 5.1),6.0,1.95),28,5.0,focus=(gx,gy,1.8))
     elif view=='ARYAN':
         a=ex['a']; tag=ex['tag']; sh_=ex['shirt']
         def upd(t):
