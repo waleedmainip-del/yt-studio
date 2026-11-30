@@ -1,0 +1,80 @@
+22:21:47 | INFO: Blender create Mesh node Circle.004
+22:21:47 | INFO: Blender create Mesh node Circle.005
+22:21:47 | INFO: glTF import finished in 0.16s
+22:21:47 | INFO: Data are loaded, start creating Blender stuff
+22:21:47 | INFO: Blender create Mesh node brass_vase_03
+22:21:47 | INFO: glTF import finished in 0.08s
+22:21:47 | INFO: Data are loaded, start creating Blender stuff
+22:21:47 | INFO: Blender create Mesh node Cube.001
+22:21:47 | INFO: glTF import finished in 0.08s
+22:21:47 | INFO: Data are loaded, start creating Blender stuff
+22:21:47 | INFO: Blender create Mesh node Cube.001
+22:21:48 | INFO: glTF import finished in 0.08s
+22:21:48 | INFO: Data are loaded, start creating Blender stuff
+22:21:48 | INFO: Blender create Mesh node Plane.005
+22:21:48 | INFO: Blender create Mesh node Plane.006
+22:21:48 | INFO: glTF import finished in 0.09s
+22:21:48 | INFO: Data are loaded, start creating Blender stuff
+22:21:48 | INFO: Blender create Mesh node Cube.004
+22:21:48 | INFO: Blender create Mesh node Cube.049
+22:21:48 | INFO: Blender create Mesh node Cube.050
+22:21:48 | INFO: Blender create Mesh node Cube.051
+22:21:48 | INFO: Blender create Mesh node Cube.052
+22:21:48 | INFO: Blender create Mesh node Cube.053
+22:21:48 | INFO: Blender create Mesh node Cube.054
+22:21:48 | INFO: Blender create Mesh node Cube.055
+22:21:48 | INFO: Blender create Mesh node Cube.056
+22:21:48 | INFO: Blender create Mesh node Cube.057
+22:21:48 | INFO: Blender create Mesh node Cube.058
+22:21:48 | INFO: Blender create Mesh node Cube.059
+22:21:48 | INFO: Blender create Mesh node Cube.060
+22:21:48 | INFO: Blender create Mesh node Cube.061
+22:21:48 | INFO: Blender create Mesh node Cube.062
+22:21:48 | INFO: Blender create Mesh node Cube.063
+22:21:48 | INFO: Blender create Mesh node Cube.064
+22:21:48 | INFO: Blender create Mesh node Cube.065
+22:21:48 | INFO: Blender create Mesh node Cube.066
+22:21:48 | INFO: Blender create Mesh node Cube.067
+22:21:48 | INFO: glTF import finished in 0.30s
+22:21:48 | INFO: Data are loaded, start creating Blender stuff
+22:21:48 | INFO: Blender create Mesh node Plane.004
+22:21:48 | INFO: Blender create Mesh node Plane.005
+22:21:49 | INFO: glTF import finished in 0.08s
+22:21:49 | INFO: Data are loaded, start creating Blender stuff
+22:21:49 | INFO: Blender create Mesh node Cube.009
+22:21:49 | INFO: glTF import finished in 0.09s
+22:21:49 | INFO: Data are loaded, start creating Blender stuff
+22:21:49 | INFO: Blender create Mesh node Cube.003
+22:21:49 | INFO: glTF import finished in 0.08s
+22:21:49 | INFO: Data are loaded, start creating Blender stuff
+22:21:49 | INFO: Blender create Mesh node Plane.002
+22:21:49 | INFO: Blender create Mesh node Plane.001
+22:21:49 | INFO: glTF import finished in 0.13s
+22:21:49 | INFO: Data are loaded, start creating Blender stuff
+22:21:49 | INFO: Blender create Mesh node minutes.001
+22:21:49 | INFO: Blender create Mesh node hub.001
+22:21:49 | INFO: Blender create Mesh node hours.001
+22:21:49 | INFO: Blender create Mesh node frame.001
+22:21:49 | INFO: glTF import finished in 0.09s
+BUILD 7.4s objects 1636
+00:07.888  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:08.140  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:36.230  render           | Saved: '/tmp/frames/SEND/f02103.png'
+FRAME 2103 148.2s
+05:03.103  render           | Saved: '/tmp/frames/SEND/f02104.png'
+FRAME 2104 146.8s
+07:30.005  render           | Saved: '/tmp/frames/SEND/f02105.png'
+FRAME 2105 146.9s
+09:57.010  render           | Saved: '/tmp/frames/SEND/f02106.png'
+FRAME 2106 147.0s
+12:24.293  render           | Saved: '/tmp/frames/SEND/f02107.png'
+FRAME 2107 147.2s
+14:51.339  render           | Saved: '/tmp/frames/SEND/f02108.png'
+FRAME 2108 147.0s
+17:18.315  render           | Saved: '/tmp/frames/SEND/f02109.png'
+FRAME 2109 146.9s
+19:45.631  render           | Saved: '/tmp/frames/SEND/f02110.png'
+FRAME 2110 147.3s
+22:13.119  render           | Saved: '/tmp/frames/SEND/f02111.png'
+FRAME 2111 147.5s
+DONE 1332.6s

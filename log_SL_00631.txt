@@ -1,0 +1,80 @@
+22:56:26 | INFO: Blender create Mesh node Circle.027
+22:56:26 | INFO: Blender create Mesh node Circle.001
+22:56:26 | INFO: Blender create Mesh node Circle.003
+22:56:26 | INFO: Blender create Mesh node Circle.002
+22:56:26 | INFO: Blender create Mesh node Circle.004
+22:56:26 | INFO: Blender create Mesh node Circle.005
+22:56:26 | INFO: glTF import finished in 0.16s
+22:56:26 | INFO: Data are loaded, start creating Blender stuff
+22:56:26 | INFO: Blender create Mesh node brass_vase_03
+22:56:26 | INFO: glTF import finished in 0.08s
+22:56:27 | INFO: Data are loaded, start creating Blender stuff
+22:56:27 | INFO: Blender create Mesh node Cube.001
+22:56:27 | INFO: glTF import finished in 0.08s
+22:56:27 | INFO: Data are loaded, start creating Blender stuff
+22:56:27 | INFO: Blender create Mesh node Cube.001
+22:56:27 | INFO: glTF import finished in 0.08s
+22:56:27 | INFO: Data are loaded, start creating Blender stuff
+22:56:27 | INFO: Blender create Mesh node Plane.005
+22:56:27 | INFO: Blender create Mesh node Plane.006
+22:56:27 | INFO: glTF import finished in 0.09s
+22:56:27 | INFO: Data are loaded, start creating Blender stuff
+22:56:27 | INFO: Blender create Mesh node Cube.004
+22:56:27 | INFO: Blender create Mesh node Cube.049
+22:56:27 | INFO: Blender create Mesh node Cube.050
+22:56:27 | INFO: Blender create Mesh node Cube.051
+22:56:27 | INFO: Blender create Mesh node Cube.052
+22:56:27 | INFO: Blender create Mesh node Cube.053
+22:56:27 | INFO: Blender create Mesh node Cube.054
+22:56:27 | INFO: Blender create Mesh node Cube.055
+22:56:27 | INFO: Blender create Mesh node Cube.056
+22:56:27 | INFO: Blender create Mesh node Cube.057
+22:56:27 | INFO: Blender create Mesh node Cube.058
+22:56:27 | INFO: Blender create Mesh node Cube.059
+22:56:27 | INFO: Blender create Mesh node Cube.060
+22:56:27 | INFO: Blender create Mesh node Cube.061
+22:56:27 | INFO: Blender create Mesh node Cube.062
+22:56:27 | INFO: Blender create Mesh node Cube.063
+22:56:27 | INFO: Blender create Mesh node Cube.064
+22:56:27 | INFO: Blender create Mesh node Cube.065
+22:56:27 | INFO: Blender create Mesh node Cube.066
+22:56:27 | INFO: Blender create Mesh node Cube.067
+22:56:27 | INFO: glTF import finished in 0.29s
+22:56:28 | INFO: Data are loaded, start creating Blender stuff
+22:56:28 | INFO: Blender create Mesh node Plane.004
+22:56:28 | INFO: Blender create Mesh node Plane.005
+22:56:28 | INFO: glTF import finished in 0.08s
+22:56:28 | INFO: Data are loaded, start creating Blender stuff
+22:56:28 | INFO: Blender create Mesh node Cube.009
+22:56:28 | INFO: glTF import finished in 0.08s
+22:56:28 | INFO: Data are loaded, start creating Blender stuff
+22:56:28 | INFO: Blender create Mesh node Cube.003
+22:56:28 | INFO: glTF import finished in 0.08s
+22:56:28 | INFO: Data are loaded, start creating Blender stuff
+22:56:28 | INFO: Blender create Mesh node Plane.002
+22:56:28 | INFO: Blender create Mesh node Plane.001
+22:56:28 | INFO: glTF import finished in 0.12s
+22:56:28 | INFO: Data are loaded, start creating Blender stuff
+22:56:28 | INFO: Blender create Mesh node minutes.001
+22:56:28 | INFO: Blender create Mesh node hub.001
+22:56:28 | INFO: Blender create Mesh node hours.001
+22:56:28 | INFO: Blender create Mesh node frame.001
+22:56:28 | INFO: glTF import finished in 0.09s
+BUILD 6.9s objects 1629
+00:07.421  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:07.643  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:01.366  render           | Saved: '/tmp/frames/SSL/f00631.png'
+FRAME 631 53.9s
+01:53.919  render           | Saved: '/tmp/frames/SSL/f00632.png'
+FRAME 632 52.5s
+02:46.443  render           | Saved: '/tmp/frames/SSL/f00633.png'
+FRAME 633 52.5s
+03:38.599  render           | Saved: '/tmp/frames/SSL/f00634.png'
+FRAME 634 52.1s
+04:31.348  render           | Saved: '/tmp/frames/SSL/f00635.png'
+FRAME 635 52.7s
+05:24.228  render           | Saved: '/tmp/frames/SSL/f00636.png'
+FRAME 636 52.9s
+06:17.000  render           | Saved: '/tmp/frames/SSL/f00637.png'
+FRAME 637 52.8s
+DONE 376.5s
