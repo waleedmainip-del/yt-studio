@@ -8,14 +8,14 @@ def girl(**k):
     d=dict(skin='#E8BFA0',hair='#17120F',brow_c='#17120F',top=BEIGE,trim='#C4B28A',pants=WHITE,shoes='#22242B',sole='#3A3A40',accent='#22242B',lashes=True,buttons='#B8A47C',h=.86); d.update(k); return d
 def boy(**k):
     d=dict(skin='#E2B592',hair='#17120F',brow_c='#17120F',top=WHITE,trim='#DCDCD6',pants=KHAKI,shoes='#22242B',sole='#3A3A40',accent='#22242B',buttons='#C9C9C2',h=.9); d.update(k); return d
-ZAINA=girl(skin='#EBC3A4',hairstyle='braid',h=.88)
-JASWANT=boy(skin='#E6B894',hairstyle='short',sash=BLACK_S,h=.92)
+ZAINA=girl(skin='#EBC3A4',hairstyle='braidfront',h=.88)
+JASWANT=boy(skin='#E6B894',hairstyle='messy',sash=BLACK_S,h=.92)
 NETIK=boy(skin='#8E5B3C',hair='#120E0C',brow_c='#120E0C',hairstyle='umbrella',sash=ORANGE_S,h=.9)
-SIMRITHI=girl(skin='#EDC6A8',hairstyle='halfup',sash=ORANGE_S,h=.81)
-DNK=dict(skin='#E0B08C',hair='#141110',brow_c='#141110',hairstyle='short',beard='#141110',mustache='#141110',top='#1E1E23',trim='#2C2C33',buttons='#4A4A52',pants='#6C6F78',shoes='#1A1A1E',sole='#2A2A2E',accent='#1A1A1E',watch=True,h=1.0)
+SIMRITHI=girl(skin='#EDC6A8',hairstyle='halfup',sash=ORANGE_S,h=.81,tie_c='#1B1B22')
+DNK=dict(skin='#E0B08C',hair='#141110',brow_c='#141110',hairstyle='quiff',beard='#141110',mustache='#141110',top='#1E1E23',trim='#2C2C33',buttons='#4A4A52',pants='#6C6F78',shoes='#1A1A1E',sole='#2A2A2E',accent='#1A1A1E',watch=True,h=1.0)
 ARYAN=dict(skin='#E6BB98',hair='#221A14',brow_c='#221A14',hairstyle='wavy',glasses=True,top='#F2A9C6',trim='#DE92B2',buttons='#F8E8EE',pants=WHITE,shoes='#3A2A1E',sole='#2A1E14',accent='#3A2A1E',h=.97)
-PRIYANKA=girl(skin='#E9C0A0',hairstyle='bob',h=.85)
-SINIHA=girl(skin='#EEC8AA',hairstyle='ponytail',tie_c='#C8302A',h=.84)
+PRIYANKA=girl(skin='#E9C0A0',hairstyle='longstraight',h=.85)
+SINIHA=girl(skin='#EEC8AA',hairstyle='longbangs',h=.84)
 _BH=['short','quiff','fringe','curly','short','quiff']; _GH=['ponytail','bob','bun','halfup','ponytail','bob']
 _SK=['#E6B894','#D9A47E','#EBC3A4','#C98F62','#E0AA80','#EDC6A8','#B98560','#E8BFA0']
 def student(i,female=None,**k):
@@ -468,7 +468,7 @@ def SH_CLASS(view):
         g=ex['g']; sc=ex['sc']; tag=ex['tag']; gx,gy=(2.55,5.6) if view=='PRIYANKA' else (6.45,5.6)
         def upd(t):
             kids_idle(t,lookat=(gx,gy,1.9)); stand_at(g,t,gx,gy,L(10,-5,sm(t,0,.5))); wave(g,t,1,sm(t,.1,.4)); face(g,mouth='grin',brow=.04)
-            GEST(g,-1,10,8); bpy.context.view_layer.update(); hp=hand_pos(g,-1); place_case(sc,hp,0,0)
+            GEST(g,-1,10,14); bpy.context.view_layer.update(); hp=hand_pos(g,-1); place_case(sc,hp,0,90)
             cx=3.15 if view=='PRIYANKA' else 5.85; hp2=headpos(g); tag_face(tag,(hp2.x,hp2.y,hp2.z+.72),sm(t,.05,.35),yaw_to=(cx,.6))
             camset((cx,.6,2.6),(4.5+(gx-4.5)*.3,6.0,1.95),28,5.0,focus=(gx,gy,1.8))
     elif view=='ARYAN':
