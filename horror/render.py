@@ -34,7 +34,7 @@ except Exception: pass
 c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transmission_bounces = 6; c.transparent_max_bounces = 24
 c.caustics_reflective = False; c.caustics_refractive = False; c.sample_clamp_indirect = 6; c.sample_clamp_direct = 0
 c.use_light_tree = True; c.use_animated_seed = True
-c.use_fast_gi = True; c.fast_gi_method = 'REPLACE'; c.ao_bounces_render = 1
+c.use_fast_gi = not os.environ.get('NOFASTGI'); c.fast_gi_method = 'REPLACE'; c.ao_bounces_render = 1
 try: sc.world.light_settings.distance = 3.0
 except Exception: pass
 if os.environ.get('NOSSS'):

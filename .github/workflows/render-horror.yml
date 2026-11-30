@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: horror-render
+  group: horror-render-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   render:

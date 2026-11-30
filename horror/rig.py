@@ -52,7 +52,7 @@ class Char:
         s.h = h; s.M = M; s.name = name
         if skin_fn is not None: skin_tex = skin_fn(h)
         h.build(name, M, skin_tex=skin_tex or A('skins', SK[sk][0], SK[sk][1]), tints=tints or {}, subsurf=subsurf, shift=(0, 0, -s.ground),
-                skin_rough=.3 if wet else None)
+                skin_rough=.42 if wet else None)
         b = h.b
         s.eye_idx = None
         for p in h.proxies:

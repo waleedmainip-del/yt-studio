@@ -115,7 +115,7 @@ def plant_feet(c, sp, stance=.12, back=0.0, yaw=0.0, pelvis_move=(0, 0, 0), knee
 def seated_typing(c, t, chairM, kb_world, seat_h):
     """Daniel sitting on the chair, hands on the laptop keyboard"""
     h = c.h; sp = {}
-    hip_rest = h.bone_pos('thigh_l')[2]
+    hip_rest = h.head[h.b.bidx['thigh_l']][2]
     drop = (seat_h + .085) - (hip_rest - c.ground)
     sp['pelvis'] = [('move', (0, .02, drop)), ('rx', -4)]
     sp['spine_01'] = [('rx', 10)]; sp['spine_02'] = [('rx', 5)]

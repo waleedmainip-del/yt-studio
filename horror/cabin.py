@@ -565,19 +565,24 @@ def ground():
 
 # ------------------------------------------------------------------ dawn extras: footprints
 def footprints():
-    """two pairs of wet muddy prints from the threshold into the hallway"""
-    wet = mat('wetprint', '#120D09', .06, coat=.7, spec=.8)
-    mud = mat('mudprint', '#3A2A1C', .4)
-    shoe = [(-.045, -.13), (-.05, -.05), (-.042, .04), (-.035, .11), (0, .135), (.035, .11), (.045, .04), (.05, -.05), (.045, -.13), (0, -.145)]
+    """two pairs of wet muddy prints from the threshold into the hallway (sole outline with heel gap + tread)"""
+    mud = mat('mudprint', '#3F2D1F', .3, coat=.35, spec=.6)
+    mud2 = mat('mudprint2', '#4A3726', .28, coat=.4, spec=.6)
+    sole = [(-.04, .02), (-.045, .06), (-.04, .1), (-.026, .128), (0, .136), (.026, .128), (.04, .1), (.045, .06), (.04, .02), (.032, -.01), (-.032, -.01)]
+    heel = [(-.034, -.04), (-.036, -.08), (-.028, -.115), (0, -.125), (.028, -.115), (.036, -.08), (.034, -.04)]
     for track, (dx, rot) in enumerate(((-.2, 4), (.22, -3))):
-        y = Y0 + WT + .2; k = 0
+        y = Y0 + WT + .2; kk = 0
         while y < HALL['y'] + 1.2:
-            side = 1 if k % 2 else -1
+            side = 1 if kk % 2 else -1
             x = DOOR['x'] + dx + side * .09 + (HALL['x0'] + HALL['x1'] - 2 * DOOR['x']) / 2 * min(1, (y - Y0) / (HALL['y'] - Y0)) * .8
-            fade = max(.15, 1 - (y - Y0) / 6.5)
-            pts = [(px * (1 + .05 * track), py) for px, py in shoe]
-            o = shape2d(pts, .0012, wet if fade > .4 else mud, T(x, y, Z0 + .0015) @ Rz(rot + rnd.uniform(-4, 4)) @ Rx(-90))
-            y += .36 + rnd.uniform(-.02, .03); k += 1
+            fade = max(.0, 1 - (y - Y0) / 6.0)
+            if fade < .12: break
+            sc = 1 + .05 * track
+            Mf = T(x, y, Z0 + .0012) @ Rz(rot + rnd.uniform(-4, 4)) @ Rx(-90) @ S(sc, 1, sc)
+            m_ = mud if fade > .45 else mud2
+            shape2d(sole, .001, m_, Mf, bevel=0)
+            shape2d(heel, .001, m_, Mf, bevel=0)
+            y += .36 + rnd.uniform(-.02, .03); kk += 1
 
 
 def build(dawn=False, door_open=0.0):

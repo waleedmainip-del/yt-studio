@@ -355,7 +355,7 @@ def skin_material(tex, tint=None, rough=None):
     t = N.new('ShaderNodeTexImage'); t.image = _img(tex)
     c = _tint_nodes(nt, t.outputs['Color'], tint)
     L.new(c, bs.inputs['Base Color'])
-    bs.inputs['Roughness'].default_value = rough or .46; bs.inputs['Specular IOR Level'].default_value = .4 if not rough else .6
+    bs.inputs['Roughness'].default_value = rough or .46; bs.inputs['Specular IOR Level'].default_value = .4 if not rough else .45
     bs.inputs['Subsurface Weight'].default_value = .18; bs.inputs['Subsurface Radius'].default_value = (1.0, .35, .2); bs.inputs['Subsurface Scale'].default_value = .012
     bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .12; bp.inputs['Distance'].default_value = .002
     L.new(t.outputs['Color'], bp.inputs['Height']); L.new(bp.outputs['Normal'], bs.inputs['Normal'])
