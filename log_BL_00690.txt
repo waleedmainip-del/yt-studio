@@ -1,0 +1,80 @@
+20:48:30 | INFO: Blender create Mesh node Circle.004
+20:48:30 | INFO: Blender create Mesh node Circle.005
+20:48:30 | INFO: glTF import finished in 0.13s
+20:48:30 | INFO: Data are loaded, start creating Blender stuff
+20:48:30 | INFO: Blender create Mesh node brass_vase_03
+20:48:30 | INFO: glTF import finished in 0.05s
+20:48:30 | INFO: Data are loaded, start creating Blender stuff
+20:48:30 | INFO: Blender create Mesh node Cube.001
+20:48:30 | INFO: glTF import finished in 0.05s
+20:48:30 | INFO: Data are loaded, start creating Blender stuff
+20:48:30 | INFO: Blender create Mesh node Cube.001
+20:48:30 | INFO: glTF import finished in 0.05s
+20:48:30 | INFO: Data are loaded, start creating Blender stuff
+20:48:30 | INFO: Blender create Mesh node Plane.005
+20:48:30 | INFO: Blender create Mesh node Plane.006
+20:48:30 | INFO: glTF import finished in 0.06s
+20:48:30 | INFO: Data are loaded, start creating Blender stuff
+20:48:30 | INFO: Blender create Mesh node Cube.004
+20:48:30 | INFO: Blender create Mesh node Cube.049
+20:48:30 | INFO: Blender create Mesh node Cube.050
+20:48:30 | INFO: Blender create Mesh node Cube.051
+20:48:30 | INFO: Blender create Mesh node Cube.052
+20:48:30 | INFO: Blender create Mesh node Cube.053
+20:48:30 | INFO: Blender create Mesh node Cube.054
+20:48:30 | INFO: Blender create Mesh node Cube.055
+20:48:30 | INFO: Blender create Mesh node Cube.056
+20:48:30 | INFO: Blender create Mesh node Cube.057
+20:48:30 | INFO: Blender create Mesh node Cube.058
+20:48:30 | INFO: Blender create Mesh node Cube.059
+20:48:30 | INFO: Blender create Mesh node Cube.060
+20:48:30 | INFO: Blender create Mesh node Cube.061
+20:48:30 | INFO: Blender create Mesh node Cube.062
+20:48:30 | INFO: Blender create Mesh node Cube.063
+20:48:30 | INFO: Blender create Mesh node Cube.064
+20:48:30 | INFO: Blender create Mesh node Cube.065
+20:48:30 | INFO: Blender create Mesh node Cube.066
+20:48:30 | INFO: Blender create Mesh node Cube.067
+20:48:30 | INFO: glTF import finished in 0.25s
+20:48:31 | INFO: Data are loaded, start creating Blender stuff
+20:48:31 | INFO: Blender create Mesh node Plane.004
+20:48:31 | INFO: Blender create Mesh node Plane.005
+20:48:31 | INFO: glTF import finished in 0.05s
+20:48:31 | INFO: Data are loaded, start creating Blender stuff
+20:48:31 | INFO: Blender create Mesh node Cube.009
+20:48:31 | INFO: glTF import finished in 0.05s
+20:48:31 | INFO: Data are loaded, start creating Blender stuff
+20:48:31 | INFO: Blender create Mesh node Cube.003
+20:48:31 | INFO: glTF import finished in 0.05s
+20:48:31 | INFO: Data are loaded, start creating Blender stuff
+20:48:31 | INFO: Blender create Mesh node Plane.002
+20:48:31 | INFO: Blender create Mesh node Plane.001
+20:48:31 | INFO: glTF import finished in 0.09s
+20:48:31 | INFO: Data are loaded, start creating Blender stuff
+20:48:31 | INFO: Blender create Mesh node minutes.001
+20:48:31 | INFO: Blender create Mesh node hub.001
+20:48:31 | INFO: Blender create Mesh node hours.001
+20:48:31 | INFO: Blender create Mesh node frame.001
+20:48:31 | INFO: glTF import finished in 0.06s
+BUILD 7.7s objects 1638
+00:08.409  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:08.712  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:21.838  render           | Saved: '/tmp/frames/SBL/f00690.png'
+FRAME 690 73.3s
+02:32.142  render           | Saved: '/tmp/frames/SBL/f00691.png'
+FRAME 691 70.3s
+03:42.574  render           | Saved: '/tmp/frames/SBL/f00692.png'
+FRAME 692 70.4s
+04:52.831  render           | Saved: '/tmp/frames/SBL/f00693.png'
+FRAME 693 70.2s
+06:03.581  render           | Saved: '/tmp/frames/SBL/f00694.png'
+FRAME 694 70.7s
+07:14.659  render           | Saved: '/tmp/frames/SBL/f00695.png'
+FRAME 695 71.0s
+08:24.277  render           | Saved: '/tmp/frames/SBL/f00696.png'
+FRAME 696 69.6s
+09:34.545  render           | Saved: '/tmp/frames/SBL/f00697.png'
+FRAME 697 70.2s
+10:47.132  render           | Saved: '/tmp/frames/SBL/f00698.png'
+FRAME 698 72.5s
+DONE 646.4s
