@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: kw-render-r1
+  group: kw-render-r2
   cancel-in-progress: false
 jobs:
   render:

@@ -432,8 +432,9 @@ def s_WALKOUT():
         walk_path(h,[(0,8.5),(0,3.0)],t,.35,DUR-.2,step=.5,arm=16); fc(h,'happy'); h['arm'][1].rotation_euler=(R(-78),0,R(10)); upright(ic,h,1)
         for H,kk in ((A,'A'),(Am,'M'),(D,'D'),(W,'W')): standp(H,t,*APF[kk]); fc(H,'wow')
         for i,H in enumerate(cr): standp(H,t,*CROWD[i])
-        kc=ease((t-ws(205)+.25)/.5)
-        camset(LV((-.4,-3.4,3.7),(.4,-.2,1.2),kc),LV((0,6.0,2.9),(h['root'].location.x,h['root'].location.y,.45),kc),L(30,30,kc),8)
+        TC=ws(205)-.12
+        if t<TC: camset((-.4,-3.4,3.7),(0,6.0,2.9),30,8)
+        else: q=ease((t-TC)/(DUR-TC)); hx,hy=h['root'].location.x,h['root'].location.y; camset((hx+.45,hy-L(2.1,1.8,q),1.0),(hx,hy,.45),30,8)
     return dict(upd=upd)
 SHOTS['WALKOUT']=s_WALKOUT
 def s_ICECREAM():
