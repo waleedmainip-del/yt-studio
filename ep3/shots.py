@@ -430,7 +430,7 @@ class EY:
         pos = Vector((1.5, 2.0, 1.4)); cam(ctx, pos, b + Vector((.45, 0, -1.2 + .6 * u)), 55 + 20 * u, t, 22, fstop=5.6, focus=20)
 
 
-@shot('EN', 61.40, TL.duration(), exposure=1.6, mist=(60, 300))
+@shot('EN', 61.40, 69.68, exposure=1.6, mist=(60, 300))
 class EN:
     """and now, nothing was: Noah, a tiny light in the dark - and the eyes behind him"""
     def setup(s, ctx):
