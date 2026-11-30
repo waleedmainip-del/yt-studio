@@ -1,0 +1,43 @@
+16:42:59 | INFO: Data are loaded, start creating Blender stuff
+16:42:59 | INFO: Blender create Mesh node modelShape.005
+16:42:59 | INFO: Blender create Mesh node modelShape.002
+16:42:59 | INFO: Blender create Mesh node modelShape
+16:42:59 | INFO: Blender create Mesh node medium.001
+16:42:59 | INFO: Blender create Mesh node modelShape.003
+16:42:59 | INFO: Blender create Mesh node mesh1-geometry.003
+16:42:59 | INFO: glTF import finished in 0.17s
+16:42:59 | INFO: Data are loaded, start creating Blender stuff
+16:42:59 | INFO: Blender create Mesh node dead_tree
+16:42:59 | INFO: glTF import finished in 0.26s
+BUILD 0.7s objects 1150
+00:01.367  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:01.474  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:44.318  render           | Saved: '/tmp/frames/SFP/f01478.png'
+FRAME 1478 102.9s
+03:27.252  render           | Saved: '/tmp/frames/SFP/f01479.png'
+FRAME 1479 102.9s
+05:10.112  render           | Saved: '/tmp/frames/SFP/f01480.png'
+FRAME 1480 102.8s
+06:52.545  render           | Saved: '/tmp/frames/SFP/f01481.png'
+FRAME 1481 102.4s
+08:35.229  render           | Saved: '/tmp/frames/SFP/f01482.png'
+FRAME 1482 102.6s
+10:17.944  render           | Saved: '/tmp/frames/SFP/f01483.png'
+FRAME 1483 102.7s
+12:00.618  render           | Saved: '/tmp/frames/SFP/f01484.png'
+FRAME 1484 102.6s
+13:43.751  render           | Saved: '/tmp/frames/SFP/f01485.png'
+FRAME 1485 103.1s
+15:26.332  render           | Saved: '/tmp/frames/SFP/f01486.png'
+FRAME 1486 102.5s
+17:09.008  render           | Saved: '/tmp/frames/SFP/f01487.png'
+FRAME 1487 102.6s
+18:51.633  render           | Saved: '/tmp/frames/SFP/f01488.png'
+FRAME 1488 102.6s
+20:33.961  render           | Saved: '/tmp/frames/SFP/f01489.png'
+FRAME 1489 102.3s
+22:16.447  render           | Saved: '/tmp/frames/SFP/f01490.png'
+FRAME 1490 102.4s
+23:58.409  render           | Saved: '/tmp/frames/SFP/f01491.png'
+FRAME 1491 101.9s
+DONE 1437.8s
