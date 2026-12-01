@@ -81,6 +81,11 @@ def eli(ctx):
 def eli_M(): return town.OBJ['shop_M'] @ T(-1.65, -2.95, 0) @ Rz(180)
 
 
+def face_w_thing(c):
+    h = c.h; i = h.b.bidx['head']
+    return c.c2w(h.G[i][:3, :3] @ (h.head[i] + np.array([0, -.09, .09])) + h.G[i][:3, 3])
+
+
 def thing_at(ctx, M):
     if 'thing' not in ctx.chars: ctx.chars['thing'] = pale_thing('thing', M)
     c = ctx.chars['thing']; c.M = M; return c
@@ -101,20 +106,24 @@ def eli_counter_pose(c, t, look_up=0.0, phone_hand=True, seed=2):
 AISLE = (-1.65,)
 
 
-@shot('H1', 0.0, 4.90, exposure=.55)
+@shot('H1', 0.0, 4.90, exposure=.47)
 class H1:
+    """the back aisle, lights dying - and a long grey face leans out from behind the last shelf"""
     def setup(s, ctx):
         st = store_on(ctx); s.st = st
-        s.k = thing_at(ctx, town.OBJ['shop_M'] @ T(-.05, 2.45, 0) @ Rz(-22))
+        s.k = thing_at(ctx, town.OBJ['shop_M'] @ T(-.6, 2.35, 0) @ Rz(-30))
+        s.rim = world.light('SPOT', SL((-1.0, 3.3, 3.2)), SL((-1.1, 2.3, 2.2)), 120, '#BFD4FF', .1, 'h1_rim'); s.rim.data.energy = 45; s.rim.data.spot_size = math.radians(40)
 
     def frame(s, ctx, t):
         s.st.flicker(t, t_on=0.0, dead_after=1.2)
-        peek = smooth((t - 2.2) / 1.6)
-        sp = thing_pose(s.k, t, hunch=1.2); head_look(sp, 0, -12, roll=-16 * peek)
-        s.k.apply(sp, ex_thing(t, .05), M=town.OBJ['shop_M'] @ T(-.45 + .6 * (1 - peek), 2.45, 0) @ Rz(-22))
+        peek = smooth((t - .6) / 1.8)
+        Mk = town.OBJ['shop_M'] @ T(-.55 - .5 * peek, 2.35, 0) @ Rz(-25 - 15 * peek)
+        sp = thing_pose(s.k, t, hunch=1.3 + .3 * peek, seed=6); head_look(sp, -10 * peek, -18, roll=-24 * peek)
+        s.k.apply(sp, ex_thing(t, .2 + .2 * smooth((t - 3.6) / .4)), M=Mk)
         u = ease(t / 4.9)
-        pos = SL((-1.65, -1.6 + 1.7 * u, 1.45)); tgt = SL((-1.2, 2.4, 1.75))
-        world.place_camera(ctx.cam, pos, tgt, lens=32, focus=(pos - tgt).length, fstop=2.8, shake=.004, t=t, seed=1)
+        f = face_w_thing(s.k)
+        pos = SL((-1.62, -1.2 + 1.5 * u, 1.55 + .1 * u)); tgt = f.lerp(SL((-1.5, 2.4, 1.6)), .3)
+        world.place_camera(ctx.cam, pos, tgt, lens=32 + 10 * u, focus=(pos - f).length, fstop=8, shake=.004, t=t, seed=1)
 
 
 @shot('T1', 4.90, 8.00, exposure=1.0, mist=(25, 260), glow=.9, store=False)

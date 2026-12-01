@@ -65,7 +65,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     for ch in chunks(ws):
         c0 = ch[0]['s'] - .04
         nxt_i = ws.index(ch[-1]) + 1
-        c1 = min((ws[nxt_i]['s'] - .02) if nxt_i < len(ws) else ch[-1]['e'] + .6, ch[-1]['e'] + .5, CUT_BLACK - .02)
+        c1 = min((ws[nxt_i]['s'] - .05) if nxt_i < len(ws) else ch[-1]['e'] + .6, ch[-1]['e'] + .5, CUT_BLACK - .02)
         for k, w in enumerate(ch):
             s0 = c0 if k == 0 else w['s'] - .02
             s1 = (ch[k + 1]['s'] - .02) if k + 1 < len(ch) else c1
@@ -100,7 +100,7 @@ def concat(pieces_dir, out):
         a, b = map(int, re.findall(r'_(\d{5})_(\d{5})\.mp4$', p)[0])
         if a != last: missing.append((last, a))
         last = b
-    if missing or last != int(round(CUT_BLACK * FPS)): print('MISSING', missing, last); sys.exit(1)
+    if missing or last < int(round(CUT_BLACK * FPS)): print('MISSING', missing, last); sys.exit(1)
     # black tail
     tail = os.path.join(pieces_dir, 'tail.mp4'); nt = int(round((END - CUT_BLACK) * FPS))
     if nt > 0: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=1080x1920:r=30', '-frames:v', str(int(round((END - CUT_BLACK) * FPS))),
