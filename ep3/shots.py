@@ -213,9 +213,9 @@ class C1:
 
     def frame(s, ctx, t):
         fire_on(t); creatures(ctx, t)
-        u = ease((t - s.t0) / (s.t1 - s.t0)); a = math.radians(-40 + 120 * u)
-        pos = Vector((.0, 0, 1.4)) + Vector((0, 1.1, 0)); tgt = Vector((math.cos(a) * 4.6, math.sin(a) * 4.6, 1.6))
-        cam(ctx, pos, tgt, 32, t, 7, fstop=4, focus=4.0)
+        u = ease((t - s.t0) / (s.t1 - s.t0)); b = math.radians(24 + 42 * u)
+        pos = Vector((-2.1 + .25 * u, -2.1 + .25 * u, 1.45)); tgt = pos + Vector((math.cos(b) * 7, math.sin(b) * 7, .05))
+        cam(ctx, pos, tgt, 24, t, 7, fstop=8, focus=6.0)
 
 
 @shot('C2', 26.35, 28.95, exposure=.6)
