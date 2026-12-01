@@ -1,0 +1,73 @@
+23:18:54 | INFO: Data are loaded, start creating Blender stuff
+23:18:54 | INFO: Blender create Mesh node modelShape.005
+23:18:54 | INFO: Blender create Mesh node modelShape.002
+23:18:54 | INFO: Blender create Mesh node modelShape
+23:18:54 | INFO: Blender create Mesh node medium.001
+23:18:54 | INFO: Blender create Mesh node modelShape.003
+23:18:54 | INFO: Blender create Mesh node mesh1-geometry.003
+23:18:54 | INFO: glTF import finished in 0.14s
+23:18:54 | INFO: Data are loaded, start creating Blender stuff
+23:18:54 | INFO: Blender create Mesh node dead_tree
+23:18:55 | INFO: glTF import finished in 0.23s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node texturedMesh.002
+23:18:55 | INFO: glTF import finished in 0.03s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node tt_01_rep.001
+23:18:55 | INFO: glTF import finished in 0.11s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node Plane.008
+23:18:55 | INFO: glTF import finished in 0.03s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node branches_b_dynamesh.001
+23:18:55 | INFO: Blender create Mesh node branches_b_dynamesh.002
+23:18:55 | INFO: Blender create Mesh node branches_b_dynamesh.003
+23:18:55 | INFO: glTF import finished in 0.06s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node Plane
+23:18:55 | INFO: glTF import finished in 0.04s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node Mesh.004
+23:18:55 | INFO: glTF import finished in 0.05s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node Mesh
+23:18:55 | INFO: Blender create Mesh node Mesh.002
+23:18:55 | INFO: glTF import finished in 0.09s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node tt_02_reproject.001
+23:18:55 | INFO: glTF import finished in 0.16s
+23:18:55 | INFO: Data are loaded, start creating Blender stuff
+23:18:55 | INFO: Blender create Mesh node fallen_log_5m_PROXY.002
+23:18:56 | INFO: glTF import finished in 0.18s
+23:18:56 | INFO: Data are loaded, start creating Blender stuff
+23:18:56 | INFO: Blender create Mesh node rock_PROXY_5m.002
+23:18:56 | INFO: glTF import finished in 0.22s
+23:18:56 | INFO: Data are loaded, start creating Blender stuff
+23:18:56 | INFO: Blender create Mesh node Plane.024
+23:18:56 | INFO: Blender create Mesh node Plane.029
+23:18:56 | INFO: Blender create Mesh node Plane.041
+23:18:56 | INFO: Blender create Mesh node Plane.036
+23:18:56 | INFO: glTF import finished in 0.09s
+23:18:56 | INFO: Data are loaded, start creating Blender stuff
+23:18:56 | INFO: Blender create Mesh node Plane.024
+23:18:56 | INFO: Blender create Mesh node Plane.044
+23:18:56 | INFO: Blender create Mesh node Plane.006
+23:18:56 | INFO: Blender create Mesh node Plane.059
+23:18:56 | INFO: glTF import finished in 0.04s
+23:18:56 | INFO: Data are loaded, start creating Blender stuff
+23:18:56 | INFO: Blender create Mesh node fgt_01.001
+23:18:56 | INFO: Blender create Mesh node fgt_02_rep.001
+23:18:56 | INFO: glTF import finished in 0.36s
+23:18:56 | INFO: Data are loaded, start creating Blender stuff
+23:18:56 | INFO: Blender create Mesh node pine_sapling_small_b
+23:18:57 | INFO: Blender create Mesh node pine_sapling_small_a
+23:18:57 | INFO: Blender create Mesh node pine_sapling_small_c
+23:18:57 | INFO: glTF import finished in 1.04s
+BUILD 3.4s objects 868
+00:03.917  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:05.013  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:57.821  render           | Saved: '/tmp/frames/SC1/f00788.png'
+FRAME 788 112.8s
+03:49.163  render           | Saved: '/tmp/frames/SC1/f00789.png'
+FRAME 789 111.2s
+DONE 228.6s
