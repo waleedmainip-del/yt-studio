@@ -1,0 +1,80 @@
+03:39:43 | INFO: Data are loaded, start creating Blender stuff
+03:39:43 | INFO: Blender create Mesh node Plane.008
+03:39:43 | INFO: glTF import finished in 0.03s
+03:39:43 | INFO: Data are loaded, start creating Blender stuff
+03:39:43 | INFO: Blender create Mesh node branches_b_dynamesh.001
+03:39:43 | INFO: Blender create Mesh node branches_b_dynamesh.002
+03:39:43 | INFO: Blender create Mesh node branches_b_dynamesh.003
+03:39:43 | INFO: glTF import finished in 0.06s
+03:39:43 | INFO: Data are loaded, start creating Blender stuff
+03:39:43 | INFO: Blender create Mesh node Plane
+03:39:43 | INFO: glTF import finished in 0.04s
+03:39:43 | INFO: Data are loaded, start creating Blender stuff
+03:39:43 | INFO: Blender create Mesh node Mesh.004
+03:39:43 | INFO: glTF import finished in 0.05s
+03:39:44 | INFO: Data are loaded, start creating Blender stuff
+03:39:44 | INFO: Blender create Mesh node Mesh
+03:39:44 | INFO: Blender create Mesh node Mesh.002
+03:39:44 | INFO: glTF import finished in 0.08s
+03:39:44 | INFO: Data are loaded, start creating Blender stuff
+03:39:44 | INFO: Blender create Mesh node tt_02_reproject.001
+03:39:44 | INFO: glTF import finished in 0.14s
+03:39:44 | INFO: Data are loaded, start creating Blender stuff
+03:39:44 | INFO: Blender create Mesh node fallen_log_5m_PROXY.002
+03:39:44 | INFO: glTF import finished in 0.16s
+03:39:44 | INFO: Data are loaded, start creating Blender stuff
+03:39:44 | INFO: Blender create Mesh node rock_PROXY_5m.002
+03:39:44 | INFO: glTF import finished in 0.19s
+03:39:44 | INFO: Data are loaded, start creating Blender stuff
+03:39:44 | INFO: Blender create Mesh node Plane.024
+03:39:44 | INFO: Blender create Mesh node Plane.029
+03:39:44 | INFO: Blender create Mesh node Plane.041
+03:39:44 | INFO: Blender create Mesh node Plane.036
+03:39:44 | INFO: glTF import finished in 0.08s
+03:39:44 | INFO: Data are loaded, start creating Blender stuff
+03:39:44 | INFO: Blender create Mesh node Plane.024
+03:39:44 | INFO: Blender create Mesh node Plane.044
+03:39:44 | INFO: Blender create Mesh node Plane.006
+03:39:44 | INFO: Blender create Mesh node Plane.059
+03:39:44 | INFO: glTF import finished in 0.04s
+03:39:44 | INFO: Data are loaded, start creating Blender stuff
+03:39:44 | INFO: Blender create Mesh node fgt_01.001
+03:39:44 | INFO: Blender create Mesh node fgt_02_rep.001
+03:39:45 | INFO: glTF import finished in 0.31s
+03:39:45 | INFO: Data are loaded, start creating Blender stuff
+03:39:45 | INFO: Blender create Mesh node pine_sapling_small_b
+03:39:45 | INFO: Blender create Mesh node pine_sapling_small_a
+03:39:45 | INFO: Blender create Mesh node pine_sapling_small_c
+03:39:46 | INFO: glTF import finished in 0.92s
+BUILD 3.0s objects 868
+00:03.995  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:04.982  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:40.283  render           | Saved: '/tmp/frames/SC1/f00732.png'
+FRAME 732 95.3s
+03:10.742  render           | Saved: '/tmp/frames/SC1/f00733.png'
+FRAME 733 90.3s
+04:40.810  render           | Saved: '/tmp/frames/SC1/f00734.png'
+FRAME 734 89.9s
+06:11.021  render           | Saved: '/tmp/frames/SC1/f00735.png'
+FRAME 735 90.0s
+07:42.311  render           | Saved: '/tmp/frames/SC1/f00736.png'
+FRAME 736 91.1s
+09:12.582  render           | Saved: '/tmp/frames/SC1/f00737.png'
+FRAME 737 90.1s
+10:43.551  render           | Saved: '/tmp/frames/SC1/f00738.png'
+FRAME 738 90.8s
+12:15.291  render           | Saved: '/tmp/frames/SC1/f00739.png'
+FRAME 739 91.5s
+13:46.186  render           | Saved: '/tmp/frames/SC1/f00740.png'
+FRAME 740 90.7s
+15:16.742  render           | Saved: '/tmp/frames/SC1/f00741.png'
+FRAME 741 90.4s
+16:46.649  render           | Saved: '/tmp/frames/SC1/f00742.png'
+FRAME 742 89.7s
+18:15.816  render           | Saved: '/tmp/frames/SC1/f00743.png'
+FRAME 743 89.0s
+19:45.013  render           | Saved: '/tmp/frames/SC1/f00744.png'
+FRAME 744 89.0s
+21:14.104  render           | Saved: '/tmp/frames/SC1/f00745.png'
+FRAME 745 88.9s
+DONE 1273.1s
