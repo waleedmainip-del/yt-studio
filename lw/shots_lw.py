@@ -452,7 +452,7 @@ def s_PAIT():
         seat_all(F,t,'calm'); W_=F['W']; at(P,t,'firm',look=W_['root'].location+Vector((0,0,1.1))); speak(P,t,180,186,gesture=False)
         k=tl(t,ws(182)-.2,ws(182)+.05); arm_to(P,1,Vector((.0,5.62,1.22)),k,base=(0,0,0))
         fc(W_,'shock' if k>.5 else 'calm'); W_['root'].rotation_euler[0]=R(-9*k); look_at(W_,headw(P),1.0)
-        camset((-1.3,2.9,2.1),(.45,5.3,1.55),26,8)
+        camset((-1.0,4.35,2.0),(.5,5.3,1.5),24,8)
     return dict(upd=upd)
 SHOTS['PAIT']=s_PAIT
 def s_THINFAT():
