@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: lw-render-r3
+  group: lw-render-r4
   cancel-in-progress: false
 jobs:
   render:

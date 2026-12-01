@@ -400,7 +400,7 @@ def s_PERFUME():
         standp(W_,t,1.6,2.4,15); u=W_['u']; m=root_mat(W_); upright(pf,W_,1)
         sp=t<ws(161); a=t*9
         arm_to(W_,1,m@Vector(((.6+.5*math.sin(a))*u,-1.4*u,(3.2+1.2*math.cos(a*.7))*u)) if sp else m@Vector((.9*u,-.9*u,2.3*u)),1.0,base=(0,0,0))
-        if sp: fc(W_,'happy')
+        if sp: fc(W_,'happy'); W_['arm'][-1].rotation_euler=(R(-10),R(8),0)
         else:
             fc(W_,'smug'); arm_to(W_,-1,m@Vector((-.35*u,-.65*u,4.0*u)),tl(t,ws(161),ws(161)+.25),base=(0,0,0)); W_['root'].rotation_euler[0]=R(-4)
         walk_path(Z,[(-1.4,1.6),(.2,1.0)],t,.2,1.6,ease_out_=.4); fc(Z,'sick'); 
@@ -556,8 +556,9 @@ def s_SARBARAH():
     D=lane_lw(fogk=.93,fogd=20.0); V=cd70(LB[0],LB[1],0); F=lane_fam('AWZM')
     def upd(t):
         A=F['A']; at(A,t,'firm',look=headw(F['W'])); speak(A,t,255,262,gesture=False); m=root_mat(A); u=A['u']
+        A['arm'][-1].rotation_euler=(0,0,0)
         if t<ws(260)-.1: arm_to(A,1,m@Vector((.25*u,-.75*u,3.4*u)),tl(t,.1,.35),base=(0,0,0)); A['root'].rotation_euler[0]=R(-6*tl(t,.1,.35))
-        else: arm_to(A,-1,Vector((-.35,LB[1],1.25)),tl(t,ws(260)-.1,ws(260)+.2),base=(0,0,0)); look_at(A,(-.3,LB[1],1.2),.8)
+        else: A['arm'][1].rotation_euler=(0,0,0); arm_to(A,-1,Vector((-.35,LB[1],1.25)),tl(t,ws(260)-.1,ws(260)+.2),base=(0,0,0)); look_at(A,(-.3,LB[1],1.2),.8)
         for k_ in 'WZM': at(F[k_],t,'flat',look=headw(A))
         camset((-.35,-1.25,2.05),tuple(headw(A)+Vector((0,0,-.5))),24,8)
     return dict(upd=upd)
@@ -677,6 +678,8 @@ def s_LEFT():
     def upd(t):
         y=4.0+2.2*t; sw=math.sin(t*5.0)*tl(t,.3,1.6); x=.9+.45*sw; bike_roll(V,x,y,90+9*math.cos(t*5.0)*tl(t,.3,1.6),y)
         ride3(V,A,Z,W_,t); fc(A,'worry'); A['head'].rotation_euler[2]=R(-20*sw)
+        for H_ in (W_,Z):
+            for s_ in (1,-1): H_['arm'][s_].rotation_euler=(R(-12),0,0)
         sp=t<ws(315)-.05; tg=V['root'].matrix_world@Vector((1.2,2.6 if sp else -2.6,2.0))
         arm_to(W_,1 if sp else -1,tg,1.0,base=(0,0,0)); fc(W_,'shout'); speak(W_,t,313,316,gesture=False); look_at(W_,tg,.7)
         arm_to(Z,-1 if sp else 1,V['root'].matrix_world@Vector((1.4,-2.4 if sp else 2.4,1.8)),tl(t,ws(315),ws(315)+.2),base=(0,0,0)); fc(Z,'worry')
@@ -765,7 +768,7 @@ def s_JIAYAN():
     steam((7.4,6.0,1.35),0,DUR,n=12,seed=7,size=.09)
     def upd(t):
         standp(Pw,t,7.2,2.4,-60); speak(Pw,t,349,357,s=1,gesture=False); fc(Pw,'happy' if t<ws(355) else 'laugh'); u=Pw['u']; m=root_mat(Pw)
-        if t<ws(352): arms_up(Pw,.55,t,spread=55)
+        if t<ws(352): arms_up(Pw,.55,t,spread=55); ps.scale=(0,0,0)
         else:
             k=popk(t,ws(355)-.1); ps.scale=(k,k,k) if k>0 else (0,0,0); arm_to(Pw,1,m@Vector((.7*u,-1.6*u,3.6*u)),tl(t,ws(352),ws(352)+.3),base=(0,0,0)); upright(ps,Pw,1)
             arm_to(Pw,-1,m@Vector((-.9*u,-1.5*u,3.3*u)),tl(t,ws(352),ws(352)+.3),base=(0,0,0))
@@ -806,7 +809,7 @@ def s_CHUTTI():
         k=tl(t,.0,.8)
         for H in (Z,W_): look_at(H,headw(A),k); fc(H,'flat'); H['root'].rotation_euler[2]+=0
         speak(W_,t,373,376,gesture=False); fc(A,'smug'); A['head'].rotation_euler[1]=R(-8); look_at(A,headw(W_),.6)
-        A['arm'][-1].rotation_euler=(R(-140),R(-20),0) if t>ws(375) else A['arm'][-1].rotation_euler
+        A['arm'][-1].rotation_euler=(R(-140),R(-20),0) if t>ws(375) else (0,0,0)
         camset((7.5,-.1,2.35),(4.85,-.15,2.0),22,8)
     return dict(upd=upd)
 SHOTS['CHUTTI']=s_CHUTTI
