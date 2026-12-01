@@ -1,0 +1,80 @@
+02:39:05 | INFO: Blender create Mesh node tt_01_rep.001
+02:39:05 | INFO: glTF import finished in 0.10s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node Plane.008
+02:39:05 | INFO: glTF import finished in 0.03s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node branches_b_dynamesh.001
+02:39:05 | INFO: Blender create Mesh node branches_b_dynamesh.002
+02:39:05 | INFO: Blender create Mesh node branches_b_dynamesh.003
+02:39:05 | INFO: glTF import finished in 0.06s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node Plane
+02:39:05 | INFO: glTF import finished in 0.03s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node Mesh.004
+02:39:05 | INFO: glTF import finished in 0.05s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node Mesh
+02:39:05 | INFO: Blender create Mesh node Mesh.002
+02:39:05 | INFO: glTF import finished in 0.08s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node tt_02_reproject.001
+02:39:05 | INFO: glTF import finished in 0.14s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node fallen_log_5m_PROXY.002
+02:39:05 | INFO: glTF import finished in 0.16s
+02:39:05 | INFO: Data are loaded, start creating Blender stuff
+02:39:05 | INFO: Blender create Mesh node rock_PROXY_5m.002
+02:39:06 | INFO: glTF import finished in 0.19s
+02:39:06 | INFO: Data are loaded, start creating Blender stuff
+02:39:06 | INFO: Blender create Mesh node Plane.024
+02:39:06 | INFO: Blender create Mesh node Plane.029
+02:39:06 | INFO: Blender create Mesh node Plane.041
+02:39:06 | INFO: Blender create Mesh node Plane.036
+02:39:06 | INFO: glTF import finished in 0.08s
+02:39:06 | INFO: Data are loaded, start creating Blender stuff
+02:39:06 | INFO: Blender create Mesh node Plane.024
+02:39:06 | INFO: Blender create Mesh node Plane.044
+02:39:06 | INFO: Blender create Mesh node Plane.006
+02:39:06 | INFO: Blender create Mesh node Plane.059
+02:39:06 | INFO: glTF import finished in 0.04s
+02:39:06 | INFO: Data are loaded, start creating Blender stuff
+02:39:06 | INFO: Blender create Mesh node fgt_01.001
+02:39:06 | INFO: Blender create Mesh node fgt_02_rep.001
+02:39:06 | INFO: glTF import finished in 0.32s
+02:39:06 | INFO: Data are loaded, start creating Blender stuff
+02:39:06 | INFO: Blender create Mesh node pine_sapling_small_b
+02:39:06 | INFO: Blender create Mesh node pine_sapling_small_a
+02:39:07 | INFO: Blender create Mesh node pine_sapling_small_c
+02:39:07 | INFO: glTF import finished in 0.93s
+BUILD 3.5s objects 878
+00:03.917  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:04.016  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:21.908  render           | Saved: '/tmp/frames/SD2/f01218.png'
+FRAME 1218 77.9s
+02:39.374  render           | Saved: '/tmp/frames/SD2/f01219.png'
+FRAME 1219 77.4s
+03:56.446  render           | Saved: '/tmp/frames/SD2/f01220.png'
+FRAME 1220 77.0s
+05:13.565  render           | Saved: '/tmp/frames/SD2/f01221.png'
+FRAME 1221 77.1s
+06:30.494  render           | Saved: '/tmp/frames/SD2/f01222.png'
+FRAME 1222 76.9s
+07:47.127  render           | Saved: '/tmp/frames/SD2/f01223.png'
+FRAME 1223 76.6s
+09:03.928  render           | Saved: '/tmp/frames/SD2/f01224.png'
+FRAME 1224 76.7s
+10:20.205  render           | Saved: '/tmp/frames/SD2/f01225.png'
+FRAME 1225 76.2s
+11:36.692  render           | Saved: '/tmp/frames/SD2/f01226.png'
+FRAME 1226 76.4s
+12:53.435  render           | Saved: '/tmp/frames/SD2/f01227.png'
+FRAME 1227 76.7s
+14:09.869  render           | Saved: '/tmp/frames/SD2/f01228.png'
+FRAME 1228 76.4s
+15:26.661  render           | Saved: '/tmp/frames/SD2/f01229.png'
+FRAME 1229 76.7s
+16:43.367  render           | Saved: '/tmp/frames/SD2/f01230.png'
+FRAME 1230 76.6s
+DONE 1002.9s
