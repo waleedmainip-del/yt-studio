@@ -62,6 +62,12 @@ RING = [(a, i) for i, a in enumerate((15, 72, 128, 190, 245, 300))]
 
 
 def creatures(ctx, t):
+    import forest_set
+    if 'ring_fill' not in forest_set.OBJ:
+        L = world.light('AREA', (0, 0, 5.5), (0, 0, 0), 0, '#FF9A5A', 10.0, 'ring_fill'); L.visible_glossy = False
+        forest_set.OBJ['ring_fill'] = L
+        rim = world.light('SUN', Vector((.3, 1.0, .35)) * 50, (0, 0, 0), .9, '#9DB4F0', 2.0, 'shape_rim'); forest_set.OBJ['shape_rim'] = rim
+    forest_set.OBJ['ring_fill'].data.energy = .15 * forest_set.OBJ['fire_light'].data.energy
     out = []
     for ang, i in RING:
         key = 'cr%d' % i
@@ -118,7 +124,7 @@ def cam(ctx, pos, tgt, lens, t, seed, fstop=2.8, focus=None, shake=.004):
 
 
 # =================================================================== shots
-@shot('H1', 0.0, 4.95, exposure=.8)
+@shot('H1', 0.0, 4.95, exposure=1.0, fog=(.045, .055, .08), mist=(3.5, 24))
 class H1:
     """across a dying fire: Noah - and pale shapes at the edge of the light behind him"""
     def setup(s, ctx): s.c = noah(ctx)
@@ -129,7 +135,7 @@ class H1:
         c = s.c; sp = seated(c, t); forearms_on_knees(c, sp); head_look(sp, 0, 10)
         c.apply(sp, ex_fear(t, .55, (1.4, 3.9), mouth=.1), M=NOAH_M, gaze=(0, 8))
         f = face_w(c); u = ease(t / 4.95)
-        pos = Vector((.25, -1.15 + .25 * u, .42)); cam(ctx, pos, f + Vector((0, 0, .15)), 40, t, 1, fstop=2.4, focus=(pos - f).length)
+        pos = Vector((-1.5 + .15 * u, -.55 + .25 * u, .95)); cam(ctx, pos, f + Vector((.25, .35, .25)), 30, t, 1, fstop=11, focus=(pos - f).length + 1.0)
 
 
 @shot('F1', 4.95, 8.15, exposure=1.6, mist=(60, 300))
@@ -200,7 +206,7 @@ class N3:
         f = face_w(c); pos = f + Vector((.05, -.7, -.05)); cam(ctx, pos, f, 60, t, 6, fstop=2.0)
 
 
-@shot('C1', 20.65, 26.35, exposure=.75)
+@shot('C1', 20.65, 26.35, exposure=.9)
 class C1:
     """tall shapes just outside the firelight; not moving; waiting"""
     def setup(s, ctx): pass
@@ -263,7 +269,7 @@ class BurnItem:
     def burn_frame(s, ctx, t, obj, seed):
         fire_on(t); u = ease((t - s.t0) / (s.t1 - s.t0))
         obj.matrix_world = s.M0 @ S(1, 1, max(.2, 1 - .5 * u))
-        pos = Vector((.35, -.55 + .1 * u, .45)); cam(ctx, pos, (0, 0, .18), 50, t, seed, fstop=2.0)
+        pos = Vector((.8, -1.15 + .15 * u, .95)); cam(ctx, pos, (0, 0, .25), 45, t, seed, fstop=8)
 
 
 @shot('B2', 33.35, 34.15, exposure=.65)
@@ -276,12 +282,12 @@ class B2(BurnItem):
     def frame(s, ctx, t): s.burn_frame(ctx, t, s.o, 11)
 
 
-@shot('B3', 34.15, 35.25, exposure=.65)
+@shot('B3', 34.15, 35.25, exposure=.55)
 class B3(BurnItem):
     """his backpack"""
     def setup(s, ctx):
         s.M0 = T(-.05, .05, .25) @ Rz(30) @ Ry(20)
-        s.o = rbox((.32, .2, .42), mat('pack', '#2E4A3A', .85, kind='fabric', sc=2), s.M0, bevel=.06)
+        s.o = rbox((.32, .2, .42), mat('pack', '#1C2B22', .9, kind='fabric', sc=5), s.M0, bevel=.06)
 
     def frame(s, ctx, t): s.burn_frame(ctx, t, s.o, 12)
 
@@ -308,10 +314,12 @@ class D1:
         pos = Vector((.0, -1.05 + .2 * u, .62)); cam(ctx, pos, (0, 0, .2), 55, t, 14, fstop=5.6)
 
 
-@shot('D2', 39.30, 42.20, exposure=.9)
+@shot('D2', 39.30, 42.20, exposure=1.5)
 class D2:
     """and the forest went completely silent"""
-    def setup(s, ctx): s.c = noah(ctx, jacket=False)
+    def setup(s, ctx):
+        s.c = noah(ctx, jacket=False)
+        s.moonkey = world.light('AREA', NOAH_M @ Vector((.9, -1.2, 2.2)), NOAH_M @ Vector((0, 0, 1.1)), 6, '#8FA6E0', 1.0, 'moonkey')
 
     def frame(s, ctx, t):
         fire_on(t); c = s.c; sp = seated(c, t, lean=8); forearms_on_knees(c, sp); head_look(sp, 0, 4)
