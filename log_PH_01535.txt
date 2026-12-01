@@ -1,0 +1,80 @@
+00:02:16 | INFO: Blender create Mesh node Cube.002
+00:02:16 | INFO: Blender create Mesh node Cube.004
+00:02:16 | INFO: Blender create Mesh node Cube.005
+00:02:16 | INFO: glTF import finished in 0.10s
+00:02:16 | INFO: Data are loaded, start creating Blender stuff
+00:02:16 | INFO: Blender create Mesh node Cube
+00:02:16 | INFO: glTF import finished in 0.08s
+00:02:16 | INFO: Data are loaded, start creating Blender stuff
+00:02:16 | INFO: Blender create Mesh node Cube.003
+00:02:16 | INFO: Blender create Mesh node Cylinder.002
+00:02:16 | INFO: Blender create Mesh node Cylinder.004
+00:02:16 | INFO: Blender create Mesh node Cube.006
+00:02:16 | INFO: glTF import finished in 0.09s
+00:02:17 | INFO: Data are loaded, start creating Blender stuff
+00:02:17 | INFO: Blender create Mesh node Circle
+00:02:17 | INFO: Blender create Mesh node Circle.005
+00:02:17 | INFO: Blender create Mesh node Circle.008
+00:02:17 | INFO: Blender create Mesh node Circle.012
+00:02:17 | INFO: glTF import finished in 0.17s
+00:02:17 | INFO: Data are loaded, start creating Blender stuff
+00:02:17 | INFO: Blender create Mesh node plastic_gallon_01
+00:02:17 | INFO: glTF import finished in 0.10s
+00:02:17 | INFO: Data are loaded, start creating Blender stuff
+00:02:17 | INFO: Blender create Mesh node rusty_can_01
+00:02:17 | INFO: glTF import finished in 0.08s
+00:02:17 | INFO: Data are loaded, start creating Blender stuff
+00:02:17 | INFO: Blender create Mesh node Cylinder.005
+00:02:17 | INFO: Blender create Mesh node Cylinder.006
+00:02:17 | INFO: glTF import finished in 0.10s
+00:02:17 | INFO: Data are loaded, start creating Blender stuff
+00:02:17 | INFO: Blender create Mesh node Cylinder
+00:02:17 | INFO: glTF import finished in 0.09s
+00:02:18 | INFO: Data are loaded, start creating Blender stuff
+00:02:18 | INFO: Blender create Mesh node Mesh
+00:02:18 | INFO: glTF import finished in 0.13s
+00:02:18 | INFO: Data are loaded, start creating Blender stuff
+00:02:18 | INFO: Blender create Mesh node 02_low
+00:02:18 | INFO: glTF import finished in 0.17s
+00:02:18 | INFO: Data are loaded, start creating Blender stuff
+00:02:18 | INFO: Blender create Mesh node Cube.002
+00:02:18 | INFO: glTF import finished in 0.15s
+00:02:18 | INFO: Data are loaded, start creating Blender stuff
+00:02:18 | INFO: Blender create Mesh node Cube.001
+00:02:19 | INFO: glTF import finished in 0.17s
+00:02:19 | INFO: Data are loaded, start creating Blender stuff
+00:02:19 | INFO: Blender create Mesh node Cash_register
+00:02:19 | INFO: Blender create Mesh node Cash_register.001
+00:02:19 | INFO: glTF import finished in 0.16s
+00:02:19 | INFO: Data are loaded, start creating Blender stuff
+00:02:19 | INFO: Blender create Mesh node Cigarette_Pack.001
+00:02:19 | INFO: Blender create Mesh node Lining_Foil.001
+00:02:19 | INFO: Blender create Mesh node Cigarette.001
+00:02:19 | INFO: Blender create Mesh node Cigarette.015
+00:02:19 | INFO: glTF import finished in 0.17s
+BUILD 6.9s objects 2675
+00:07.513  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:07.838  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:18.957  render           | Saved: '/tmp/frames/SPH/f01535.png'
+FRAME 1535 131.3s
+04:29.511  render           | Saved: '/tmp/frames/SPH/f01536.png'
+FRAME 1536 130.4s
+06:40.423  render           | Saved: '/tmp/frames/SPH/f01537.png'
+FRAME 1537 130.8s
+08:50.941  render           | Saved: '/tmp/frames/SPH/f01538.png'
+FRAME 1538 130.4s
+11:01.353  render           | Saved: '/tmp/frames/SPH/f01539.png'
+FRAME 1539 130.2s
+13:11.953  render           | Saved: '/tmp/frames/SPH/f01540.png'
+FRAME 1540 130.4s
+15:22.640  render           | Saved: '/tmp/frames/SPH/f01541.png'
+FRAME 1541 130.5s
+17:33.340  render           | Saved: '/tmp/frames/SPH/f01542.png'
+FRAME 1542 130.5s
+19:44.048  render           | Saved: '/tmp/frames/SPH/f01543.png'
+FRAME 1543 130.5s
+21:54.821  render           | Saved: '/tmp/frames/SPH/f01544.png'
+FRAME 1544 130.6s
+24:05.405  render           | Saved: '/tmp/frames/SPH/f01545.png'
+FRAME 1545 130.4s
+DONE 1444.7s
