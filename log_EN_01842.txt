@@ -1,0 +1,80 @@
+23:29:46 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node Plane.008
+23:29:47 | INFO: glTF import finished in 0.04s
+23:29:47 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node branches_b_dynamesh.001
+23:29:47 | INFO: Blender create Mesh node branches_b_dynamesh.002
+23:29:47 | INFO: Blender create Mesh node branches_b_dynamesh.003
+23:29:47 | INFO: glTF import finished in 0.08s
+23:29:47 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node Plane
+23:29:47 | INFO: glTF import finished in 0.05s
+23:29:47 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node Mesh.004
+23:29:47 | INFO: glTF import finished in 0.06s
+23:29:47 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node Mesh
+23:29:47 | INFO: Blender create Mesh node Mesh.002
+23:29:47 | INFO: glTF import finished in 0.11s
+23:29:47 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node tt_02_reproject.001
+23:29:47 | INFO: glTF import finished in 0.18s
+23:29:47 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node fallen_log_5m_PROXY.002
+23:29:47 | INFO: glTF import finished in 0.22s
+23:29:47 | INFO: Data are loaded, start creating Blender stuff
+23:29:47 | INFO: Blender create Mesh node rock_PROXY_5m.002
+23:29:48 | INFO: glTF import finished in 0.26s
+23:29:48 | INFO: Data are loaded, start creating Blender stuff
+23:29:48 | INFO: Blender create Mesh node Plane.024
+23:29:48 | INFO: Blender create Mesh node Plane.029
+23:29:48 | INFO: Blender create Mesh node Plane.041
+23:29:48 | INFO: Blender create Mesh node Plane.036
+23:29:48 | INFO: glTF import finished in 0.10s
+23:29:48 | INFO: Data are loaded, start creating Blender stuff
+23:29:48 | INFO: Blender create Mesh node Plane.024
+23:29:48 | INFO: Blender create Mesh node Plane.044
+23:29:48 | INFO: Blender create Mesh node Plane.006
+23:29:48 | INFO: Blender create Mesh node Plane.059
+23:29:48 | INFO: glTF import finished in 0.05s
+23:29:48 | INFO: Data are loaded, start creating Blender stuff
+23:29:48 | INFO: Blender create Mesh node fgt_01.001
+23:29:48 | INFO: Blender create Mesh node fgt_02_rep.001
+23:29:48 | INFO: glTF import finished in 0.40s
+23:29:48 | INFO: Data are loaded, start creating Blender stuff
+23:29:48 | INFO: Blender create Mesh node pine_sapling_small_b
+23:29:49 | INFO: Blender create Mesh node pine_sapling_small_a
+23:29:49 | INFO: Blender create Mesh node pine_sapling_small_c
+23:29:50 | INFO: glTF import finished in 1.35s
+BUILD 7.1s objects 1216
+00:08.087  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:08.259  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:41.515  render           | Saved: '/tmp/frames/SEN/f01842.png'
+FRAME 1842 153.3s
+05:10.780  render           | Saved: '/tmp/frames/SEN/f01843.png'
+FRAME 1843 149.2s
+07:39.531  render           | Saved: '/tmp/frames/SEN/f01844.png'
+FRAME 1844 148.7s
+10:08.812  render           | Saved: '/tmp/frames/SEN/f01845.png'
+FRAME 1845 149.2s
+12:37.374  render           | Saved: '/tmp/frames/SEN/f01846.png'
+FRAME 1846 148.5s
+15:06.112  render           | Saved: '/tmp/frames/SEN/f01847.png'
+FRAME 1847 148.6s
+17:35.044  render           | Saved: '/tmp/frames/SEN/f01848.png'
+FRAME 1848 148.8s
+20:03.648  render           | Saved: '/tmp/frames/SEN/f01849.png'
+FRAME 1849 148.5s
+22:32.567  render           | Saved: '/tmp/frames/SEN/f01850.png'
+FRAME 1850 148.8s
+25:01.347  render           | Saved: '/tmp/frames/SEN/f01851.png'
+FRAME 1851 148.7s
+27:29.487  render           | Saved: '/tmp/frames/SEN/f01852.png'
+FRAME 1852 148.0s
+29:58.638  render           | Saved: '/tmp/frames/SEN/f01853.png'
+FRAME 1853 149.0s
+32:27.444  render           | Saved: '/tmp/frames/SEN/f01854.png'
+FRAME 1854 148.7s
+34:56.320  render           | Saved: '/tmp/frames/SEN/f01855.png'
+FRAME 1855 148.8s
+DONE 2095.4s
