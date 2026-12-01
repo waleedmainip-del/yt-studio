@@ -272,7 +272,7 @@ def s_ALARM():
     def upd(t):
         wal_bed(W_,rz,t); k=tl(t,0,.25); D['door'].rotation_euler[2]=R(-88*k)
         x=L(4.9,3.55,tl(t,.05,.45)); place(Am,x,-1.6,-90+30*tl(t,.5,.8)); legs0(Am); blink(Am,t)
-        Am['root'].rotation_euler[1]=R(3.5*math.sin(t*70))*tl(t,ws(63)-.1,ws(63)); Am['root'].location.z+=.02*abs(math.sin(t*55))*tl(t,ws(63)-.1,ws(63))
+        Am['root'].rotation_euler[1]=R(3.5*math.sin(t*70))*tl(t,ws(63)-.1,ws(63)); Am['root'].location.z=Am['z0']+.008+.02*abs(math.sin(t*55))*tl(t,ws(63)-.1,ws(63))
         for s in (1,-1): arm_to(Am,s,root_mat(Am)@Vector((s*1.15*Am['u'],.2*Am['u'],2.6*Am['u'])),1.0,base=(0,0,0))
         fc(Am,'shout' if t>ws(63)-.1 else 'firm'); rf(t); look_at(Am,(-1.6,2.4,1.0),.7)
         camset((.6,-3.4,2.0),(3.6,-1.5,1.85),24,8)
@@ -338,7 +338,7 @@ def s_AUNTY():
         place(Am,-9.65,1.2,60); legs0(Am); blink(Am,t); fc(Am,'firm'); crossed(Am,1.0); look_at(Am,headw(B_),1.0)
         standp(B_,t,-7.7,1.6,-115); upright(bc,B_,-1); fc(B_,'worry'); headtouch(B_,1,1.0); speak(B_,t,113,120,s=-1,gesture=False); look_at(B_,headw(Am),1.0)
         B_['head'].rotation_euler[1]=R(8)
-        c1(t,B_,yaw=-20,dist=2.5,lens=30,tz=-.3)
+        camset((-9.2,2.6,2.15),tuple(headw(B_)+Vector((0,0,-.3))),28,8)
     return dict(upd=upd)
 SHOTS['AUNTY']=s_AUNTY
 def s_BATH():
@@ -496,9 +496,9 @@ def s_BECAUSE():
     def upd(t):
         for k_,H,b in (('A',A,bA),('W',W_,bW),('Z',Z,bZ)):
             x,y,rz=LINE[k_]; st=tl(t,T[k_]-.1,T[k_]+.2); place(H,x,y-.35*st,rz); legs0(H); blink(H,t); upright(b,H,1)
-            fc(H,'happy' if st>.5 else 'flat'); H['root'].location.z+=.12*math.sin(min(1,max(0,(t-T[k_]+.1)/.3))*pi)
+            fc(H,'happy' if st>.5 else 'flat'); H['root'].location.z=H['z0']+.008+.12*math.sin(min(1,max(0,(t-T[k_]+.1)/.3))*pi)
             H['arm'][1].rotation_euler=(R(-25*st),0,0)
-        q=ease((t-.2)/(T['Z']+.3)); camset((L(-2.3,-.9,q),-5.6,1.85),(L(-2.3,-.95,q),-1.9,1.55),L(24,18,q),8)
+        q=ease((t-.2)/(T['Z']+.3)); camset((L(-1.9,-.9,q),-5.6,1.85),(L(-2.3,-.95,q),-1.9,1.55),L(24,18,q),8)
         if t>T['Z']+.5:
             for H in (A,W_,Z): look_at(H,(HS['BIKE'][0],HS['BIKE'][1],1.0),tl(t,T['Z']+.5,T['Z']+.9))
     return dict(upd=upd)
@@ -596,7 +596,7 @@ def s_HALWA():
     sparkles((.8,2.2,2.9),.8,.0,DUR,n=40,size=.04)
     def upd(t):
         place(Am,.5,2.65,0); legs0(Am); blink(Am,t); fc(Am,'smug'); speak(Am,t,282,289,s=-1,gesture=False); m=root_mat(Am); u=Am['u']
-        k=tl(t,ws(285)-.2,ws(286)); arm_to(Am,1,m@Vector((.35*u,-1.45*u,(3.2+2.6*k)*u)),1.0,base=(0,0,0)); upright(hb,Am,1)
+        k=tl(t,ws(285)-.2,ws(286)); arm_to(Am,1,m@Vector((.35*u,-1.35*u,(3.2+3.6*k)*u)),1.0,base=(0,0,0)); upright(hb,Am,1)
         steam_p=hb.matrix_world.translation
         ride(Z,V,'M',t); fc(Z,'wow' if k>.5 else 'flat'); look_at(Z,steam_p,1.0)
         for k_ in 'AW': at(F[k_],t,'wow' if k>.5 else 'flat',look=steam_p if k>.3 else headw(Am))
@@ -606,11 +606,11 @@ def s_HALWA():
     return dict(upd=upd)
 SHOTS['HALWA']=s_HALWA
 def s_EVERYONE():
-    D=lane_lw(fogk=.93,fogd=20.0); V=cd70(LB[0],LB[1],0); A=mk(ABBU_L,2.35,.75,-90,'abbu'); W_=mk(WALEED,-1.25,.75,90,'waleed'); Z=mk(AIZA,0,0,0,'aiza')
+    D=lane_lw(fogk=.93,fogd=20.0); V=cd70(LB[0],LB[1],0); A=mk(ABBU_L,1.95,.1,-60,'abbu'); W_=mk(WALEED,-1.25,.75,90,'waleed'); Z=mk(AIZA,0,0,0,'aiza')
     g1=Vector((1.42,LB[1]-.5,1.55)); g2=Vector((1.42,LB[1]+.5,1.55))
     def upd(t):
         k=tl(t,ws(291),ws(294)); ka=tl(t,ws(291)-.1,ws(291)+.4)
-        place(A,L(2.35,1.45,ka),L(.75,.75,ka),L(-90,180,ka)); legs0(A); blink(A,t); arm_to(A,1,g1+Vector((0,0,.03*math.sin(t*20))),ka,base=(0,0,0)); arm_to(A,-1,g1+Vector((.15,-.1,0)),ka,base=(0,0,0))
+        place(A,L(1.95,1.45,ka),L(.1,.75,ka),L(-60,180,ka)); legs0(A); blink(A,t); arm_to(A,1,g1+Vector((0,0,.03*math.sin(t*20))),ka,base=(0,0,0)); arm_to(A,-1,g1+Vector((.15,-.1,0)),ka,base=(0,0,0))
         A['root'].rotation_euler[0]=R(-10*ka+4*math.sin(t*18)*ka)
         kw=tl(t,ws(292)-.1,ws(292)+.45); xw=L(-1.25,1.45,kw); yw=L(.75,LB[1]+1.2,kw)
         if kw<1: walk_path(W_,[(-1.25,.75),(-1.0,LB[1]+1.2),(1.45,LB[1]+1.2)],t,ws(292)-.1,ws(292)+.45,ease_in=.05,ease_out_=.3,step=.7,arm=50)
@@ -620,7 +620,7 @@ def s_EVERYONE():
         ride(Z,V,'D',t); arm_to(Z,1,g2+Vector((0,-.25,0)),1.0,base=(0,0,0)); arm_to(Z,-1,g1+Vector((0,.25,0)),1.0,base=(0,0,0)); Z['root'].rotation_euler[1]=R(5*math.sin(t*15))
         for H in (A,W_,Z): fc(H,'shout' if int(t*5+H['seed'])%2 else 'firm')
         V['root'].rotation_euler[0]=R(2.5*math.sin(t*19))*k
-        camset((4.5,LB[1]-.15,2.05),(1.3,LB[1],1.6),21,8)
+        q=ease(t/DUR); camset((L(5.6,4.5,q),L(1.55,1.65,q),L(2.3,2.05,q)),(1.3,LB[1],1.6),L(22,21,q),8)
     return dict(upd=upd)
 SHOTS['EVERYONE']=s_EVERYONE
 def s_WON():
