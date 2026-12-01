@@ -1,0 +1,80 @@
+23:30:24 | INFO: Blender create Mesh node Cylinder.055
+23:30:24 | INFO: Blender create Mesh node Cylinder.077
+23:30:24 | INFO: Blender create Mesh node Cylinder.057
+23:30:24 | INFO: Blender create Mesh node Cylinder.056
+23:30:24 | INFO: Blender create Mesh node Cylinder.059
+23:30:24 | INFO: Blender create Mesh node Cylinder.060
+23:30:24 | INFO: Blender create Mesh node BezierCurve.007
+23:30:24 | INFO: Blender create Mesh node Cube.002
+23:30:24 | INFO: Blender create Mesh node Cylinder.019
+23:30:24 | INFO: Blender create Mesh node Cylinder.022
+23:30:24 | INFO: Blender create Mesh node Cylinder.027
+23:30:24 | INFO: Blender create Mesh node Cylinder.021
+23:30:24 | INFO: Blender create Mesh node Cylinder.018
+23:30:24 | INFO: Blender create Mesh node Cylinder.023
+23:30:24 | INFO: Blender create Mesh node Cylinder.030
+23:30:24 | INFO: Blender create Mesh node Cylinder.025
+23:30:24 | INFO: Blender create Mesh node Cylinder.024
+23:30:24 | INFO: Blender create Mesh node Cylinder.026
+23:30:24 | INFO: Blender create Mesh node Cylinder.031
+23:30:24 | INFO: Blender create Mesh node Cylinder.029
+23:30:24 | INFO: Blender create Mesh node Cylinder.038
+23:30:24 | INFO: Blender create Mesh node Cylinder.039
+23:30:24 | INFO: Blender create Mesh node Cylinder.040
+23:30:24 | INFO: Blender create Mesh node Cylinder.041
+23:30:24 | INFO: Blender create Mesh node Cylinder.042
+23:30:24 | INFO: Blender create Mesh node Cylinder.043
+23:30:24 | INFO: Blender create Mesh node Cylinder.044
+23:30:24 | INFO: Blender create Mesh node Cylinder.045
+23:30:24 | INFO: Blender create Mesh node Cylinder.046
+23:30:24 | INFO: Blender create Mesh node Cube.001
+23:30:24 | INFO: Blender create Mesh node Cylinder.002
+23:30:24 | INFO: Blender create Mesh node Cylinder.006
+23:30:24 | INFO: Blender create Mesh node Cylinder.003
+23:30:24 | INFO: Blender create Mesh node Cylinder.009
+23:30:24 | INFO: Blender create Mesh node Cylinder.007
+23:30:24 | INFO: Blender create Mesh node Cylinder.010
+23:30:25 | INFO: Blender create Mesh node BezierCurve.002
+23:30:25 | INFO: Blender create Mesh node Cylinder.004
+23:30:25 | INFO: Blender create Mesh node Cylinder.033
+23:30:25 | INFO: Blender create Mesh node Cylinder.015
+23:30:25 | INFO: Blender create Mesh node Cylinder.011
+23:30:25 | INFO: Blender create Mesh node Cylinder.012
+23:30:25 | INFO: Blender create Mesh node Cylinder.013
+23:30:25 | INFO: Blender create Mesh node Cylinder.016
+23:30:25 | INFO: Blender create Mesh node Cylinder.017
+23:30:25 | INFO: Blender create Mesh node BezierCurve.001
+23:30:25 | INFO: Blender create Mesh node Cylinder.005
+23:30:25 | INFO: glTF import finished in 1.01s
+BUILD 3.8s objects 1414
+00:04.487  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:04.739  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:14.901  render           | Saved: '/tmp/frames/SPO/f01638.png'
+FRAME 1638 130.3s
+04:24.815  render           | Saved: '/tmp/frames/SPO/f01639.png'
+FRAME 1639 129.9s
+06:33.817  render           | Saved: '/tmp/frames/SPO/f01640.png'
+FRAME 1640 129.0s
+08:42.664  render           | Saved: '/tmp/frames/SPO/f01641.png'
+FRAME 1641 128.8s
+10:51.479  render           | Saved: '/tmp/frames/SPO/f01642.png'
+FRAME 1642 128.8s
+12:59.968  render           | Saved: '/tmp/frames/SPO/f01643.png'
+FRAME 1643 128.4s
+15:08.265  render           | Saved: '/tmp/frames/SPO/f01644.png'
+FRAME 1644 128.3s
+17:16.953  render           | Saved: '/tmp/frames/SPO/f01645.png'
+FRAME 1645 128.6s
+19:25.801  render           | Saved: '/tmp/frames/SPO/f01646.png'
+FRAME 1646 128.8s
+21:34.690  render           | Saved: '/tmp/frames/SPO/f01647.png'
+FRAME 1647 128.8s
+23:43.815  render           | Saved: '/tmp/frames/SPO/f01648.png'
+FRAME 1648 129.1s
+25:52.995  render           | Saved: '/tmp/frames/SPO/f01649.png'
+FRAME 1649 129.1s
+28:01.737  render           | Saved: '/tmp/frames/SPO/f01650.png'
+FRAME 1650 128.7s
+30:10.883  render           | Saved: '/tmp/frames/SPO/f01651.png'
+FRAME 1651 129.1s
+DONE 1810.2s
