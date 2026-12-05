@@ -1,0 +1,1066 @@
+{
+"shirts01/clothes/elvs_crude_t-shirt_male": {
+"kind": "clothes",
+"name": "elvs_crude_t-shirt_male",
+"size": 199346,
+"lic": "CC0",
+"n": 6
+},
+"shirts01/clothes/joepal_crude_t-shirt_female": {
+"kind": "clothes",
+"name": "joepal_crude_t-shirt_female",
+"size": 429698,
+"lic": "CC0",
+"n": 6
+},
+"shirts01/clothes/namuhekam_male_polo_shirt": {
+"kind": "clothes",
+"name": "namuhekam_male_polo_shirt",
+"size": 8541269,
+"lic": "",
+"n": 9
+},
+"shirts01/clothes/skalldyrssuppe_tube_top_funky_colors": {
+"kind": "clothes",
+"name": "skalldyrssuppe_tube_top_funky_colors",
+"size": 1118548,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 7
+},
+"shirts01/clothes/toigo_basic_tucked_t-shirt": {
+"kind": "clothes",
+"name": "toigo_basic_tucked_t-shirt",
+"size": 1309742,
+"lic": "CC0",
+"n": 7
+},
+"shirts01/clothes/toigo_bodice-style_top": {
+"kind": "clothes",
+"name": "toigo_bodice-style_top",
+"size": 2662649,
+"lic": "CC0",
+"n": 8
+},
+"shirts01/clothes/toigo_camisole_top": {
+"kind": "clothes",
+"name": "toigo_camisole_top",
+"size": 5538617,
+"lic": "CC0",
+"n": 6
+},
+"shirts01/clothes/toigo_fisherman_sweater": {
+"kind": "clothes",
+"name": "toigo_fisherman_sweater",
+"size": 3307515,
+"lic": "CC0",
+"n": 7
+},
+"shirts01/clothes/toigo_keyhole_tank_top": {
+"kind": "clothes",
+"name": "toigo_keyhole_tank_top",
+"size": 1519396,
+"lic": "CC0",
+"n": 6
+},
+"shirts01/clothes/toigo_turtleneck_halter_top": {
+"kind": "clothes",
+"name": "toigo_turtleneck_halter_top",
+"size": 2250260,
+"lic": "CC0",
+"n": 6
+},
+"pants01/clothes/cortu_cargo_pants": {
+"kind": "clothes",
+"name": "cortu_cargo_pants",
+"size": 6987172,
+"lic": "",
+"n": 7
+},
+"pants01/clothes/cortu_jeans_shorts": {
+"kind": "clothes",
+"name": "cortu_jeans_shorts",
+"size": 7760022,
+"lic": "",
+"n": 7
+},
+"pants01/clothes/toigo_harem_pants": {
+"kind": "clothes",
+"name": "toigo_harem_pants",
+"size": 6703858,
+"lic": "CC0",
+"n": 6
+},
+"pants01/clothes/toigo_wool_pants": {
+"kind": "clothes",
+"name": "toigo_wool_pants",
+"size": 1594548,
+"lic": "CC0",
+"n": 6
+},
+"hats01/clothes/aethelraed_unraed_cloche_hat": {
+"kind": "clothes",
+"name": "aethelraed_unraed_cloche_hat",
+"size": 724519,
+"lic": "CC0",
+"n": 6
+},
+"hats01/clothes/grinsegold_uncle_joshis_hat": {
+"kind": "clothes",
+"name": "grinsegold_uncle_joshis_hat",
+"size": 1043073,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hats01/clothes/joepal_xmas_cap": {
+"kind": "clothes",
+"name": "joepal_xmas_cap",
+"size": 797835,
+"lic": "CC0",
+"n": 6
+},
+"hats01/clothes/jujube_bag_on_head": {
+"kind": "clothes",
+"name": "jujube_bag_on_head",
+"size": 982489,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hats01/clothes/jujube_newsboy_cap": {
+"kind": "clothes",
+"name": "jujube_newsboy_cap",
+"size": 2774419,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 7
+},
+"hats01/clothes/toigo_maga_hat": {
+"kind": "clothes",
+"name": "toigo_maga_hat",
+"size": 2201525,
+"lic": "CC0",
+"n": 6
+},
+"hats02/clothes/culturalibre_motorcycle_helmet": {
+"kind": "clothes",
+"name": "culturalibre_motorcycle_helmet",
+"size": 3518639,
+"lic": "creative commons zero (public domain)",
+"n": 6
+},
+"hats02/clothes/culturalibre_skull_helmet": {
+"kind": "clothes",
+"name": "culturalibre_skull_helmet",
+"size": 5518884,
+"lic": "CC-0",
+"n": 6
+},
+"hats02/clothes/culturalibre_warrior_helmet": {
+"kind": "clothes",
+"name": "culturalibre_warrior_helmet",
+"size": 1115115,
+"lic": "CC-0",
+"n": 6
+},
+"hats02/clothes/grinsegold_corinthian_helmet": {
+"kind": "clothes",
+"name": "grinsegold_corinthian_helmet",
+"size": 2245959,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 8
+},
+"hats02/clothes/javherre_casco_caballero_templario_templar_knight_helmet": {
+"kind": "clothes",
+"name": "javherre_casco_caballero_templario_templar_knight_helmet",
+"size": 1211778,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hats02/clothes/mrgreaterthan_m1_helmet": {
+"kind": "clothes",
+"name": "mrgreaterthan_m1_helmet",
+"size": 18574351,
+"lic": "",
+"n": 8
+},
+"shoes01/clothes/cortu_floppy_overknee_shoes": {
+"kind": "clothes",
+"name": "cortu_floppy_overknee_shoes",
+"size": 17983234,
+"lic": "",
+"n": 8
+},
+"shoes01/clothes/cortu_t-bar": {
+"kind": "clothes",
+"name": "cortu_t-bar",
+"size": 6358316,
+"lic": "",
+"n": 8
+},
+"shoes01/clothes/culturalibre_hero_boots_1": {
+"kind": "clothes",
+"name": "culturalibre_hero_boots_1",
+"size": 275647,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_hero_boots_2": {
+"kind": "clothes",
+"name": "culturalibre_hero_boots_2",
+"size": 220057,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_hero_boots_3": {
+"kind": "clothes",
+"name": "culturalibre_hero_boots_3",
+"size": 216182,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_hero_boots_4": {
+"kind": "clothes",
+"name": "culturalibre_hero_boots_4",
+"size": 221246,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_hero_boots_5": {
+"kind": "clothes",
+"name": "culturalibre_hero_boots_5",
+"size": 1176190,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_heroine_boots_1": {
+"kind": "clothes",
+"name": "culturalibre_heroine_boots_1",
+"size": 354821,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_heroine_boots_2": {
+"kind": "clothes",
+"name": "culturalibre_heroine_boots_2",
+"size": 261520,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_heroine_boots_3": {
+"kind": "clothes",
+"name": "culturalibre_heroine_boots_3",
+"size": 257195,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_heroine_boots_4": {
+"kind": "clothes",
+"name": "culturalibre_heroine_boots_4",
+"size": 215582,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/culturalibre_male_boots": {
+"kind": "clothes",
+"name": "culturalibre_male_boots",
+"size": 2878068,
+"lic": "CC-0",
+"n": 6
+},
+"shoes01/clothes/grinsegold_female_pirate_boots": {
+"kind": "clothes",
+"name": "grinsegold_female_pirate_boots",
+"size": 5506940,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 10
+},
+"shoes01/clothes/scailman_gogo_platform_boots": {
+"kind": "clothes",
+"name": "scailman_gogo_platform_boots",
+"size": 2643132,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"shoes01/clothes/scailman_semitransparent_water_boots": {
+"kind": "clothes",
+"name": "scailman_semitransparent_water_boots",
+"size": 1405800,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"shoes01/clothes/toigo_ankle_boots_female": {
+"kind": "clothes",
+"name": "toigo_ankle_boots_female",
+"size": 4214176,
+"lic": "CC0",
+"n": 8
+},
+"shoes01/clothes/toigo_ankle_boots_male": {
+"kind": "clothes",
+"name": "toigo_ankle_boots_male",
+"size": 4342489,
+"lic": "CC0",
+"n": 8
+},
+"shoes01/clothes/toigo_ballet_flats": {
+"kind": "clothes",
+"name": "toigo_ballet_flats",
+"size": 7654047,
+"lic": "CC0",
+"n": 8
+},
+"shoes01/clothes/toigo_ballet_flats_with_bows": {
+"kind": "clothes",
+"name": "toigo_ballet_flats_with_bows",
+"size": 10457313,
+"lic": "CC0",
+"n": 8
+},
+"shoes01/clothes/toigo_ballet_flats_with_flowers": {
+"kind": "clothes",
+"name": "toigo_ballet_flats_with_flowers",
+"size": 9762151,
+"lic": "CC0",
+"n": 8
+},
+"shoes01/clothes/toigo_flats": {
+"kind": "clothes",
+"name": "toigo_flats",
+"size": 12361909,
+"lic": "CC0",
+"n": 7
+},
+"shoes01/clothes/toigo_mj_cloth_shoes": {
+"kind": "clothes",
+"name": "toigo_mj_cloth_shoes",
+"size": 4318206,
+"lic": "CC0",
+"n": 8
+},
+"shoes01/clothes/toigo_stiletto_booties": {
+"kind": "clothes",
+"name": "toigo_stiletto_booties",
+"size": 7698948,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_female_double-breasted_suit": {
+"kind": "clothes",
+"name": "toigo_female_double-breasted_suit",
+"size": 6802480,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_female_suit": {
+"kind": "clothes",
+"name": "toigo_female_suit",
+"size": 3374626,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_female_suit_2": {
+"kind": "clothes",
+"name": "toigo_female_suit_2",
+"size": 6533643,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_male_double-breasted_suit": {
+"kind": "clothes",
+"name": "toigo_male_double-breasted_suit",
+"size": 6181072,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_male_suit_3": {
+"kind": "clothes",
+"name": "toigo_male_suit_3",
+"size": 6582365,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_male_suit_tie_and_jacket": {
+"kind": "clothes",
+"name": "toigo_male_suit_tie_and_jacket",
+"size": 2124392,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_suit_with_dinner_jacket": {
+"kind": "clothes",
+"name": "toigo_suit_with_dinner_jacket",
+"size": 15306991,
+"lic": "CC0",
+"n": 8
+},
+"suits01/clothes/toigo_suit_with_jacket_and_bowtie": {
+"kind": "clothes",
+"name": "toigo_suit_with_jacket_and_bowtie",
+"size": 3971506,
+"lic": "CC0",
+"n": 8
+},
+"suits02/clothes/culturalibre_hero_suit_1": {
+"kind": "clothes",
+"name": "culturalibre_hero_suit_1",
+"size": 2884031,
+"lic": "CC-0",
+"n": 6
+},
+"suits02/clothes/culturalibre_hero_suit_2": {
+"kind": "clothes",
+"name": "culturalibre_hero_suit_2",
+"size": 891080,
+"lic": "CC-0",
+"n": 6
+},
+"suits02/clothes/culturalibre_hero_suit_3": {
+"kind": "clothes",
+"name": "culturalibre_hero_suit_3",
+"size": 2277750,
+"lic": "CC-0",
+"n": 6
+},
+"suits02/clothes/culturalibre_heroine_suit_2": {
+"kind": "clothes",
+"name": "culturalibre_heroine_suit_2",
+"size": 1119730,
+"lic": "CC-0",
+"n": 6
+},
+"suits02/clothes/donitz_monk_robe": {
+"kind": "clothes",
+"name": "donitz_monk_robe",
+"size": 30738551,
+"lic": "",
+"n": 7
+},
+"suits02/clothes/donitz_monk_robe_hood": {
+"kind": "clothes",
+"name": "donitz_monk_robe_hood",
+"size": 29938951,
+"lic": "",
+"n": 7
+},
+"suits02/clothes/donitz_monk_robe_hood_down": {
+"kind": "clothes",
+"name": "donitz_monk_robe_hood_down",
+"size": 29936114,
+"lic": "",
+"n": 7
+},
+"suits02/clothes/donitz_monk_robe_hood_off": {
+"kind": "clothes",
+"name": "donitz_monk_robe_hood_off",
+"size": 29907578,
+"lic": "",
+"n": 7
+},
+"suits02/clothes/green_tomato_rei_ayanami": {
+"kind": "clothes",
+"name": "green_tomato_rei_ayanami",
+"size": 5558914,
+"lic": "",
+"n": 10
+},
+"suits02/clothes/green_tomato_yoko_tsuno": {
+"kind": "clothes",
+"name": "green_tomato_yoko_tsuno",
+"size": 6053213,
+"lic": "",
+"n": 9
+},
+"suits02/clothes/joachip_cyborg_suit": {
+"kind": "clothes",
+"name": "joachip_cyborg_suit",
+"size": 9444917,
+"lic": "",
+"n": 9
+},
+"suits02/clothes/matcreator_mc-bodysuit-2021": {
+"kind": "clothes",
+"name": "matcreator_mc-bodysuit-2021",
+"size": 12166649,
+"lic": "",
+"n": 10
+},
+"suits02/clothes/matcreator_mc-scifi-armor_guardian": {
+"kind": "clothes",
+"name": "matcreator_mc-scifi-armor_guardian",
+"size": 2155010,
+"lic": "",
+"n": 6
+},
+"suits02/clothes/matcreator_mc-scifi-armor_helios": {
+"kind": "clothes",
+"name": "matcreator_mc-scifi-armor_helios",
+"size": 12243413,
+"lic": "",
+"n": 6
+},
+"suits02/clothes/matcreator_mc-scifi-armor_jupiter7": {
+"kind": "clothes",
+"name": "matcreator_mc-scifi-armor_jupiter7",
+"size": 3066497,
+"lic": "",
+"n": 6
+},
+"suits02/clothes/matcreator_mc-skinsuit_2022": {
+"kind": "clothes",
+"name": "matcreator_mc-skinsuit_2022",
+"size": 30681798,
+"lic": "",
+"n": 9
+},
+"suits02/clothes/rehmanpolanski_viking_boots": {
+"kind": "clothes",
+"name": "rehmanpolanski_viking_boots",
+"size": 1573594,
+"lic": "CC0",
+"n": 6
+},
+"suits02/clothes/rehmanpolanski_viking_pants": {
+"kind": "clothes",
+"name": "rehmanpolanski_viking_pants",
+"size": 1696474,
+"lic": "CC0",
+"n": 6
+},
+"suits02/clothes/rehmanpolanski_viking_tunic": {
+"kind": "clothes",
+"name": "rehmanpolanski_viking_tunic",
+"size": 4218357,
+"lic": "CC0",
+"n": 6
+},
+"suits02/clothes/slayer227_spider-gwen": {
+"kind": "clothes",
+"name": "slayer227_spider-gwen",
+"size": 3641414,
+"lic": "",
+"n": 6
+},
+"suits02/clothes/thegreatengineer_galactic_warrior_uniform": {
+"kind": "clothes",
+"name": "thegreatengineer_galactic_warrior_uniform",
+"size": 3120046,
+"lic": "",
+"n": 6
+},
+"suits05/clothes/culturalibre_heroine_suit_1": {
+"kind": "clothes",
+"name": "culturalibre_heroine_suit_1",
+"size": 1232790,
+"lic": "CC-0",
+"n": 6
+},
+"suits05/clothes/culturalibre_heroine_suit_3": {
+"kind": "clothes",
+"name": "culturalibre_heroine_suit_3",
+"size": 756536,
+"lic": "CC-0",
+"n": 6
+},
+"suits05/clothes/culturalibre_heroine_suit_4": {
+"kind": "clothes",
+"name": "culturalibre_heroine_suit_4",
+"size": 1758041,
+"lic": "CC-0",
+"n": 6
+},
+"dress01/clothes/aethelraed_flapper_dress": {
+"kind": "clothes",
+"name": "aethelraed_flapper_dress",
+"size": 2358913,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/mindfront_kimono": {
+"kind": "clothes",
+"name": "mindfront_kimono",
+"size": 5744195,
+"lic": "CC0",
+"n": 8
+},
+"dress01/clothes/toigo_bodice_dress_with_lace_ruffle_skirt": {
+"kind": "clothes",
+"name": "toigo_bodice_dress_with_lace_ruffle_skirt",
+"size": 4145546,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_camisole_dress_with_full_skirt": {
+"kind": "clothes",
+"name": "toigo_camisole_dress_with_full_skirt",
+"size": 8401534,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_cut_out_dress": {
+"kind": "clothes",
+"name": "toigo_cut_out_dress",
+"size": 8112630,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_dress_with_tiered_skirt": {
+"kind": "clothes",
+"name": "toigo_dress_with_tiered_skirt",
+"size": 3336505,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_halter_dress_knee_length": {
+"kind": "clothes",
+"name": "toigo_halter_dress_knee_length",
+"size": 1010168,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_halter_dress_midi": {
+"kind": "clothes",
+"name": "toigo_halter_dress_midi",
+"size": 6191773,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_halter_dress_with_fluted_skirt": {
+"kind": "clothes",
+"name": "toigo_halter_dress_with_fluted_skirt",
+"size": 2999579,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_keyhole_neck_dress": {
+"kind": "clothes",
+"name": "toigo_keyhole_neck_dress",
+"size": 2791394,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_shift_dress": {
+"kind": "clothes",
+"name": "toigo_shift_dress",
+"size": 2700625,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/toigo_strapless_ruffle_top_dress": {
+"kind": "clothes",
+"name": "toigo_strapless_ruffle_top_dress",
+"size": 4928079,
+"lic": "CC0",
+"n": 6
+},
+"dress01/clothes/wdg_mycenaean_tunic": {
+"kind": "clothes",
+"name": "wdg_mycenaean_tunic",
+"size": 1079374,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"skirts01/clothes/frankyaye_mini_skirt_01": {
+"kind": "clothes",
+"name": "frankyaye_mini_skirt_01",
+"size": 3817920,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 7
+},
+"skirts01/clothes/frankyaye_mini_skirt_02": {
+"kind": "clothes",
+"name": "frankyaye_mini_skirt_02",
+"size": 2365130,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"skirts01/clothes/toigo_long_full_skirt": {
+"kind": "clothes",
+"name": "toigo_long_full_skirt",
+"size": 10448311,
+"lic": "CC0",
+"n": 6
+},
+"skirts01/clothes/toigo_skirt_with_lace_ruffle": {
+"kind": "clothes",
+"name": "toigo_skirt_with_lace_ruffle",
+"size": 9509137,
+"lic": "CC0",
+"n": 6
+},
+"skirts01/clothes/toigo_tiered_mini_skirt": {
+"kind": "clothes",
+"name": "toigo_tiered_mini_skirt",
+"size": 3162499,
+"lic": "CC0",
+"n": 8
+},
+"skirts01/clothes/toigo_tiered_skirt": {
+"kind": "clothes",
+"name": "toigo_tiered_skirt",
+"size": 2838511,
+"lic": "CC0",
+"n": 6
+},
+"gloves01/clothes/culturalibre_hero-heroine_gloves_1": {
+"kind": "clothes",
+"name": "culturalibre_hero-heroine_gloves_1",
+"size": 409161,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"gloves01/clothes/culturalibre_hero-heroine_gloves_2": {
+"kind": "clothes",
+"name": "culturalibre_hero-heroine_gloves_2",
+"size": 1006149,
+"lic": "CC-0",
+"n": 6
+},
+"gloves01/clothes/culturalibre_hero-heroine_gloves_3": {
+"kind": "clothes",
+"name": "culturalibre_hero-heroine_gloves_3",
+"size": 1340528,
+"lic": "CC-0",
+"n": 6
+},
+"gloves01/clothes/culturalibre_hero-heroine_gloves_4": {
+"kind": "clothes",
+"name": "culturalibre_hero-heroine_gloves_4",
+"size": 1317824,
+"lic": "CC-0",
+"n": 6
+},
+"gloves01/clothes/culturalibre_hero-heroine_gloves_5": {
+"kind": "clothes",
+"name": "culturalibre_hero-heroine_gloves_5",
+"size": 438225,
+"lic": "CC-0",
+"n": 6
+},
+"gloves01/clothes/learning_mma_fighting_gloves": {
+"kind": "clothes",
+"name": "learning_mma_fighting_gloves",
+"size": 440349,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"gloves01/clothes/toigo_gloves_long": {
+"kind": "clothes",
+"name": "toigo_gloves_long",
+"size": 849198,
+"lic": "CC0",
+"n": 6
+},
+"gloves01/clothes/toigo_gloves_medium": {
+"kind": "clothes",
+"name": "toigo_gloves_medium",
+"size": 763030,
+"lic": "CC0",
+"n": 6
+},
+"gloves01/clothes/toigo_gloves_short": {
+"kind": "clothes",
+"name": "toigo_gloves_short",
+"size": 668800,
+"lic": "CC0",
+"n": 6
+},
+"glasses01/clothes/culturalibre_doc_ock_glasses": {
+"kind": "clothes",
+"name": "culturalibre_doc_ock_glasses",
+"size": 1636583,
+"lic": "CC-0",
+"n": 6
+},
+"glasses01/clothes/ews_3d_glasses": {
+"kind": "clothes",
+"name": "ews_3d_glasses",
+"size": 70262,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"glasses01/clothes/frankyaye_glasses_library_male": {
+"kind": "clothes",
+"name": "frankyaye_glasses_library_male",
+"size": 217556,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"glasses01/clothes/kwnet_at_optical_glasses": {
+"kind": "clothes",
+"name": "kwnet_at_optical_glasses",
+"size": 565303,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"glasses01/clothes/spamrakuen_sagerfrogs_glasses_01": {
+"kind": "clothes",
+"name": "spamrakuen_sagerfrogs_glasses_01",
+"size": 103237,
+"lic": "",
+"n": 6
+},
+"glasses01/clothes/spamrakuen_sagerfrogs_glasses_02": {
+"kind": "clothes",
+"name": "spamrakuen_sagerfrogs_glasses_02",
+"size": 108616,
+"lic": "",
+"n": 6
+},
+"glasses01/clothes/spamrakuen_sagerfrogs_glasses_03": {
+"kind": "clothes",
+"name": "spamrakuen_sagerfrogs_glasses_03",
+"size": 229946,
+"lic": "",
+"n": 6
+},
+"glasses01/clothes/spamrakuen_sagerfrogs_glasses_04": {
+"kind": "clothes",
+"name": "spamrakuen_sagerfrogs_glasses_04",
+"size": 134336,
+"lic": "",
+"n": 6
+},
+"glasses01/clothes/spamrakuen_tbm_glasses_frames_01": {
+"kind": "clothes",
+"name": "spamrakuen_tbm_glasses_frames_01",
+"size": 69191,
+"lic": "",
+"n": 6
+},
+"glasses01/clothes/toigo_round_glasses_leopard": {
+"kind": "clothes",
+"name": "toigo_round_glasses_leopard",
+"size": 5259399,
+"lic": "CC0",
+"n": 6
+},
+"hair01/hair/cortu_shaggy_green_hair": {
+"kind": "hair",
+"name": "cortu_shaggy_green_hair",
+"size": 909661,
+"lic": "",
+"n": 7
+},
+"hair01/hair/cortu_short_messy_hair": {
+"kind": "hair",
+"name": "cortu_short_messy_hair",
+"size": 1059628,
+"lic": "",
+"n": 7
+},
+"hair01/hair/cortu_straight_bangs": {
+"kind": "hair",
+"name": "cortu_straight_bangs",
+"size": 795742,
+"lic": "",
+"n": 7
+},
+"hair01/hair/cortu_strawberry_cloud_hair": {
+"kind": "hair",
+"name": "cortu_strawberry_cloud_hair",
+"size": 1319122,
+"lic": "",
+"n": 7
+},
+"hair01/hair/culturalibre_hair_01": {
+"kind": "hair",
+"name": "culturalibre_hair_01",
+"size": 6453447,
+"lic": "AGPL3 (see also http://www.makehuman.org/node/320)",
+"n": 7
+},
+"hair01/hair/culturalibre_hair_02": {
+"kind": "hair",
+"name": "culturalibre_hair_02",
+"size": 4756897,
+"lic": "AGPL3 (see also http://www.makehuman.org/node/320)",
+"n": 6
+},
+"hair01/hair/culturalibre_hair_05": {
+"kind": "hair",
+"name": "culturalibre_hair_05",
+"size": 484526,
+"lic": "CC-0",
+"n": 6
+},
+"hair01/hair/culturalibre_hair_06": {
+"kind": "hair",
+"name": "culturalibre_hair_06",
+"size": 1587990,
+"lic": "CC-0",
+"n": 6
+},
+"hair01/hair/elvs_double_mh_braid": {
+"kind": "hair",
+"name": "elvs_double_mh_braid",
+"size": 2534557,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hair01/hair/elvs_french_braid_variation": {
+"kind": "hair",
+"name": "elvs_french_braid_variation",
+"size": 4168089,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hair01/hair/elvs_reverse_french_braid_bun": {
+"kind": "hair",
+"name": "elvs_reverse_french_braid_bun",
+"size": 4222414,
+"lic": "CC_by",
+"n": 6
+},
+"hair01/hair/elvs_unkempt_french_braid": {
+"kind": "hair",
+"name": "elvs_unkempt_french_braid",
+"size": 2942175,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hair01/hair/faydaen_hair_1": {
+"kind": "hair",
+"name": "faydaen_hair_1",
+"size": 686798,
+"lic": "",
+"n": 6
+},
+"hair01/hair/learning_anime_hair": {
+"kind": "hair",
+"name": "learning_anime_hair",
+"size": 7567372,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hair01/hair/littleright_bobcut_hair": {
+"kind": "hair",
+"name": "littleright_bobcut_hair",
+"size": 668859,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hair01/hair/o4saken_long01": {
+"kind": "hair",
+"name": "o4saken_long01",
+"size": 9588025,
+"lic": "CC BY 4.0",
+"n": 7
+},
+"hair01/hair/rehmanpolanski_hair_bun_brown": {
+"kind": "hair",
+"name": "rehmanpolanski_hair_bun_brown",
+"size": 4729809,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hair01/hair/sonntag78_blond_with_headband": {
+"kind": "hair",
+"name": "sonntag78_blond_with_headband",
+"size": 31151368,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 7
+},
+"hair01/hair/sonntag78_junglebook_hair": {
+"kind": "hair",
+"name": "sonntag78_junglebook_hair",
+"size": 5947810,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 6
+},
+"hair01/hair/toigo_blunt_bob": {
+"kind": "hair",
+"name": "toigo_blunt_bob",
+"size": 26542332,
+"lic": "CC0",
+"n": 8
+},
+"hair01/hair/toigo_blunt_bob_with_bangs": {
+"kind": "hair",
+"name": "toigo_blunt_bob_with_bangs",
+"size": 24510332,
+"lic": "CC0",
+"n": 8
+},
+"hair01/hair/toigo_curled_under_bob": {
+"kind": "hair",
+"name": "toigo_curled_under_bob",
+"size": 26602037,
+"lic": "CC0",
+"n": 8
+},
+"hair01/hair/toigo_curled_under_bob_with_bangs": {
+"kind": "hair",
+"name": "toigo_curled_under_bob_with_bangs",
+"size": 29820490,
+"lic": "CC0",
+"n": 8
+},
+"hair01/hair/toigo_inverted_bob": {
+"kind": "hair",
+"name": "toigo_inverted_bob",
+"size": 23871234,
+"lic": "CC0",
+"n": 8
+},
+"hair01/hair/toigo_inverted_bob_with_bangs": {
+"kind": "hair",
+"name": "toigo_inverted_bob_with_bangs",
+"size": 18897671,
+"lic": "CC0",
+"n": 8
+},
+"equipment01/clothes/culturalibre_hand_claws": {
+"kind": "clothes",
+"name": "culturalibre_hand_claws",
+"size": 1831738,
+"lic": "CC-0",
+"n": 6
+},
+"equipment01/clothes/culturalibre_hero_kalistick": {
+"kind": "clothes",
+"name": "culturalibre_hero_kalistick",
+"size": 987588,
+"lic": "CC-0",
+"n": 6
+},
+"equipment01/clothes/culturalibre_hero_kalistick_lefthanded": {
+"kind": "clothes",
+"name": "culturalibre_hero_kalistick_lefthanded",
+"size": 992729,
+"lic": "CC-0",
+"n": 6
+},
+"equipment01/clothes/culturalibre_magic_sceptre": {
+"kind": "clothes",
+"name": "culturalibre_magic_sceptre",
+"size": 1068763,
+"lic": "CC-0",
+"n": 6
+},
+"equipment01/clothes/culturalibre_war_hammer": {
+"kind": "clothes",
+"name": "culturalibre_war_hammer",
+"size": 1970389,
+"lic": "CC-0",
+"n": 6
+},
+"equipment01/clothes/culturalibre_wooden_bow": {
+"kind": "clothes",
+"name": "culturalibre_wooden_bow",
+"size": 1120798,
+"lic": "CC-0",
+"n": 6
+},
+"equipment01/clothes/joepal_crude_sword": {
+"kind": "clothes",
+"name": "joepal_crude_sword",
+"size": 188049,
+"lic": "CC0",
+"n": 6
+},
+"equipment01/clothes/o4saken_dagger": {
+"kind": "clothes",
+"name": "o4saken_dagger",
+"size": 11864375,
+"lic": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+"n": 7
+}
+}
