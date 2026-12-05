@@ -1,262 +1,232 @@
 {
- "book_encyclopedia_set_01": {
-  "kind": "models",
-  "id": "book_encyclopedia_set_01",
+ "snow": {
+  "kind": "textures",
+  "id": "snow_02",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
+  "res": "2k"
+ },
+ "snow_far": {
+  "kind": "textures",
+  "id": "snow_field_aerial",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
+  "res": "2k"
+ },
+ "seat_velvet": {
+  "kind": "textures",
+  "id": "velour_velvet",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "decorative_book_set_01": {
-  "kind": "models",
-  "id": "decorative_book_set_01",
+ "seat_wool": {
+  "kind": "textures",
+  "id": "poly_wool_herringbone",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "hanging_picture_frame_01": {
-  "kind": "models",
-  "id": "hanging_picture_frame_01",
+ "leather": {
+  "kind": "textures",
+  "id": "brown_leather",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "hanging_picture_frame_02": {
-  "kind": "models",
-  "id": "hanging_picture_frame_02",
+ "train_floor": {
+  "kind": "textures",
+  "id": "rubber_tiles",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "hanging_picture_frame_03": {
-  "kind": "models",
-  "id": "hanging_picture_frame_03",
+ "lino": {
+  "kind": "textures",
+  "id": "linoleum_brown",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "standing_picture_frame_01": {
-  "kind": "models",
-  "id": "standing_picture_frame_01",
+ "metal_plate": {
+  "kind": "textures",
+  "id": "metal_plate",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "tea_set_01": {
-  "kind": "models",
-  "id": "tea_set_01",
+ "rust": {
+  "kind": "textures",
+  "id": "rusty_metal_02",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "shelf_01": {
-  "kind": "models",
-  "id": "Shelf_01",
+ "dark_planks": {
+  "kind": "textures",
+  "id": "dark_wooden_planks",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
+  "res": "2k"
+ },
+ "painted_metal": {
+  "kind": "textures",
+  "id": "green_metal_rust",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "classicconsole_01": {
-  "kind": "models",
-  "id": "ClassicConsole_01",
+ "gravel": {
+  "kind": "textures",
+  "id": "gravel",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "ottoman_01": {
-  "kind": "models",
-  "id": "Ottoman_01",
+ "corduroy": {
+  "kind": "textures",
+  "id": "ribbed_corduroy",
+  "maps": [
+   "Diffuse",
+   "nor_gl",
+   "Rough"
+  ],
   "res": "1k"
  },
- "modern_ceiling_lamp_01": {
-  "kind": "models",
-  "id": "modern_ceiling_lamp_01",
+ "moonnight": {
+  "kind": "hdris",
+  "id": "rogland_moonlit_night",
+  "res": "2k"
+ },
+ "snowpark": {
+  "kind": "hdris",
+  "id": "snowy_park_01",
   "res": "1k"
  },
- "vintage_cabinet_01": {
+ "vintage_suitcase": {
   "kind": "models",
-  "id": "vintage_cabinet_01",
+  "id": "vintage_suitcase",
   "res": "1k"
  },
- "modular_electricity_poles": {
+ "wooden_lantern_01": {
   "kind": "models",
-  "id": "modular_electricity_poles",
+  "id": "wooden_lantern_01",
   "res": "1k"
  },
- "trashbag": {
+ "lantern_chandelier_01": {
   "kind": "models",
-  "id": "trashbag",
+  "id": "lantern_chandelier_01",
   "res": "1k"
  },
- "water_manhole_cover": {
+ "vintage_oil_lamp": {
   "kind": "models",
-  "id": "water_manhole_cover",
+  "id": "vintage_oil_lamp",
   "res": "1k"
  },
- "street_lamp_02": {
+ "street_lamp_01": {
   "kind": "models",
-  "id": "street_lamp_02",
+  "id": "street_lamp_01",
   "res": "1k"
  },
- "old_tyre": {
+ "hand_truck": {
   "kind": "models",
-  "id": "old_tyre",
+  "id": "hand_truck",
   "res": "1k"
  },
- "cardboard_box_01": {
+ "korean_public_payphone_01": {
   "kind": "models",
-  "id": "cardboard_box_01",
+  "id": "korean_public_payphone_01",
   "res": "1k"
  },
- "street_rat": {
+ "vintage_flashlight": {
   "kind": "models",
-  "id": "street_rat",
+  "id": "vintage_flashlight",
   "res": "1k"
  },
- "cashregister_01": {
+ "portable_searchlight": {
   "kind": "models",
-  "id": "CashRegister_01",
+  "id": "portable_searchlight",
   "res": "1k"
  },
- "steel_frame_shelves_01": {
+ "fir_sapling": {
   "kind": "models",
-  "id": "steel_frame_shelves_01",
+  "id": "fir_sapling",
   "res": "1k"
  },
- "steel_frame_shelves_02": {
+ "fir_sapling_medium": {
   "kind": "models",
-  "id": "steel_frame_shelves_02",
+  "id": "fir_sapling_medium",
   "res": "1k"
  },
- "steel_frame_shelves_03": {
+ "pine_sapling_medium": {
   "kind": "models",
-  "id": "steel_frame_shelves_03",
+  "id": "pine_sapling_medium",
   "res": "1k"
  },
- "long_life_food": {
+ "pine_tree_01": {
   "kind": "models",
-  "id": "long_life_food",
+  "id": "pine_tree_01",
   "res": "1k"
  },
- "multi_cleaner_bottle": {
+ "modular_street_seating": {
   "kind": "models",
-  "id": "multi_cleaner_bottle",
+  "id": "modular_street_seating",
   "res": "1k"
  },
- "all_purpose_cleaner": {
+ "wooden_crate_02": {
   "kind": "models",
-  "id": "all_purpose_cleaner",
+  "id": "wooden_crate_02",
   "res": "1k"
  },
- "bleach_bottle": {
+ "medical_box": {
   "kind": "models",
-  "id": "bleach_bottle",
+  "id": "medical_box",
   "res": "1k"
  },
- "plastic_bottle_gallon": {
+ "vintage_grandfather_clock_01": {
   "kind": "models",
-  "id": "plastic_bottle_gallon",
+  "id": "vintage_grandfather_clock_01",
   "res": "1k"
  },
- "wine_bottles_01": {
+ "wooden_barrels_01": {
   "kind": "models",
-  "id": "wine_bottles_01",
-  "res": "1k"
- },
- "wetfloorsign_01": {
-  "kind": "models",
-  "id": "WetFloorSign_01",
-  "res": "1k"
- },
- "korean_fire_extinguisher_01": {
-  "kind": "models",
-  "id": "korean_fire_extinguisher_01",
-  "res": "1k"
- },
- "can_rusted": {
-  "kind": "models",
-  "id": "can_rusted",
-  "res": "1k"
- },
- "metal_jerrycan": {
-  "kind": "models",
-  "id": "metal_jerrycan",
-  "res": "1k"
- },
- "plastic_crate_02": {
-  "kind": "models",
-  "id": "plastic_crate_02",
-  "res": "1k"
- },
- "cigarette_pack": {
-  "kind": "models",
-  "id": "cigarette_pack",
-  "res": "1k"
- },
- "stone_fire_pit": {
-  "kind": "models",
-  "id": "stone_fire_pit",
-  "res": "1k"
- },
- "dry_branches_medium_01": {
-  "kind": "models",
-  "id": "dry_branches_medium_01",
-  "res": "1k"
- },
- "tree_stump_01": {
-  "kind": "models",
-  "id": "tree_stump_01",
-  "res": "1k"
- },
- "tree_stump_02": {
-  "kind": "models",
-  "id": "tree_stump_02",
-  "res": "1k"
- },
- "wooden_axe": {
-  "kind": "models",
-  "id": "wooden_axe",
-  "res": "1k"
- },
- "hatchet": {
-  "kind": "models",
-  "id": "hatchet",
-  "res": "1k"
- },
- "lantern_01": {
-  "kind": "models",
-  "id": "Lantern_01",
-  "res": "1k"
- },
- "modified_thermos": {
-  "kind": "models",
-  "id": "modified_thermos",
-  "res": "1k"
- },
- "folding_wooden_stool": {
-  "kind": "models",
-  "id": "folding_wooden_stool",
-  "res": "1k"
- },
- "fern_02": {
-  "kind": "models",
-  "id": "fern_02",
-  "res": "1k"
- },
- "boulder_01": {
-  "kind": "models",
-  "id": "boulder_01",
-  "res": "1k"
- },
- "pine_roots": {
-  "kind": "models",
-  "id": "pine_roots",
-  "res": "1k"
- },
- "dead_tree_trunk_02": {
-  "kind": "models",
-  "id": "dead_tree_trunk_02",
-  "res": "1k"
- },
- "pine_sapling_small": {
-  "kind": "models",
-  "id": "pine_sapling_small",
-  "res": "1k"
- },
- "root_cluster_01": {
-  "kind": "models",
-  "id": "root_cluster_01",
-  "res": "1k"
- },
- "shrub_01": {
-  "kind": "models",
-  "id": "shrub_01",
-  "res": "1k"
- },
- "shrub_02": {
-  "kind": "models",
-  "id": "shrub_02",
+  "id": "wooden_barrels_01",
   "res": "1k"
  }
 }
