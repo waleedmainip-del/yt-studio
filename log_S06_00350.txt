@@ -1,0 +1,80 @@
+18:51:42 | INFO: Data are loaded, start creating Blender stuff
+18:51:42 | INFO: Blender create Mesh node handle_mount.003
+18:51:42 | INFO: Blender create Mesh node latch.001
+18:51:42 | INFO: Blender create Mesh node Handle.001
+18:51:42 | INFO: Blender create Mesh node hinge_top.001
+18:51:42 | INFO: Blender create Mesh node handle_mount.001
+18:51:42 | INFO: Blender create Mesh node latch.002
+18:51:42 | INFO: Blender create Mesh node Handle.002
+18:51:42 | INFO: Blender create Mesh node hinge_top.002
+18:51:42 | INFO: glTF import finished in 0.33s
+18:51:43 | INFO: Data are loaded, start creating Blender stuff
+18:51:43 | INFO: Blender create Mesh node hand_truck
+18:51:43 | INFO: glTF import finished in 0.27s
+18:51:43 | INFO: Data are loaded, start creating Blender stuff
+18:51:43 | INFO: Blender create Mesh node Plane.018
+18:51:43 | INFO: Blender create Mesh node Plane.025
+18:51:43 | INFO: Blender create Mesh node Plane.026
+18:51:43 | INFO: Blender create Mesh node Plane.020
+18:51:43 | INFO: Blender create Mesh node Plane.028
+18:51:43 | INFO: Blender create Mesh node Plane.024
+18:51:43 | INFO: Blender create Mesh node Plane.027
+18:51:43 | INFO: Blender create Mesh node Plane.029
+18:51:43 | INFO: Blender create Mesh node Plane.021
+18:51:43 | INFO: Blender create Mesh node DiameterSmall.012
+18:51:43 | INFO: Blender create Mesh node DiameterSmall.030
+18:51:43 | INFO: Blender create Mesh node DiameterSmall.035
+18:51:43 | INFO: Blender create Mesh node DiameterSmall.004
+18:51:43 | INFO: Blender create Mesh node DiameterSmall.032
+18:51:43 | INFO: Blender create Mesh node DiameterSmall.034
+18:51:43 | INFO: Blender create Mesh node DiameterSmall.033
+18:51:43 | INFO: Blender create Mesh node Ring.077
+18:51:43 | INFO: Blender create Mesh node Ring.080
+18:51:43 | INFO: Blender create Mesh node Ring.061
+18:51:44 | INFO: glTF import finished in 0.41s
+18:51:44 | INFO: Data are loaded, start creating Blender stuff
+18:51:44 | INFO: Blender create Mesh node Cube.006
+18:51:44 | INFO: Blender create Mesh node Cube.008
+18:51:44 | INFO: glTF import finished in 0.26s
+18:51:44 | INFO: Data are loaded, start creating Blender stuff
+18:51:44 | INFO: Blender create Mesh node NurbsPath.007
+18:51:47 | INFO: Blender create Mesh node NurbsPath.005
+18:51:48 | INFO: Blender create Mesh node NurbsPath.006
+18:51:50 | INFO: glTF import finished in 5.16s
+18:51:50 | INFO: Data are loaded, start creating Blender stuff
+18:51:50 | INFO: Blender create Mesh node Cylinder
+18:51:50 | INFO: Blender create Mesh node Cylinder.069
+18:51:51 | INFO: Blender create Mesh node Cylinder.125
+18:51:51 | INFO: glTF import finished in 1.62s
+BUILD 21.8s objects 3965
+00:23.300  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:24.483  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:10.166  render           | Saved: '/tmp/frames/SS06/f00350.png'
+FRAME 350 106.2s
+03:45.618  render           | Saved: '/tmp/frames/SS06/f00351.png'
+FRAME 351 95.0s
+05:20.430  render           | Saved: '/tmp/frames/SS06/f00352.png'
+FRAME 352 94.3s
+06:55.003  render           | Saved: '/tmp/frames/SS06/f00353.png'
+FRAME 353 94.1s
+08:29.430  render           | Saved: '/tmp/frames/SS06/f00354.png'
+FRAME 354 94.0s
+10:03.427  render           | Saved: '/tmp/frames/SS06/f00355.png'
+FRAME 355 93.5s
+11:37.533  render           | Saved: '/tmp/frames/SS06/f00356.png'
+FRAME 356 93.6s
+13:12.235  render           | Saved: '/tmp/frames/SS06/f00357.png'
+FRAME 357 94.3s
+14:48.118  render           | Saved: '/tmp/frames/SS06/f00358.png'
+FRAME 358 95.4s
+16:23.382  render           | Saved: '/tmp/frames/SS06/f00359.png'
+FRAME 359 94.8s
+17:57.938  render           | Saved: '/tmp/frames/SS06/f00360.png'
+FRAME 360 94.1s
+19:32.871  render           | Saved: '/tmp/frames/SS06/f00361.png'
+FRAME 361 94.5s
+21:06.979  render           | Saved: '/tmp/frames/SS06/f00362.png'
+FRAME 362 93.7s
+22:41.989  render           | Saved: '/tmp/frames/SS06/f00363.png'
+FRAME 363 94.6s
+DONE 1360.5s
