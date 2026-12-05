@@ -1,0 +1,72 @@
+18:29:59 | INFO: Data are loaded, start creating Blender stuff
+18:29:59 | INFO: Blender create Mesh node bench.002
+18:29:59 | INFO: glTF import finished in 0.17s
+18:30:00 | INFO: Data are loaded, start creating Blender stuff
+18:30:00 | INFO: Blender create Mesh node Cylinder.001
+18:30:00 | INFO: Blender create Mesh node Cylinder.008
+18:30:00 | INFO: Blender create Mesh node Cylinder.007
+18:30:00 | INFO: glTF import finished in 0.21s
+18:30:00 | INFO: Data are loaded, start creating Blender stuff
+18:30:00 | INFO: Blender create Mesh node handle_mount.003
+18:30:00 | INFO: Blender create Mesh node latch.001
+18:30:00 | INFO: Blender create Mesh node Handle.001
+18:30:00 | INFO: Blender create Mesh node hinge_top.001
+18:30:00 | INFO: Blender create Mesh node handle_mount.001
+18:30:00 | INFO: Blender create Mesh node latch.002
+18:30:00 | INFO: Blender create Mesh node Handle.002
+18:30:00 | INFO: Blender create Mesh node hinge_top.002
+18:30:00 | INFO: glTF import finished in 0.25s
+18:30:00 | INFO: Data are loaded, start creating Blender stuff
+18:30:00 | INFO: Blender create Mesh node hand_truck
+18:30:01 | INFO: glTF import finished in 0.20s
+18:30:01 | INFO: Data are loaded, start creating Blender stuff
+18:30:01 | INFO: Blender create Mesh node Plane.018
+18:30:01 | INFO: Blender create Mesh node Plane.025
+18:30:01 | INFO: Blender create Mesh node Plane.026
+18:30:01 | INFO: Blender create Mesh node Plane.020
+18:30:01 | INFO: Blender create Mesh node Plane.028
+18:30:01 | INFO: Blender create Mesh node Plane.024
+18:30:01 | INFO: Blender create Mesh node Plane.027
+18:30:01 | INFO: Blender create Mesh node Plane.029
+18:30:01 | INFO: Blender create Mesh node Plane.021
+18:30:01 | INFO: Blender create Mesh node DiameterSmall.012
+18:30:01 | INFO: Blender create Mesh node DiameterSmall.030
+18:30:01 | INFO: Blender create Mesh node DiameterSmall.035
+18:30:01 | INFO: Blender create Mesh node DiameterSmall.004
+18:30:01 | INFO: Blender create Mesh node DiameterSmall.032
+18:30:01 | INFO: Blender create Mesh node DiameterSmall.034
+18:30:01 | INFO: Blender create Mesh node DiameterSmall.033
+18:30:01 | INFO: Blender create Mesh node Ring.077
+18:30:01 | INFO: Blender create Mesh node Ring.080
+18:30:01 | INFO: Blender create Mesh node Ring.061
+18:30:01 | INFO: glTF import finished in 0.30s
+18:30:01 | INFO: Data are loaded, start creating Blender stuff
+18:30:01 | INFO: Blender create Mesh node Cube.006
+18:30:01 | INFO: Blender create Mesh node Cube.008
+18:30:01 | INFO: glTF import finished in 0.18s
+18:30:02 | INFO: Data are loaded, start creating Blender stuff
+18:30:02 | INFO: Blender create Mesh node NurbsPath.007
+18:30:03 | INFO: Blender create Mesh node NurbsPath.005
+18:30:04 | INFO: Blender create Mesh node NurbsPath.006
+18:30:05 | INFO: glTF import finished in 3.63s
+18:30:05 | INFO: Data are loaded, start creating Blender stuff
+18:30:05 | INFO: Blender create Mesh node Cylinder
+18:30:06 | INFO: Blender create Mesh node Cylinder.069
+18:30:06 | INFO: Blender create Mesh node Cylinder.125
+18:30:07 | INFO: glTF import finished in 1.20s
+BUILD 18.6s objects 3638
+00:20.141  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:21.097  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+01:44.127  render           | Saved: '/tmp/frames/SS08/f00474.png'
+FRAME 474 83.4s
+02:59.411  render           | Saved: '/tmp/frames/SS08/f00475.png'
+FRAME 475 74.9s
+04:14.933  render           | Saved: '/tmp/frames/SS08/f00476.png'
+FRAME 476 75.1s
+05:29.823  render           | Saved: '/tmp/frames/SS08/f00477.png'
+FRAME 477 74.5s
+06:44.686  render           | Saved: '/tmp/frames/SS08/f00478.png'
+FRAME 478 74.4s
