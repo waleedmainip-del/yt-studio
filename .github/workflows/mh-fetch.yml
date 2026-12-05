@@ -1,0 +1,27 @@
+name: mh-fetch
+on:
+  push:
+    paths: ["train/mh_sel.json"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          python3 tools/mh_fetch.py train/mh_sel.json ${{ matrix.part }} gh_out
+          du -sh gh_out; find gh_out -type f -size +90M -delete
+      - name: Push
+        run: |
+          cd gh_out && git init -q && git config user.name "render-bot" && git config user.email "render-bot@users.noreply.github.com"
+          git add -A && git commit -qm "MakeHuman CC0 wardrobe (${{ matrix.part }})"
+          B=assets/mhsel-${{ matrix.part }}-${{ github.run_id }}
+          git push -q https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} HEAD:refs/heads/$B
+          echo "pushed $B"
