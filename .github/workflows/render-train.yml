@@ -1,0 +1,65 @@
+name: Render 3AM Rules - ep4 last train
+on:
+  push:
+    branches: [horror-video]
+    paths: ["train/jobs.json"]
+permissions:
+  contents: write
+concurrency:
+  group: train-render-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: System libraries
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg libegl1 libgl1 libxi6 libxrender1 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libxext6 libx11-6
+      - name: Python packages (Blender as a module)
+        run: pip install -q bpy==5.3.0 numpy scipy pillow
+      - name: MakeHuman CC0 assets + data
+        run: |
+          sudo mkdir -p /home/claude/vid/mh /home/claude/vid/real/tex && sudo chown -R $USER /home/claude
+          cd /home/claude/vid/mh
+          for i in 1 2 3; do curl -sSL --fail --retry 3 -o a.zip https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip && break || (sleep 8; curl -sSL --fail --retry 3 -o a.zip https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip && break) || sleep 10; done
+          mkdir -p assets && cd assets && unzip -q ../a.zip && cd .. && rm a.zip
+          git clone -q --depth 1 https://github.com/makehumancommunity/mpfb2
+          ls assets
+      - name: Extra CC0 wardrobe (MakeHuman community packs, fetched earlier)
+        run: |
+          mkdir -p /tmp/mhsel && cd /tmp/mhsel && git init -q
+          for b in assets/mhsel-a-47545475938 assets/mhsel-b-47545475938; do git fetch -q --depth 1 https://github.com/${GITHUB_REPOSITORY} refs/heads/$b && git checkout -q FETCH_HEAD -- . ; done
+          (rm -rf .git || (sleep 3; rm -rf .git) || true)
+          cp -r clothes/* /home/claude/vid/mh/assets/clothes/ && cp -r hair/* /home/claude/vid/mh/assets/hair/
+          ls /home/claude/vid/mh/assets/clothes | wc -l; ls /home/claude/vid/mh/assets/hair | wc -l
+      - name: Scanned CC0 textures (Poly Haven, fetched earlier)
+        run: |
+          mkdir -p train/ph && cd train/ph && git init -q && git fetch -q --depth 1 https://github.com/${GITHUB_REPOSITORY} refs/heads/assets/horror-46433157290 && git checkout -q FETCH_HEAD -- . && (rm -rf .git || (sleep 3; rm -rf .git) || true) && ls
+      - name: CC0 props (Poly Haven models, textures, skies)
+        run: |
+          mkdir -p train/props && cd train/props && git init -q
+          for b in assets/props-46490090002 assets/props-46490359421 assets/props-47545572117; do git fetch -q --depth 1 https://github.com/${GITHUB_REPOSITORY} refs/heads/$b && git checkout -q FETCH_HEAD -- . ; done
+          (rm -rf .git || (sleep 3; rm -rf .git) || true); ls | wc -l
+      - name: Render
+        run: python3 tools/gh_render_ep.py train ${{ matrix.job }}
+      - name: Push results branch
+        if: always()
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          B=render/train-${{ github.run_id }}-j${{ matrix.job }}
+          mkdir -p gh_out && cd gh_out
+          git init -q && git checkout -q -b $B && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" commit -qm "train render job ${{ matrix.job }}" --allow-empty
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/$B
