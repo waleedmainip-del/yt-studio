@@ -578,7 +578,9 @@ class S13:
 
     def frame(s, ctx, t):
         sn = ctx.snow; u = t - s.t0; L_ = ctx.chars['lina']
-        ph = (t * 2.2) % 1.0; s.red.data.energy = 900 * (1.0 if ph < .25 else .03); s.blue.data.energy = 900 * (1.0 if .5 <= ph < .75 else .03); sn.strobe(t)
+        # emergency lights far off: soft alternating pulses, never a hard full-frame flash
+        pr = max(0.0, math.sin(2 * math.pi * 1.05 * t)) ** 2; pb = max(0.0, math.sin(2 * math.pi * 1.05 * t + math.pi)) ** 2
+        s.red.data.energy = 130 * (.12 + .88 * pr); s.blue.data.energy = 150 * (.12 + .88 * pb); sn.strobe(t)
         op = smooth((u - .42) / .12); lying(L_, t, lieM(sn), eyes=1 - op, gasp=op * (1 - .4 * smooth((u - 1.0) / .8)))
         k = smooth((u - 1.05) / .7); tx = -2.4 + 2.5 * k
         s.torch.data.energy = 5200 * smooth((u - .95) / .25)
