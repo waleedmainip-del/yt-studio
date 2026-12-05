@@ -1,0 +1,80 @@
+19:34:37 | INFO: glTF import finished in 0.14s
+19:34:37 | INFO: Data are loaded, start creating Blender stuff
+19:34:37 | INFO: Blender create Mesh node Cylinder.001
+19:34:37 | INFO: Blender create Mesh node Cylinder.008
+19:34:37 | INFO: Blender create Mesh node Cylinder.007
+19:34:37 | INFO: glTF import finished in 0.17s
+19:34:37 | INFO: Data are loaded, start creating Blender stuff
+19:34:37 | INFO: Blender create Mesh node handle_mount.003
+19:34:38 | INFO: Blender create Mesh node latch.001
+19:34:38 | INFO: Blender create Mesh node Handle.001
+19:34:38 | INFO: Blender create Mesh node hinge_top.001
+19:34:38 | INFO: Blender create Mesh node handle_mount.001
+19:34:38 | INFO: Blender create Mesh node latch.002
+19:34:38 | INFO: Blender create Mesh node Handle.002
+19:34:38 | INFO: Blender create Mesh node hinge_top.002
+19:34:38 | INFO: glTF import finished in 0.22s
+19:34:38 | INFO: Data are loaded, start creating Blender stuff
+19:34:38 | INFO: Blender create Mesh node hand_truck
+19:34:38 | INFO: glTF import finished in 0.18s
+19:34:38 | INFO: Data are loaded, start creating Blender stuff
+19:34:38 | INFO: Blender create Mesh node Plane.018
+19:34:38 | INFO: Blender create Mesh node Plane.025
+19:34:38 | INFO: Blender create Mesh node Plane.026
+19:34:38 | INFO: Blender create Mesh node Plane.020
+19:34:38 | INFO: Blender create Mesh node Plane.028
+19:34:38 | INFO: Blender create Mesh node Plane.024
+19:34:38 | INFO: Blender create Mesh node Plane.027
+19:34:38 | INFO: Blender create Mesh node Plane.029
+19:34:38 | INFO: Blender create Mesh node Plane.021
+19:34:38 | INFO: Blender create Mesh node DiameterSmall.012
+19:34:38 | INFO: Blender create Mesh node DiameterSmall.030
+19:34:38 | INFO: Blender create Mesh node DiameterSmall.035
+19:34:38 | INFO: Blender create Mesh node DiameterSmall.004
+19:34:38 | INFO: Blender create Mesh node DiameterSmall.032
+19:34:38 | INFO: Blender create Mesh node DiameterSmall.034
+19:34:38 | INFO: Blender create Mesh node DiameterSmall.033
+19:34:38 | INFO: Blender create Mesh node Ring.077
+19:34:38 | INFO: Blender create Mesh node Ring.080
+19:34:38 | INFO: Blender create Mesh node Ring.061
+19:34:38 | INFO: glTF import finished in 0.32s
+19:34:39 | INFO: Data are loaded, start creating Blender stuff
+19:34:39 | INFO: Blender create Mesh node Cube.006
+19:34:39 | INFO: Blender create Mesh node Cube.008
+19:34:39 | INFO: glTF import finished in 0.16s
+19:34:39 | INFO: Data are loaded, start creating Blender stuff
+19:34:39 | INFO: Blender create Mesh node NurbsPath.007
+19:34:41 | INFO: Blender create Mesh node NurbsPath.005
+19:34:43 | INFO: Blender create Mesh node NurbsPath.006
+19:34:44 | INFO: glTF import finished in 4.99s
+19:34:44 | INFO: Data are loaded, start creating Blender stuff
+19:34:44 | INFO: Blender create Mesh node Cylinder
+19:34:45 | INFO: Blender create Mesh node Cylinder.069
+19:34:45 | INFO: Blender create Mesh node Cylinder.125
+19:34:46 | INFO: glTF import finished in 1.54s
+BUILD 11.9s objects 2563
+00:12.427  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:12.986  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:07.996  render           | Saved: '/tmp/frames/SS12/f00659.png'
+FRAME 659 115.3s
+03:59.921  render           | Saved: '/tmp/frames/SS12/f00660.png'
+FRAME 660 111.8s
+05:51.176  render           | Saved: '/tmp/frames/SS12/f00661.png'
+FRAME 661 111.2s
+07:42.684  render           | Saved: '/tmp/frames/SS12/f00662.png'
+FRAME 662 111.4s
+09:35.356  render           | Saved: '/tmp/frames/SS12/f00663.png'
+FRAME 663 112.6s
+11:30.771  render           | Saved: '/tmp/frames/SS12/f00664.png'
+FRAME 664 115.3s
+13:22.352  render           | Saved: '/tmp/frames/SS12/f00665.png'
+FRAME 665 111.5s
+15:12.949  render           | Saved: '/tmp/frames/SS12/f00666.png'
+FRAME 666 110.5s
+17:03.806  render           | Saved: '/tmp/frames/SS12/f00667.png'
+FRAME 667 110.8s
+18:53.759  render           | Saved: '/tmp/frames/SS12/f00668.png'
+FRAME 668 109.9s
+20:44.756  render           | Saved: '/tmp/frames/SS12/f00669.png'
+FRAME 669 110.9s
+DONE 1244.2s
