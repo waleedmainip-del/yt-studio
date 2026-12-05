@@ -6,15 +6,14 @@ index = {}
 for pk in packs:
     url = 'https://files.makehumancommunity.org/asset_packs/%s/%s_cc0.zip' % (pk, pk)
     z = '/tmp/%s.zip' % pk
-    try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=300) as r, open(z, 'wb') as f:
-            while True:
-                b = r.read(1 << 20)
-                if not b: break
-                f.write(b)
-    except Exception as e:
-        print('ERR', pk, e); continue
+    import subprocess
+    ok = False
+    for host in ('files', 'files2'):
+        u = 'https://%s.makehumancommunity.org/asset_packs/%s/%s_cc0.zip' % (host, pk, pk)
+        r = subprocess.run(['curl', '-sSL', '--fail', '--retry', '2', '-o', z, u])
+        if r.returncode == 0 and os.path.exists(z) and zipfile.is_zipfile(z): ok = True; break
+        print('retry', pk, host, r.returncode)
+    if not ok: print('ERR', pk); continue
     zf = zipfile.ZipFile(z); names = zf.namelist()
     print(pk, os.path.getsize(z) >> 20, 'MB', len(names), 'files')
     assets = {}
