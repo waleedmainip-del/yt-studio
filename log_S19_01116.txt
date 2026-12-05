@@ -1,0 +1,80 @@
+19:23:41 | INFO: Blender create Mesh node Cylinder.007
+19:23:41 | INFO: glTF import finished in 0.07s
+19:23:41 | INFO: Data are loaded, start creating Blender stuff
+19:23:41 | INFO: Blender create Mesh node handle_mount.003
+19:23:41 | INFO: Blender create Mesh node latch.001
+19:23:41 | INFO: Blender create Mesh node Handle.001
+19:23:41 | INFO: Blender create Mesh node hinge_top.001
+19:23:41 | INFO: Blender create Mesh node handle_mount.001
+19:23:41 | INFO: Blender create Mesh node latch.002
+19:23:41 | INFO: Blender create Mesh node Handle.002
+19:23:41 | INFO: Blender create Mesh node hinge_top.002
+19:23:42 | INFO: glTF import finished in 0.11s
+19:23:42 | INFO: Data are loaded, start creating Blender stuff
+19:23:42 | INFO: Blender create Mesh node hand_truck
+19:23:42 | INFO: glTF import finished in 0.09s
+19:23:42 | INFO: Data are loaded, start creating Blender stuff
+19:23:42 | INFO: Blender create Mesh node Plane.018
+19:23:42 | INFO: Blender create Mesh node Plane.025
+19:23:42 | INFO: Blender create Mesh node Plane.026
+19:23:42 | INFO: Blender create Mesh node Plane.020
+19:23:42 | INFO: Blender create Mesh node Plane.028
+19:23:42 | INFO: Blender create Mesh node Plane.024
+19:23:42 | INFO: Blender create Mesh node Plane.027
+19:23:42 | INFO: Blender create Mesh node Plane.029
+19:23:42 | INFO: Blender create Mesh node Plane.021
+19:23:42 | INFO: Blender create Mesh node DiameterSmall.012
+19:23:42 | INFO: Blender create Mesh node DiameterSmall.030
+19:23:42 | INFO: Blender create Mesh node DiameterSmall.035
+19:23:42 | INFO: Blender create Mesh node DiameterSmall.004
+19:23:42 | INFO: Blender create Mesh node DiameterSmall.032
+19:23:42 | INFO: Blender create Mesh node DiameterSmall.034
+19:23:42 | INFO: Blender create Mesh node DiameterSmall.033
+19:23:42 | INFO: Blender create Mesh node Ring.077
+19:23:42 | INFO: Blender create Mesh node Ring.080
+19:23:42 | INFO: Blender create Mesh node Ring.061
+19:23:42 | INFO: glTF import finished in 0.19s
+19:23:42 | INFO: Data are loaded, start creating Blender stuff
+19:23:42 | INFO: Blender create Mesh node Cube.006
+19:23:42 | INFO: Blender create Mesh node Cube.008
+19:23:42 | INFO: glTF import finished in 0.06s
+19:23:42 | INFO: Data are loaded, start creating Blender stuff
+19:23:42 | INFO: Blender create Mesh node NurbsPath.007
+19:23:45 | INFO: Blender create Mesh node NurbsPath.005
+19:23:46 | INFO: Blender create Mesh node NurbsPath.006
+19:23:48 | INFO: glTF import finished in 5.55s
+19:23:48 | INFO: Data are loaded, start creating Blender stuff
+19:23:48 | INFO: Blender create Mesh node Cylinder
+19:23:48 | INFO: Blender create Mesh node Cylinder.069
+19:23:49 | INFO: Blender create Mesh node Cylinder.125
+19:23:49 | INFO: glTF import finished in 1.68s
+BUILD 8.8s objects 1780
+00:09.474  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:09.729  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:57.281  render           | Saved: '/tmp/frames/SS19/f01116.png'
+FRAME 1116 107.7s
+03:41.632  render           | Saved: '/tmp/frames/SS19/f01117.png'
+FRAME 1117 104.3s
+05:26.740  render           | Saved: '/tmp/frames/SS19/f01118.png'
+FRAME 1118 105.1s
+07:12.158  render           | Saved: '/tmp/frames/SS19/f01119.png'
+FRAME 1119 105.4s
+08:57.308  render           | Saved: '/tmp/frames/SS19/f01120.png'
+FRAME 1120 105.1s
+10:41.882  render           | Saved: '/tmp/frames/SS19/f01121.png'
+FRAME 1121 104.6s
+12:26.987  render           | Saved: '/tmp/frames/SS19/f01122.png'
+FRAME 1122 105.1s
+14:12.049  render           | Saved: '/tmp/frames/SS19/f01123.png'
+FRAME 1123 105.0s
+15:57.548  render           | Saved: '/tmp/frames/SS19/f01124.png'
+FRAME 1124 105.5s
+17:43.259  render           | Saved: '/tmp/frames/SS19/f01125.png'
+FRAME 1125 105.7s
+19:28.188  render           | Saved: '/tmp/frames/SS19/f01126.png'
+FRAME 1126 104.9s
+21:12.576  render           | Saved: '/tmp/frames/SS19/f01127.png'
+FRAME 1127 104.4s
+22:58.159  render           | Saved: '/tmp/frames/SS19/f01128.png'
+FRAME 1128 105.6s
+DONE 1377.5s
