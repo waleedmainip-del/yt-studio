@@ -527,7 +527,7 @@ class S11:
         sh = 9.5 * math.sin((u - .1) * 2 * math.pi / .82) * smooth(u / .25) * (1 - smooth((u - 1.0) / .3))
         mother_pose(Mo, t, M, door, shake=sh, smile=.7, blinks=(20.55,), speak=0.0)
         fc = face_w(Mo)
-        pos = Vector((-.52, sn.PLAT_Y0 + MOTHER[1] - 1.22 + .05 * u, 1.5)); cam(ctx, pos, fc + Vector((0, 0, -.04)), 66, t, 11, fstop=5.6, focus=(pos - fc).length, shake=.002)
+        pos = Vector((-.52, sn.PLAT_Y0 + MOTHER[1] - 1.22 + .05 * u, 1.5)); cam(ctx, pos, fc + Vector((0, 0, -.04)), 66, t, 11, fstop=18, focus=(pos - fc).length, shake=.002)
         ctx.snowfall.update(t, ctx.cam)
 
 
