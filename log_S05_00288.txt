@@ -1,0 +1,16 @@
+BUILD 2.0s objects 920
+00:03.020  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:03.245  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+01:26.287  render           | Saved: '/tmp/frames/SS05/f00288.png'
+FRAME 288 83.1s
+02:43.704  render           | Saved: '/tmp/frames/SS05/f00289.png'
+FRAME 289 77.4s
+04:00.948  render           | Saved: '/tmp/frames/SS05/f00290.png'
+FRAME 290 77.2s
+05:15.524  render           | Saved: '/tmp/frames/SS05/f00291.png'
+FRAME 291 74.5s
+06:29.067  render           | Saved: '/tmp/frames/SS05/f00292.png'
+FRAME 292 73.5s
