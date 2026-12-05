@@ -1,0 +1,52 @@
+19:11:25 | INFO: Data are loaded, start creating Blender stuff
+19:11:25 | INFO: Blender create Mesh node handle_mount.003
+19:11:25 | INFO: Blender create Mesh node latch.001
+19:11:25 | INFO: Blender create Mesh node Handle.001
+19:11:25 | INFO: Blender create Mesh node hinge_top.001
+19:11:25 | INFO: Blender create Mesh node handle_mount.001
+19:11:25 | INFO: Blender create Mesh node latch.002
+19:11:25 | INFO: Blender create Mesh node Handle.002
+19:11:25 | INFO: Blender create Mesh node hinge_top.002
+19:11:25 | INFO: glTF import finished in 0.13s
+19:11:25 | INFO: Data are loaded, start creating Blender stuff
+19:11:25 | INFO: Blender create Mesh node NurbsPath.007
+19:11:28 | INFO: Blender create Mesh node NurbsPath.005
+19:11:29 | INFO: Blender create Mesh node NurbsPath.006
+19:11:31 | INFO: glTF import finished in 5.61s
+19:11:31 | INFO: Data are loaded, start creating Blender stuff
+19:11:31 | INFO: Blender create Mesh node Cylinder
+19:11:31 | INFO: Blender create Mesh node Cylinder.069
+19:11:32 | INFO: Blender create Mesh node Cylinder.125
+19:11:32 | INFO: glTF import finished in 1.69s
+BUILD 9.6s objects 1328
+00:10.254  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:10.523  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:49.401  render           | Saved: '/tmp/frames/SS13/f00684.png'
+FRAME 684 159.0s
+05:26.699  render           | Saved: '/tmp/frames/SS13/f00685.png'
+FRAME 685 157.2s
+08:06.728  render           | Saved: '/tmp/frames/SS13/f00686.png'
+FRAME 686 160.0s
+10:46.106  render           | Saved: '/tmp/frames/SS13/f00687.png'
+FRAME 687 159.3s
+13:24.537  render           | Saved: '/tmp/frames/SS13/f00688.png'
+FRAME 688 158.4s
+15:57.808  render           | Saved: '/tmp/frames/SS13/f00689.png'
+FRAME 689 153.2s
+18:31.188  render           | Saved: '/tmp/frames/SS13/f00690.png'
+FRAME 690 153.3s
+21:04.600  render           | Saved: '/tmp/frames/SS13/f00691.png'
+FRAME 691 153.4s
+23:38.544  render           | Saved: '/tmp/frames/SS13/f00692.png'
+FRAME 692 154.0s
+26:15.665  render           | Saved: '/tmp/frames/SS13/f00693.png'
+FRAME 693 157.0s
+28:53.432  render           | Saved: '/tmp/frames/SS13/f00694.png'
+FRAME 694 157.7s
+31:30.597  render           | Saved: '/tmp/frames/SS13/f00695.png'
+FRAME 695 157.1s
+34:04.489  render           | Saved: '/tmp/frames/SS13/f00696.png'
+FRAME 696 153.8s
+36:38.607  render           | Saved: '/tmp/frames/SS13/f00697.png'
+FRAME 697 154.1s
+DONE 2198.0s
