@@ -127,11 +127,13 @@ def finish(video, audio, out, subs):
     zoom = (f"scale=w='trunc(1080*({z})/2)*2':h='trunc(1920*({z})/2)*2':eval=frame:flags=bicubic,crop=1080:1920,")
     flash = ''.join("drawbox=x=0:y=0:w=iw:h=ih:color=white@0.55:t=fill:enable='between(t,%.3f,%.3f)',drawbox=x=0:y=0:w=iw:h=ih:color=white@0.22:t=fill:enable='between(t,%.3f,%.3f)'," % (t, t + .05, t + .05, t + .12)
                     for t, f in H_ if f)
-    vf = (zoom + flash +
+    # per-shot trims (episode.json 'grades': [[first_frame, end_frame, gamma, contrast], ...])
+    trims = ''.join("eq=gamma=%.3f:contrast=%.3f:enable='between(t,%.4f,%.4f)'," % (g, c, f0 / FPS - .001, (f1 - 1) / FPS + .001) for f0, f1, g, c in EP.get('grades', []))
+    vf = (zoom + flash + trims +
           "curves=all='0/0 0.04/0.07 0.15/0.21 0.5/0.55 1/1',"
           "colorbalance=rs=-.04:gs=.0:bs=.07:rm=.0:gm=.0:bm=.02:rh=.05:gh=.02:bh=-.04,"
           "eq=contrast=1.07:saturation=0.98:gamma=0.98,"
-          "vignette=angle=PI/4.2,"
+          "vignette=angle=%s," % EP.get('vignette', 'PI/4.2') +
           "noise=c0s=3:c0f=t+u,"
           f"ass={subs}:fontsdir=/usr/share/fonts")
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', video, '-i', audio, '-map', '0:v', '-map', '1:a', '-vf', vf,

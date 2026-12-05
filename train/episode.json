@@ -1,3 +1,1 @@
-{"red": ["staring", "you?", "last", "woke.\"", "name.", "passenger.", "mother.", "stop.\"", "snow.", "breathing!\"", "Forty-three", "one", "seat."],
- "title": ["THE 3AM RULES", "RULE #4\\NNEVER GET OFF AT A STATION\\NWITH NO NAME"], "title_t": 35.3,
- "hits": [["staring", false], ["name.", false], ["mother.", false], ["Lina", true], ["breathing!\"", true], ["home.", false], ["seat.", false]]}
+{"red": ["staring", "you?", "last", "woke.\"", "name.", "passenger.", "mother.", "stop.\"", "snow.", "breathing!\"", "Forty-three", "one", "seat."], "title": ["THE 3AM RULES", "RULE #4\\NNEVER GET OFF AT A STATION\\NWITH NO NAME"], "title_t": 35.3, "hits": [["staring", false], ["name.", false], ["mother.", false], ["Lina", true], ["breathing!\"", true], ["home.", false], ["seat.", false]], "grades": [[0, 350, 1.1, 1.0], [814, 868, 0.84, 1.05], [919, 1010, 1.13, 1.0], [1010, 1051, 1.1, 1.0]], "vignette": "PI/5.2"}
