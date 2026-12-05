@@ -525,7 +525,7 @@ class S11:
         M = face(MOTHER[0], sn.PLAT_Y0 + MOTHER[1], sn.PLAT_Z, -90)
         door = Vector((-.875, 1.2, 1.52))
         sh = 9.5 * math.sin((u - .1) * 2 * math.pi / .82) * smooth(u / .25) * (1 - smooth((u - 1.0) / .3))
-        mother_pose(Mo, t, M, door, shake=sh, smile=.62, blinks=(20.55,), speak=talk(t, (19.56, 19.76, 20.0, 20.32), .16))
+        mother_pose(Mo, t, M, door, shake=sh, smile=.7, blinks=(20.55,), speak=0.0)
         fc = face_w(Mo)
         pos = Vector((-.52, sn.PLAT_Y0 + MOTHER[1] - 1.22 + .05 * u, 1.5)); cam(ctx, pos, fc + Vector((0, 0, -.04)), 66, t, 11, fstop=5.6, focus=(pos - fc).length, shake=.002)
         ctx.snowfall.update(t, ctx.cam)
@@ -552,7 +552,7 @@ def lying(c, t, M, eyes=1.0, gasp=0.0, seed=0):
     """on her back in the snow"""
     h = c.h; sp = {}
     for sd, sg, ua, la in (('l', 1, (.75, .02, -.62), (.28, -.1, -.95)), ('r', -1, (.5, .0, -.86), (.62, -.16, .78))):
-        sp['upperarm_' + sd] = [('aim', (sg * ua[0], ua[1], ua[2]))]; sp['lowerarm_' + sd] = [('aim', (sg * la[0], la[1], la[2]))]; fingers(sp, sd, 30 if sd == 'l' else 18)
+        sp['upperarm_' + sd] = [('aim', (sg * ua[0], ua[1], ua[2]))]; sp['lowerarm_' + sd] = [('aim', (sg * la[0], la[1], la[2]))]; fingers(sp, sd, 48 if sd == 'l' else 24, thumb=22)
     a = rest_ankle(h, 'r').copy(); a[0] -= .1; a[1] -= .1; a[2] += .2; leg_ik(h, sp, 'r', a, pole=(-.4, -1, .2), foot_yaw=-25)
     a = rest_ankle(h, 'l').copy(); a[0] += .06; leg_ik(h, sp, 'l', a, pole=(.3, -1, .1), foot_yaw=22)
     head_look(sp, -9 + 3 * gasp, -4 * gasp); breathe(sp, t, .5 + .5 * gasp, 1.0 + 1.6 * gasp, seed)
@@ -599,7 +599,6 @@ class S14:
         s.body = cyl(.021, .17, mat('torchbody', '#1A1A1C', .4, metal=.6), T(0, 0, 0), seg=12)
         s.far = [world.light('POINT', (x, y, sn.GROUND + 1.3), (0, 0, 0), 160, '#FFF4E0', .05, 'fartorch') for x, y in ((-13, 6.5), (-20, 4.0), (-8.5, 9.5))]
         for Lf in s.far: Lf.visible_camera = True
-        s.bounce = world.light('AREA', (.75, LIE[1] + 1.0, sn.GROUND + .2), (-.8, LIE[1] + 1.2, sn.GROUND + 1.15), 9, '#E8EEFF', .9, 'snowbounce')
 
     def frame(s, ctx, t):
         sn = ctx.snow; u = t - s.t0; L_ = ctx.chars['lina']; R_ = ctx.chars['rescuer']; sn.strobe(t)
@@ -616,14 +615,14 @@ class S14:
         head_look(sp, -40 * turn, 22 - 32 * turn); alive(sp, t, 5, .5)
         R_.apply(sp, {'mouth-open': .75 * turn * (.75 + .25 * math.sin(t * 13)), 'eyebrows-left-up': .5 * turn, 'eyebrows-right-up': .5 * turn, 'eye-left-opened-up': .3, 'eye-right-opened-up': .3, 'neck-platysma': .5 * turn}, M=Mr)
         hw = R_.c2w(R_.h.bone_pos('hand_r'), Mr)
-        aim0 = Vector((LIE[0], LIE[1] + 1.5, sn.GROUND + .15)); cpos = Vector((1.55 - .12 * u, LIE[1] + .78, sn.GROUND + .34))
+        aim0 = Vector((LIE[0], LIE[1] + 1.5, sn.GROUND + .15)); cpos = Vector((1.5 - .1 * u, LIE[1] + 2.0 - .05 * u, sn.GROUND + .4))
         aim = aim0.lerp(cpos + Vector((.0, .12, .08)), math.exp(-((t - 25.42) / .15) ** 2))
         d = (aim - hw).normalized(); q = d.to_track_quat('-Z', 'Y'); tip = hw + d * .12
         s.torch.matrix_world = Matrix.Translation(tip) @ q.to_matrix().to_4x4(); s.lens.matrix_world = Matrix.Translation(tip) @ q.to_matrix().to_4x4()
         s.body.matrix_world = Matrix.Translation(hw + d * .03) @ q.to_matrix().to_4x4()
         for i, Lf in enumerate(s.far): Lf.data.energy = 160 * (1 + .4 * math.sin(t * 3 + i * 2))
         fr = R_.c2w(R_.h.bone_pos('head'), Mr)
-        cam(ctx, cpos, fr.lerp(Vector((LIE[0], LIE[1] + 1.5, sn.GROUND + .2)), .42), 30, t, 14, fstop=5.6, focus=(cpos - fr).length * .8, shake=.006)
+        cam(ctx, cpos, fr.lerp(Vector((LIE[0], LIE[1] + 1.3, sn.GROUND + .2)), .45), 28, t, 14, fstop=5.6, focus=(cpos - fr).length * .8, shake=.006)
         ctx.snowfall.update(t, ctx.cam)
 
 

@@ -226,6 +226,20 @@ class Human:
             for tr in trees:
                 if tr.ray_cast(o - n * .0005, n, out)[0] is not None or tr.ray_cast(o + n * .0005, -n, inn)[0] is not None: cov.add(v); break
         s.hide = {vs for vs in faces if all(v in cov for v in vs)}
+        # hair under a hat: whatever the hat covers is not there (no tufts through the crown)
+        hats = [pr for pr in s.proxies if pr['kind'] == 'clothes' and pr['opt'].get('tint') == 'hat']
+        if hats:
+            ht = [BVHTree.FromPolygons(hp['V'][:hp['d']['nv']].tolist(), [list(f) for f in hp['d']['F']]) for hp in hats]
+            hc = Vector(np.mean([hp['V'][:hp['d']['nv']].mean(0) for hp in hats], axis=0)) - Vector((0, 0, .06))
+            for pr in s.proxies:
+                if pr['kind'] != 'hair': continue
+                d = pr['d']; Pv = pr['V'][:d['nv']]; cv = set()
+                for i in range(len(Pv)):
+                    o = Vector(Pv[i].tolist()); dv = o - hc
+                    if dv.length < 1e-6: continue
+                    dv.normalize()
+                    if any(tr.ray_cast(o, dv, .09)[0] is not None or tr.ray_cast(o, -dv, .035)[0] is not None for tr in ht): cv.add(i)
+                pr['hide_faces'] = {k for k, f in enumerate(d['F']) if any(v in cv for v in f)}
         # a top worn over a bottom: drop the faces of the bottom that sit under the top (waistbands never poke through hems)
         tops = [pr for pr in s.proxies if pr['kind'] == 'clothes' and pr['opt'].get('tint') == 'top']
         for pr in s.proxies:

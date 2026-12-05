@@ -253,12 +253,12 @@ def build(shell=True, luggage=True, led=('03:00', 'NEXT STOP  - - -'), seed=3):
         for k in range(NB + 1):
             x = min(max(k * BAY, .14), L - .14)
             rbox((.05, .05, .1), m['brass'], T(x, sd * (HW - .03), 1.5), bevel=.01)
-            uvsphere(.05, m['sconce'], T(x, sd * (HW - .08), 1.6), sc=(1, 1, 1.25), u=14, v=8, name='sconce')
+            uvsphere(.05, m['sconce'], T(x, sd * (HW - .08), 1.6), sc=(1, 1, 1.25), u=40, v=20, name='sconce')
     # ceiling, dome lamps, luggage racks
     arc_mesh(0, L, m['ceil'], name='ceil', flip=True)
     for k in range(NB):
         x = k * BAY + BAY / 2
-        o = uvsphere(.115, m['lamp'], T(x, 0, HC - .035), sc=(1, 1, .4), u=20, v=10, name='lamp'); OBJ.setdefault('lampobjs', []).append(o)
+        o = uvsphere(.115, m['lamp'], T(x, 0, HC - .035), sc=(1, 1, .4), u=48, v=20, name='lamp'); OBJ.setdefault('lampobjs', []).append(o)
         t_ = torus(.125, .012, m['brass'], seg=24, rseg=8); t_.matrix_world = T(x, 0, HC - .03)
         Lg = world.light('AREA', (x, 0, HC - .13), (x, 0, 0), 30, '#FFD2A0', .55, 'car_light'); Lg['base'] = 30.0; OBJ.setdefault('lights', []).append(Lg)
     for sd in (1, -1):
