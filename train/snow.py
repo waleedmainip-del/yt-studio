@@ -22,8 +22,8 @@ def mats():
         snow=snow_mat('snow', 2.6),
         snow2=snow_mat('snow_soft', 4.0, bump=.5),
         planks=pbr.pbr('deck', 'dark_planks', size=1.7, val=.75, rough_mul=.9),
-        timber=mat('timber', '#3B2A1D', .7, kind='wood', sc=3.0),
-        timber2=mat('timber2', '#2A1F17', .75, kind='wood', sc=4.0),
+        timber=pbr.pbr('timber', 'log_wall', size=.9, hue=.51, sat=1.15, val=.42),
+        timber2=pbr.pbr('timber2', 'log_wall', size=.7, hue=.51, sat=1.1, val=.28),
         wall=pbr.pbr('stwall', 'siding', size=1.25, hue=.52, sat=1.1, val=.62),
         trim=mat('sttrim', '#C9BFA3', .6),
         green=mat('stgreen', '#243A30', .5, coat=.2),
@@ -417,15 +417,15 @@ def sky(strength=.22, moon=.55, rot=200.0):
 
 class Snow:
     """falling flakes: little camera-facing hexagons in a box around the action; positions are a pure function of time"""
-    def __init__(s, lo, hi, n=5000, fall=.85, wind=(.35, .12), size=(.005, .013), seed=3, name='snowfall', emit=.25):
+    def __init__(s, lo, hi, n=5000, fall=.85, wind=(.35, .12), size=(.004, .0105), seed=3, name='snowfall', emit=.25):
         r = np.random.default_rng(seed)
         s.lo = np.array(lo, float); s.hi = np.array(hi, float); s.n = n
         s.p0 = s.lo + r.random((n, 3)) * (s.hi - s.lo)
         s.v = np.array([wind[0], wind[1], -fall]) * (.7 + .6 * r.random((n, 1)))
         s.sz = size[0] + (size[1] - size[0]) * r.random(n) ** 2.2
         s.ph = r.random((n, 2)) * 6.28; s.fq = .6 + 1.2 * r.random((n, 2)); s.amp = .05 + .12 * r.random((n, 1))
-        ang = np.arange(6) * math.pi / 3; s.cs = np.cos(ang); s.sn = np.sin(ang)
-        me = bpy.data.meshes.new(name); me.from_pydata(np.zeros((n * 6, 3)).tolist(), [], [tuple(range(6 * i, 6 * i + 6)) for i in range(n)])
+        K = 10; ang = np.arange(K) * 2 * math.pi / K; s.cs = np.cos(ang); s.sn = np.sin(ang)                # round flakes
+        me = bpy.data.meshes.new(name); me.from_pydata(np.zeros((n * K, 3)).tolist(), [], [tuple(range(K * i, K * i + K)) for i in range(n)])
         m = bpy.data.materials.new('flake'); bs = m.node_tree.nodes['Principled BSDF']
         bs.inputs['Base Color'].default_value = (.95, .97, 1, 1); bs.inputs['Roughness'].default_value = .6
         bs.inputs['Emission Color'].default_value = (.75, .85, 1, 1); bs.inputs['Emission Strength'].default_value = emit
@@ -437,7 +437,7 @@ class Snow:
         p = s.lo + np.mod(s.p0 + s.v * t + sway - s.lo, ext)
         Mc = cam.matrix_world; rx = np.array(Mc.col[0][:3]); ry = np.array(Mc.col[1][:3])
         dist = np.linalg.norm(p - np.array(Mc.translation)[None, :], axis=1)
-        sz = s.sz * np.clip((dist - .7) / .9, 0, 1)                      # nothing lands on the lens
+        sz = s.sz * np.clip((dist - .8) / 1.2, 0, 1) * np.clip(dist / 3.2, .55, 1.0)      # nothing lands on the lens; near flakes stay small
         co = p[:, None, :] + (s.cs[None, :, None] * rx[None, None, :] + s.sn[None, :, None] * ry[None, None, :]) * sz[:, None, None]
         s.obj.data.vertices.foreach_set('co', co.reshape(-1, 3).astype(np.float32).ravel()); s.obj.data.update()
 

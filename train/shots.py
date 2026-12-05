@@ -51,14 +51,14 @@ def build_set(ctx, S):
         snow.build(trees=getattr(S, 'trees', 330))
         snow.sky(strength=getattr(S, 'sky', .22), moon=getattr(S, 'moon', .55))
         box = getattr(S, 'snowbox', ((-12, -2, -1.5), (16, 12, 7)))
-        ctx.snowfall = snow.Snow(box[0], box[1], n=getattr(S, 'flakes', 5000), size=getattr(S, 'flake_size', (.006, .016)))
+        ctx.snowfall = snow.Snow(box[0], box[1], n=getattr(S, 'flakes', 5000), size=getattr(S, 'flake_size', (.004, .0105)))
     elif S.set == 'wreck':
         import snow
         ctx.snow = snow
         snow.wreck()
         snow.sky(strength=getattr(S, 'sky', .3), moon=getattr(S, 'moon', 1.1))
         box = getattr(S, 'snowbox', ((-6, -1, -1.6), (7, 9, 5)))
-        ctx.snowfall = snow.Snow(box[0], box[1], n=getattr(S, 'flakes', 4000), size=getattr(S, 'flake_size', (.006, .016)))
+        ctx.snowfall = snow.Snow(box[0], box[1], n=getattr(S, 'flakes', 4000), size=getattr(S, 'flake_size', (.004, .0105)))
 
 
 def cam(ctx, pos, tgt, lens, t, seed, fstop=5.6, focus=None, shake=.003, roll=0.0):
@@ -284,7 +284,7 @@ class S01:
         tilt = 7.0 * smooth((t - .35) / .9)
         passengers(ctx, t, target=pos, expr=lambda n, tt: ex_stare(tt), tilt=tilt)
         car.lamps(lamp_dip(t, 2.05, .55) * lamp_dip(t, 2.38, .3))
-        cam(ctx, pos, Vector((car.L * .5, 0, .62)), 19, t, 1, fstop=8, focus=4.5, shake=.004)
+        cam(ctx, pos, Vector((car.L * .5, 0, .5)), 21, t, 1, fstop=8, focus=4.5, shake=.004)
 
 
 @shot('S02', 3.0, 5.36, **WARMCAR)
@@ -405,20 +405,20 @@ class S08:
         # the old man steps down to his wife; her hands come up to meet his
         O = C['oldman']; Wf = C['wife']; Mw = face(WAIT['wife'][0], y0 + WAIT['wife'][1], z, -90)
         sp = s.walk.pose(t, {}, arm_swing=.6 * (1 - smooth((t - 16.3) / .5)))
-        reach = smooth((t - 16.35) / .6)
-        if reach > 0:
-            O.h.pose(sp)
+        sw = stand(Wf, t, arms=False, seed=3, sway=0); plant_feet(Wf, sw); Wf.M = Mw
+        reach = smooth((t - 16.3) / .7)
+        # their hands meet half way between them: his underneath, hers resting on top
+        O.h.pose(sp); pO = O.c2w(O.h.bone_pos('pelvis'), s.M0); base_o = {sd: O.h.bone_pos('hand_' + sd).copy() for sd in 'lr'}
+        rel = stand(Wf, t, seed=3, sway=0); Wf.h.pose(rel); pW = Wf.c2w(Wf.h.bone_pos('pelvis'), Mw); base_w = {sd: Wf.h.bone_pos('hand_' + sd).copy() for sd in 'lr'}
+        mid = (pO + pW) / 2; mid.z = z + 1.0; d = (pW - pO); d.z = 0; d.normalize()
+        for c, spc, M, sgn, dz, base in ((O, sp, s.M0, -1, -.024, base_o), (Wf, sw, Mw, 1, .024, base_w)):
+            lat = M.to_3x3() @ Vector((1, 0, 0))
             for sd, sg in (('l', 1), ('r', -1)):
-                cur = O.h.bone_pos('hand_' + sd); pel = O.h.bone_pos('pelvis')
-                tgt = pel + np.array([sg * .11, -.3, .1]); arm_ik(O.h, sp, sd, lerp(cur, tgt, reach), pole=(sg * .9, .5, -.7)); fingers(sp, sd, 26)
+                tgt = c.w2c(mid + d * (sgn * .1) + lat * (sg * .1) + Vector((0, 0, dz)), M)
+                arm_ik(c.h, spc, sd, lerp(base[sd], tgt, reach), pole=(sg * .9, .5, -.7)); fingers(spc, sd, 26)
+                if reach > .5: spc['hand_' + sd] = [('aim', (-sg * .18, -1, .05))]
         look_at(O, sp, face_pt(Wf, Mw), k=.9); alive(sp, t, 5, .4)
         O.apply(sp, ex_smile(t, .95, blinks=(15.6,), sad=.5), M=s.M0)
-        sw = stand(Wf, t, arms=False, seed=3, sway=0); plant_feet(Wf, sw); Wf.M = Mw
-        kr = smooth((t - 16.05) / .9)
-        relaxed_ = stand(Wf, t, seed=3, sway=0); Wf.h.pose(relaxed_)
-        for sd, sg in (('l', 1), ('r', -1)):
-            cur = Wf.h.bone_pos('hand_' + sd).copy(); pel = Wf.h.bone_pos('pelvis')
-            tgt = pel + np.array([sg * .12, -.25, .1]); arm_ik(Wf.h, sw, sd, lerp(cur, tgt, kr), pole=(sg * .9, .5, -.7)); fingers(sw, sd, 24)
         look_at(Wf, sw, face_pt(O, s.M0) + Vector((0, 1.2 * smooth((t - 15.25) / 2.0), 0)), k=.9)
         Wf.apply(sw, ex_smile(t, .9, sad=.7), M=Mw)
         # the others, already found

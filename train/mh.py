@@ -237,6 +237,12 @@ class Human:
                 Nn[list(f)] += n
             Nn /= np.maximum(np.linalg.norm(Nn, axis=1, keepdims=True), 1e-12)
             if ((Pv - Pv.mean(0)) * Nn).sum() < 0: Nn = -Nn
+            # the waistband sits inside the top: pull everything above the top's hem in by 2 cm
+            hem = min(float(tp['V'][:tp['d']['nv']][np.abs(tp['V'][:tp['d']['nv']][:, 0]) < .2][:, 2].min()) for tp in tops)
+            up = Pv[:, 2] > hem - .012
+            if up.any():
+                Pv[up] -= Nn[up] * .02
+                Vn = np.array(pr['V'], dtype=np.float64, copy=True); Vn[:d['nv']] = Pv; pr['V'] = Vn.astype(pr['V'].dtype)
             tt = [BVHTree.FromPolygons(tp['V'][:tp['d']['nv']].tolist(), [list(f) for f in tp['d']['F']]) for tp in tops]
             cv = set()
             for i in range(len(Pv)):

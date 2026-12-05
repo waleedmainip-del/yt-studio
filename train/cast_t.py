@@ -18,7 +18,7 @@ SKIN = dict(
     obf=('old_african_female', 'old_darkskinned_female_diffuse.png'), obm=('old_african_male', 'old_darkskinned_male_diffuse.png'),
 )
 HAIRCOL = dict(black=dict(mul=(.12, .11, .1)), dark=dict(mul=(.26, .2, .16)), brown=dict(mul=(.42, .3, .2)), auburn=dict(mul=(.5, .26, .16)),
-               blond=dict(mul=(.95, .78, .5)), grey=dict(s=.05, v=1.05), white=dict(s=.02, v=1.5))
+               blond=dict(mul=(.95, .78, .5)), grey=dict(s=.05, v=1.2, mix=(.33, .33, .34), mixf=.62), white=dict(s=.02, v=1.4, mix=(.7, .7, .7), mixf=.78))
 STR = dict(black=dict(melanin=1.0, redness=.1), dark=dict(melanin=.93, redness=.25), brown=dict(melanin=.8, redness=.4), auburn=dict(melanin=.7, redness=.75),
            blond=dict(melanin=.3, redness=.3), grey=dict(melanin=.2, redness=.1, gray=.75), white=dict(melanin=.05, redness=.05, gray=.95))
 
@@ -45,7 +45,7 @@ CAST = dict(
            dict(top=dict(s=1.05, v=1.0), bottom=dict(v=.75), shoes=dict(mul=lin('#6A4630'))), body=dict(height=.47, weight=.42)),
     # --- passengers, all in their best: dark suits, deep greens, navy, plum
     oldman=P('m', .92, 'ocm', 'short01', 'white', 'toigo_male_suit_tie_and_jacket', 'toigo_ankle_boots_male', [('toigo_round_glasses_leopard', 'glasses')],
-             dict(outfit=dict(s=.6, v=.9), glasses=dict(s=0, v=.3)), hat='fedora01', body=dict(height=.45, weight=.5, muscle=.3)),
+             dict(outfit=dict(s=.6, v=.9), glasses=dict(s=0, v=.3), hat=dict(v=.3)), hat='fedora01', body=dict(height=.45, weight=.5, muscle=.3), strands=False),
     suit3=P('m', .62, 'mcm', 'short04', 'dark', 'toigo_male_suit_3', 'shoes01', tints=dict(shoes=dict(v=.5)), body=dict(height=.58, weight=.55)),
     dbl_m=P('m', .68, 'mbm', 'short02', 'black', 'toigo_male_double-breasted_suit', 'shoes03', tints=dict(outfit=dict(s=.7, v=.8)), body=dict(height=.6, weight=.68)),
     bowtie=P('m', .5, 'yam', 'short03', 'black', 'toigo_suit_with_jacket_and_bowtie', 'shoes01', tints=dict(outfit=dict(v=.75), shoes=dict(v=.45)), body=dict(height=.5, weight=.42)),
