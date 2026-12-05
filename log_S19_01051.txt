@@ -1,0 +1,80 @@
+19:15:33 | INFO: Blender create Mesh node Cylinder.007
+19:15:33 | INFO: glTF import finished in 0.07s
+19:15:33 | INFO: Data are loaded, start creating Blender stuff
+19:15:33 | INFO: Blender create Mesh node handle_mount.003
+19:15:33 | INFO: Blender create Mesh node latch.001
+19:15:33 | INFO: Blender create Mesh node Handle.001
+19:15:33 | INFO: Blender create Mesh node hinge_top.001
+19:15:33 | INFO: Blender create Mesh node handle_mount.001
+19:15:33 | INFO: Blender create Mesh node latch.002
+19:15:33 | INFO: Blender create Mesh node Handle.002
+19:15:33 | INFO: Blender create Mesh node hinge_top.002
+19:15:34 | INFO: glTF import finished in 0.09s
+19:15:34 | INFO: Data are loaded, start creating Blender stuff
+19:15:34 | INFO: Blender create Mesh node hand_truck
+19:15:34 | INFO: glTF import finished in 0.08s
+19:15:34 | INFO: Data are loaded, start creating Blender stuff
+19:15:34 | INFO: Blender create Mesh node Plane.018
+19:15:34 | INFO: Blender create Mesh node Plane.025
+19:15:34 | INFO: Blender create Mesh node Plane.026
+19:15:34 | INFO: Blender create Mesh node Plane.020
+19:15:34 | INFO: Blender create Mesh node Plane.028
+19:15:34 | INFO: Blender create Mesh node Plane.024
+19:15:34 | INFO: Blender create Mesh node Plane.027
+19:15:34 | INFO: Blender create Mesh node Plane.029
+19:15:34 | INFO: Blender create Mesh node Plane.021
+19:15:34 | INFO: Blender create Mesh node DiameterSmall.012
+19:15:34 | INFO: Blender create Mesh node DiameterSmall.030
+19:15:34 | INFO: Blender create Mesh node DiameterSmall.035
+19:15:34 | INFO: Blender create Mesh node DiameterSmall.004
+19:15:34 | INFO: Blender create Mesh node DiameterSmall.032
+19:15:34 | INFO: Blender create Mesh node DiameterSmall.034
+19:15:34 | INFO: Blender create Mesh node DiameterSmall.033
+19:15:34 | INFO: Blender create Mesh node Ring.077
+19:15:34 | INFO: Blender create Mesh node Ring.080
+19:15:34 | INFO: Blender create Mesh node Ring.061
+19:15:34 | INFO: glTF import finished in 0.15s
+19:15:34 | INFO: Data are loaded, start creating Blender stuff
+19:15:34 | INFO: Blender create Mesh node Cube.006
+19:15:34 | INFO: Blender create Mesh node Cube.008
+19:15:34 | INFO: glTF import finished in 0.05s
+19:15:34 | INFO: Data are loaded, start creating Blender stuff
+19:15:34 | INFO: Blender create Mesh node NurbsPath.007
+19:15:36 | INFO: Blender create Mesh node NurbsPath.005
+19:15:37 | INFO: Blender create Mesh node NurbsPath.006
+19:15:39 | INFO: glTF import finished in 4.58s
+19:15:39 | INFO: Data are loaded, start creating Blender stuff
+19:15:39 | INFO: Blender create Mesh node Cylinder
+19:15:39 | INFO: Blender create Mesh node Cylinder.069
+19:15:40 | INFO: Blender create Mesh node Cylinder.125
+19:15:40 | INFO: glTF import finished in 1.38s
+BUILD 7.3s objects 1780
+00:07.772  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:07.988  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+01:33.534  render           | Saved: '/tmp/frames/SS19/f01051.png'
+FRAME 1051 85.7s
+02:56.486  render           | Saved: '/tmp/frames/SS19/f01052.png'
+FRAME 1052 82.9s
+04:19.511  render           | Saved: '/tmp/frames/SS19/f01053.png'
+FRAME 1053 83.0s
+05:43.484  render           | Saved: '/tmp/frames/SS19/f01054.png'
+FRAME 1054 84.0s
+07:07.222  render           | Saved: '/tmp/frames/SS19/f01055.png'
+FRAME 1055 83.7s
+08:31.297  render           | Saved: '/tmp/frames/SS19/f01056.png'
+FRAME 1056 84.1s
+09:55.287  render           | Saved: '/tmp/frames/SS19/f01057.png'
+FRAME 1057 84.0s
+11:19.309  render           | Saved: '/tmp/frames/SS19/f01058.png'
+FRAME 1058 84.0s
+12:42.243  render           | Saved: '/tmp/frames/SS19/f01059.png'
+FRAME 1059 82.9s
+14:05.629  render           | Saved: '/tmp/frames/SS19/f01060.png'
+FRAME 1060 83.4s
+15:29.239  render           | Saved: '/tmp/frames/SS19/f01061.png'
+FRAME 1061 83.6s
+16:53.167  render           | Saved: '/tmp/frames/SS19/f01062.png'
+FRAME 1062 83.9s
+18:16.979  render           | Saved: '/tmp/frames/SS19/f01063.png'
+FRAME 1063 83.8s
+DONE 1096.5s
