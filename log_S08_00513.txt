@@ -1,0 +1,76 @@
+19:39:49 | INFO: Data are loaded, start creating Blender stuff
+19:39:49 | INFO: Blender create Mesh node bench.002
+19:39:49 | INFO: glTF import finished in 0.19s
+19:39:49 | INFO: Data are loaded, start creating Blender stuff
+19:39:49 | INFO: Blender create Mesh node Cylinder.001
+19:39:49 | INFO: Blender create Mesh node Cylinder.008
+19:39:49 | INFO: Blender create Mesh node Cylinder.007
+19:39:49 | INFO: glTF import finished in 0.22s
+19:39:49 | INFO: Data are loaded, start creating Blender stuff
+19:39:49 | INFO: Blender create Mesh node handle_mount.003
+19:39:49 | INFO: Blender create Mesh node latch.001
+19:39:49 | INFO: Blender create Mesh node Handle.001
+19:39:49 | INFO: Blender create Mesh node hinge_top.001
+19:39:49 | INFO: Blender create Mesh node handle_mount.001
+19:39:49 | INFO: Blender create Mesh node latch.002
+19:39:49 | INFO: Blender create Mesh node Handle.002
+19:39:49 | INFO: Blender create Mesh node hinge_top.002
+19:39:50 | INFO: glTF import finished in 0.29s
+19:39:50 | INFO: Data are loaded, start creating Blender stuff
+19:39:50 | INFO: Blender create Mesh node hand_truck
+19:39:50 | INFO: glTF import finished in 0.23s
+19:39:50 | INFO: Data are loaded, start creating Blender stuff
+19:39:50 | INFO: Blender create Mesh node Plane.018
+19:39:50 | INFO: Blender create Mesh node Plane.025
+19:39:50 | INFO: Blender create Mesh node Plane.026
+19:39:50 | INFO: Blender create Mesh node Plane.020
+19:39:50 | INFO: Blender create Mesh node Plane.028
+19:39:50 | INFO: Blender create Mesh node Plane.024
+19:39:50 | INFO: Blender create Mesh node Plane.027
+19:39:50 | INFO: Blender create Mesh node Plane.029
+19:39:50 | INFO: Blender create Mesh node Plane.021
+19:39:50 | INFO: Blender create Mesh node DiameterSmall.012
+19:39:50 | INFO: Blender create Mesh node DiameterSmall.030
+19:39:50 | INFO: Blender create Mesh node DiameterSmall.035
+19:39:50 | INFO: Blender create Mesh node DiameterSmall.004
+19:39:50 | INFO: Blender create Mesh node DiameterSmall.032
+19:39:50 | INFO: Blender create Mesh node DiameterSmall.034
+19:39:50 | INFO: Blender create Mesh node DiameterSmall.033
+19:39:50 | INFO: Blender create Mesh node Ring.077
+19:39:50 | INFO: Blender create Mesh node Ring.080
+19:39:50 | INFO: Blender create Mesh node Ring.061
+19:39:51 | INFO: glTF import finished in 0.41s
+19:39:51 | INFO: Data are loaded, start creating Blender stuff
+19:39:51 | INFO: Blender create Mesh node Cube.006
+19:39:51 | INFO: Blender create Mesh node Cube.008
+19:39:51 | INFO: glTF import finished in 0.21s
+19:39:51 | INFO: Data are loaded, start creating Blender stuff
+19:39:51 | INFO: Blender create Mesh node NurbsPath.007
+19:39:54 | INFO: Blender create Mesh node NurbsPath.005
+19:39:55 | INFO: Blender create Mesh node NurbsPath.006
+19:39:57 | INFO: glTF import finished in 5.18s
+19:39:57 | INFO: Data are loaded, start creating Blender stuff
+19:39:57 | INFO: Blender create Mesh node Cylinder
+19:39:57 | INFO: Blender create Mesh node Cylinder.069
+19:39:58 | INFO: Blender create Mesh node Cylinder.125
+19:39:58 | INFO: glTF import finished in 1.59s
+BUILD 25.2s objects 3637
+00:26.143  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:27.414  gpu.vulkan       | WARNING Unable to initialize a Vulkan 1.1 instance.
+02:26.352  render           | Saved: '/tmp/frames/SS08/f00513.png'
+FRAME 513 119.4s
+04:18.465  render           | Saved: '/tmp/frames/SS08/f00514.png'
+FRAME 514 111.5s
+06:11.224  render           | Saved: '/tmp/frames/SS08/f00515.png'
+FRAME 515 112.1s
+08:03.221  render           | Saved: '/tmp/frames/SS08/f00516.png'
+FRAME 516 111.3s
+09:54.648  render           | Saved: '/tmp/frames/SS08/f00517.png'
+FRAME 517 110.8s
+11:45.369  render           | Saved: '/tmp/frames/SS08/f00518.png'
+FRAME 518 110.1s
+13:37.051  render           | Saved: '/tmp/frames/SS08/f00519.png'
+FRAME 519 111.1s
+15:28.317  render           | Saved: '/tmp/frames/SS08/f00520.png'
+FRAME 520 110.6s
+DONE 927.4s
