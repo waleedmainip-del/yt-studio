@@ -1,0 +1,259 @@
+{
+ "snow": {
+  "id": "snow_02",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "snow/Diffuse.jpg",
+   "nor_gl": "snow/nor_gl.jpg",
+   "Rough": "snow/Rough.jpg"
+  }
+ },
+ "snow_far": {
+  "id": "snow_field_aerial",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "snow_far/Diffuse.jpg",
+   "nor_gl": "snow_far/nor_gl.jpg",
+   "Rough": "snow_far/Rough.jpg"
+  }
+ },
+ "seat_velvet": {
+  "id": "velour_velvet",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "seat_velvet/Diffuse.jpg",
+   "nor_gl": "seat_velvet/nor_gl.jpg",
+   "Rough": "seat_velvet/Rough.jpg"
+  }
+ },
+ "seat_wool": {
+  "id": "poly_wool_herringbone",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "seat_wool/Diffuse.jpg",
+   "nor_gl": "seat_wool/nor_gl.jpg",
+   "Rough": "seat_wool/Rough.jpg"
+  }
+ },
+ "leather": {
+  "id": "brown_leather",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "leather/Diffuse.jpg",
+   "nor_gl": "leather/nor_gl.jpg",
+   "Rough": "leather/Rough.jpg"
+  }
+ },
+ "train_floor": {
+  "id": "rubber_tiles",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "train_floor/Diffuse.jpg",
+   "nor_gl": "train_floor/nor_gl.jpg",
+   "Rough": "train_floor/Rough.jpg"
+  }
+ },
+ "lino": {
+  "id": "linoleum_brown",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "lino/Diffuse.jpg",
+   "nor_gl": "lino/nor_gl.jpg",
+   "Rough": "lino/Rough.jpg"
+  }
+ },
+ "metal_plate": {
+  "id": "metal_plate",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "metal_plate/Diffuse.jpg",
+   "nor_gl": "metal_plate/nor_gl.jpg",
+   "Rough": "metal_plate/Rough.jpg"
+  }
+ },
+ "rust": {
+  "id": "rusty_metal_02",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "rust/Diffuse.jpg",
+   "nor_gl": "rust/nor_gl.jpg",
+   "Rough": "rust/Rough.jpg"
+  }
+ },
+ "dark_planks": {
+  "id": "dark_wooden_planks",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "dark_planks/Diffuse.jpg",
+   "nor_gl": "dark_planks/nor_gl.jpg",
+   "Rough": "dark_planks/Rough.jpg"
+  }
+ },
+ "painted_metal": {
+  "id": "green_metal_rust",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "painted_metal/Diffuse.jpg",
+   "nor_gl": "painted_metal/nor_gl.jpg",
+   "Rough": "painted_metal/Rough.jpg"
+  }
+ },
+ "gravel": {
+  "id": "gravel",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "gravel/Diffuse.jpg",
+   "nor_gl": "gravel/nor_gl.jpg",
+   "Rough": "gravel/Rough.jpg"
+  }
+ },
+ "corduroy": {
+  "id": "ribbed_corduroy",
+  "kind": "textures",
+  "files": {
+   "Diffuse": "corduroy/Diffuse.jpg",
+   "nor_gl": "corduroy/nor_gl.jpg",
+   "Rough": "corduroy/Rough.jpg"
+  }
+ },
+ "moonnight": {
+  "id": "rogland_moonlit_night",
+  "kind": "hdris",
+  "files": {
+   "hdr": "moonnight/env.hdr"
+  }
+ },
+ "snowpark": {
+  "id": "snowy_park_01",
+  "kind": "hdris",
+  "files": {
+   "hdr": "snowpark/env.hdr"
+  }
+ },
+ "vintage_suitcase": {
+  "id": "vintage_suitcase",
+  "kind": "models",
+  "files": {
+   "gltf": "vintage_suitcase/vintage_suitcase_1k.gltf"
+  }
+ },
+ "wooden_lantern_01": {
+  "id": "wooden_lantern_01",
+  "kind": "models",
+  "files": {
+   "gltf": "wooden_lantern_01/wooden_lantern_01_1k.gltf"
+  }
+ },
+ "lantern_chandelier_01": {
+  "id": "lantern_chandelier_01",
+  "kind": "models",
+  "files": {
+   "gltf": "lantern_chandelier_01/lantern_chandelier_01_1k.gltf"
+  }
+ },
+ "vintage_oil_lamp": {
+  "id": "vintage_oil_lamp",
+  "kind": "models",
+  "files": {
+   "gltf": "vintage_oil_lamp/vintage_oil_lamp_1k.gltf"
+  }
+ },
+ "street_lamp_01": {
+  "id": "street_lamp_01",
+  "kind": "models",
+  "files": {
+   "gltf": "street_lamp_01/street_lamp_01_1k.gltf"
+  }
+ },
+ "hand_truck": {
+  "id": "hand_truck",
+  "kind": "models",
+  "files": {
+   "gltf": "hand_truck/hand_truck_1k.gltf"
+  }
+ },
+ "korean_public_payphone_01": {
+  "id": "korean_public_payphone_01",
+  "kind": "models",
+  "files": {
+   "gltf": "korean_public_payphone_01/korean_public_payphone_01_1k.gltf"
+  }
+ },
+ "vintage_flashlight": {
+  "id": "vintage_flashlight",
+  "kind": "models",
+  "files": {
+   "gltf": "vintage_flashlight/vintage_flashlight_1k.gltf"
+  }
+ },
+ "portable_searchlight": {
+  "id": "portable_searchlight",
+  "kind": "models",
+  "files": {
+   "gltf": "portable_searchlight/portable_searchlight_1k.gltf"
+  }
+ },
+ "fir_sapling": {
+  "id": "fir_sapling",
+  "kind": "models",
+  "files": {
+   "gltf": "fir_sapling/fir_sapling_1k.gltf"
+  }
+ },
+ "fir_sapling_medium": {
+  "id": "fir_sapling_medium",
+  "kind": "models",
+  "files": {
+   "gltf": "fir_sapling_medium/fir_sapling_medium_1k.gltf"
+  }
+ },
+ "pine_sapling_medium": {
+  "id": "pine_sapling_medium",
+  "kind": "models",
+  "files": {
+   "gltf": "pine_sapling_medium/pine_sapling_medium_1k.gltf"
+  }
+ },
+ "pine_tree_01": {
+  "id": "pine_tree_01",
+  "kind": "models",
+  "files": {
+   "gltf": "pine_tree_01/pine_tree_01_1k.gltf"
+  }
+ },
+ "modular_street_seating": {
+  "id": "modular_street_seating",
+  "kind": "models",
+  "files": {
+   "gltf": "modular_street_seating/modular_street_seating_1k.gltf"
+  }
+ },
+ "wooden_crate_02": {
+  "id": "wooden_crate_02",
+  "kind": "models",
+  "files": {
+   "gltf": "wooden_crate_02/wooden_crate_02_1k.gltf"
+  }
+ },
+ "medical_box": {
+  "id": "medical_box",
+  "kind": "models",
+  "files": {
+   "gltf": "medical_box/medical_box_1k.gltf"
+  }
+ },
+ "vintage_grandfather_clock_01": {
+  "id": "vintage_grandfather_clock_01",
+  "kind": "models",
+  "files": {
+   "gltf": "vintage_grandfather_clock_01/vintage_grandfather_clock_01_1k.gltf"
+  }
+ },
+ "wooden_barrels_01": {
+  "id": "wooden_barrels_01",
+  "kind": "models",
+  "files": {
+   "gltf": "wooden_barrels_01/wooden_barrels_01_1k.gltf"
+  }
+ }
+}
